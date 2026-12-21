@@ -544,7 +544,7 @@
     <label>Date<input type="date" id="vpD"></label>
     <label>Amount (Tk)<input type="number" id="vpA" min="0" step="any"></label>
     <label>Payment Method<select id="vpM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>
-    <label>Bank Name / Number / Note<input id="vpN"></label>
+    <label>Number / Note<input id="vpN"></label>
     <label style="align-self:flex-end"><button type="button" class="bsBtn" id="vpSave">Save Payment</button></label>
   </div>
   <h3>Vendor hisab <small>(row te chapun, bistarito dekhben)</small></h3>
@@ -2238,6 +2238,7 @@
       .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) { throw new Error(j.error || 'Save hoyni'); } return j; });
   }
   function vpLoad() {
+    bkLoad();
     vpReady = false; vpMsg(''); $('vpDet').innerHTML = ''; $('vpDash').innerHTML = '';
     $('vpSum').innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
     if (!$('vpD').value) { $('vpD').value = isoOf(new Date()); }
@@ -2267,7 +2268,7 @@
     function card(label, val, cls) { return '<div class="' + (cls || '') + '">' + label + '<b>' + val + '</b></div>'; }
     var month = isoOf(new Date()).slice(0, 7), mPay = 0, by = { Cash: 0, Bkash: 0, Nagad: 0, Bank: 0, Others: 0 };
     vpPay.forEach(function (x) {
-      var a = numOf(x.amount), k = by[x.method] === undefined ? 'Others' : x.method;
+      var a = numOf(x.amount), mt = String(x.method).split(' - ')[0], k = by[mt] === undefined ? 'Others' : mt;
       by[k] += a; if (String(x.date).slice(0, 7) === month) { mPay += a; }
     });
     var nDue = keys.filter(function (k) { return m[k].buy - m[k].paid > 0.005; }).length;
@@ -2306,21 +2307,73 @@
     var v = $('vpV').value.trim(), a = numOf($('vpA').value), note = $('vpN').value.trim();
     if (!vpReady) { toast('err', 'Save hoyni', 'Hisab load hoyni, tab ta abar khulun'); return; }
     if (!v || !(a > 0) || !$('vpD').value) { toast('err', 'Save hoyni', 'Vendor, Date ar Amount din'); return; }
-    if ($('vpM').value === 'Bank' && !note) { toast('err', 'Save hoyni', 'Bank er naam likhun'); return; }
+    if (!bkMethod('vpM')) { toast('err', 'Save hoyni', 'Bank select korun'); return; }
     var btn = $('vpSave'); btn.disabled = true;
     vpId = vpId || String(Date.now()) + Math.random().toString(36).slice(2, 7);
-    vpPost({ mode: 'addPayment', id: vpId, vendor: v, date: $('vpD').value, amount: a, method: $('vpM').value, note: note }).then(function () {
+    vpPost({ mode: 'addPayment', id: vpId, vendor: v, date: $('vpD').value, amount: a, method: bkMethod('vpM'), note: note }).then(function () {
       vpId = ''; vpSel = vpKey(v); $('vpA').value = ''; $('vpN').value = '';
       toast('ok', 'Payment save hoyeche', v + ' - ' + money(a)); vpLoad();
     }).catch(function (x) { toast('err', 'Save hoyni', x.message); }).then(function () { btn.disabled = false; });
   };
   $('bsVp').addEventListener('click', onNav);
 
+  // ================= BANK LIST =================
+  var BK_DEF = ['AB Bank', 'Agrani Bank', 'Al-Arafah Islami Bank', 'Bangladesh Krishi Bank', 'Bank Asia', 'BASIC Bank', 'BRAC Bank', 'City Bank', 'Dhaka Bank', 'Dutch-Bangla Bank', 'Eastern Bank', 'IFIC Bank', 'Islami Bank Bangladesh', 'Jamuna Bank', 'Janata Bank', 'Mercantile Bank', 'Mutual Trust Bank', 'National Bank', 'NCC Bank', 'NRB Bank', 'One Bank', 'Premier Bank', 'Prime Bank', 'Pubali Bank', 'Rupali Bank', 'Sammilito Islami Bank', 'Shahjalal Islami Bank', 'Sonali Bank', 'Southeast Bank', 'Standard Chartered', 'Trust Bank', 'United Commercial Bank (UCB)', 'Uttara Bank'];
+  var bkList = BK_DEF.slice(), bkReady = false, BK_IDS = ['vpM', 'diM'];
+  function bkFill(sel) {
+    ['vpM', 'diM'].forEach(function (id) {
+      var s = $(id + 'Bank'), cur = sel || s.value;
+      s.innerHTML = '<option value="">-- Bank select korun --</option>' + bkList.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+      s.value = bkList.indexOf(cur) === -1 ? '' : cur;
+    });
+  }
+  function bkLoad() {
+    bkReady = false;
+    vpGet('banks').then(function (j) {
+      if (!j.banks) { return; }
+      bkList = j.saved ? j.banks : BK_DEF.slice(); bkReady = true; bkFill();
+    }).catch(function () {});
+  }
+  function bkSave(list, sel, done) {
+    // qReady er moto: notun Code.gs na thakle POST hobe na (purono script notun bill banato)
+    if (!bkReady) { toast('err', 'Hoyni', 'Bank list load hoyni'); return; }
+    vpPost({ mode: 'saveBanks', banks: list }).then(function () { bkList = list; bkFill(sel); toast('ok', done, ''); })
+      .catch(function (e) { toast('err', 'Hoyni', e.message); });
+  }
+  // Bank chara onno method e method-i jay; Bank hole "Bank - naam", naam na dile faka
+  function bkMethod(id) {
+    var m = $(id).value;
+    if (m !== 'Bank') { return m; }
+    return $(id + 'Bank').value ? 'Bank - ' + $(id + 'Bank').value : '';
+  }
+  BK_IDS.forEach(function (id) {
+    var box = document.createElement('div');
+    box.style.cssText = 'display:none;flex:1;min-width:220px;font-size:12px;font-weight:700';
+    box.innerHTML = 'Bank er naam<select id="' + id + 'Bank"></select><div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="bsBtn s">+ Add Bank</button><button type="button" class="bsBtn s r">Delete Bank</button></div>';
+    var lab = $(id).parentNode;
+    lab.parentNode.insertBefore(box, lab.nextSibling);
+    $(id).addEventListener('change', function () { box.style.display = $(id).value === 'Bank' ? 'block' : 'none'; });
+    var b = box.getElementsByTagName('button');
+    b[0].onclick = function () {
+      var n = (window.prompt('Notun bank er naam likhun') || '').trim();
+      if (!n) { return; }
+      if (bkList.some(function (x) { return x.toLowerCase() === n.toLowerCase(); })) { toast('err', 'Add hoyni', 'Ei bank list e ache'); return; }
+      bkSave(bkList.concat(n).sort(function (x, y) { return x.localeCompare(y); }), n, 'Bank add hoyeche');
+    };
+    b[1].onclick = function () {
+      var n = $(id + 'Bank').value;
+      if (!n) { toast('err', 'Delete hoyni', 'Age bank select korun'); return; }
+      if (window.confirm(n + ' list theke delete korben?')) { bkSave(bkList.filter(function (x) { return x !== n; }), '', 'Bank delete hoyeche'); }
+    };
+  });
+  bkFill();
+
   // ================= DIARY =================
   var diAll = [], diReady = false, diId = '';
   var DI_T = { recv: 'Received', material: 'Material Purchase', vendor: 'Material / Vendor Payment', office: 'Office Cost', loanGiven: 'Loan dilam', loanRecv: 'Received (Loan)', loanBack: 'Received (Loan)', loanTaken: 'Received (Loan)', loanPaid: 'Loan paid', other: 'Others' };
   var DI_IN = { recv: 1, loanRecv: 1, loanBack: 1, loanTaken: 1 };
   function diLoad() {
+    bkLoad();
     diReady = false; $('diMsg').style.display = 'none'; $('diDash').innerHTML = ''; $('diOut').innerHTML = 'Loading...';
     if (!$('diMon').value) { $('diMon').value = isoOf(new Date()).slice(0, 7); }
     if (!$('diD').value) { $('diD').value = isoOf(new Date()); }
@@ -2372,11 +2425,13 @@
     if (!diReady) { toast('err', 'Save hoyni', 'Hisab load hoyni, tab ta abar khulun'); return; }
     var t = $('diT').value, isV = t === 'material', v = $('diV').value;
     if (t === 'recv' && $('diL').value) { t = 'loanRecv'; }
+    var meth = bkMethod('diM');
+    if (!meth) { toast('err', 'Save hoyni', 'Bank select korun'); return; }
     if (!d || !(a > 0) || (isV ? !v : !n)) { toast('err', 'Save hoyni', isV ? 'Vendor, Date ar Amount din' : 'Date, Bibaron ar Amount din'); return; }
     btn.disabled = true;
     diId = diId || 'D' + Date.now() + Math.random().toString(36).slice(2, 6);
-    vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: $('diM').value, note: n }
-      : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: $('diM').value, amount: a }).then(function () {
+    vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: meth, note: n }
+      : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: meth, amount: a }).then(function () {
       diId = ''; $('diA').value = ''; $('diN').value = ''; $('diL').value = ''; $('diMon').value = d.slice(0, 7);
       toast('ok', 'Diary te save hoyeche', (isV ? v : n) + ' - ' + money(a)); diLoad();
     }).catch(function (e) { toast('err', 'Save hoyni', e.message); }).then(function () { btn.disabled = false; });

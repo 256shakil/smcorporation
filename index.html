@@ -358,6 +358,27 @@
 #bsVp .cds b{display:block;font-size:19px;color:#56286B}
 #bsVp .cds .due,#bsVp .cds .adv{border-color:transparent}#bsVp .cds .due,#bsVp .cds .adv,#bsVp .cds .due b,#bsVp .cds .adv b{color:#fff}
 @media print{#bsVp{display:none!important}}
+#bsPad .qbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#bsPad .qbar input{flex:1;min-width:180px;padding:8px;border:1px solid #999;font:inherit}
+#bsPad .qlist{max-height:260px;overflow:auto;border:1px solid #ccc;margin-bottom:12px}
+#bsPad table{width:100%;border-collapse:collapse;font-size:13px}
+#bsPad th{background:#56286B;color:#fff;padding:8px;text-align:center;position:sticky;top:0}
+#bsPad td{border-bottom:1px solid #ddd;padding:7px;text-align:center;color:#000}
+#bsDi{display:none;max-width:1100px;margin:0 auto;padding:14px;background:#fff;border:1px solid #333}
+#bsDi h2,#bsDi h3{color:#56286B;margin:0 0 10px}#bsDi h3{font-size:16px;margin-top:18px}
+#bsDi .g{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #56286B;background:#f5f9fd;padding:12px}
+#bsDi label{flex:1;min-width:150px;font-size:12px;font-weight:700}
+#bsDi input,#bsDi select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #999;font:inherit;background:#fff;color:#000}
+#bsDi .sc{overflow-x:auto}#bsDi table{width:100%;border-collapse:collapse;font-size:13px}
+#bsDi th{background:#56286B;color:#fff;padding:8px;text-align:center}
+#bsDi td{border-bottom:1px solid #ddd;padding:8px;text-align:center;color:#000}
+#bsDi .due{background:#dc2626;color:#fff;font-weight:700}#bsDi .adv{background:#16a34a;color:#fff;font-weight:700}
+#bsDi .msg{background:#fff3cd;color:#7a5200;padding:10px;margin-bottom:10px;display:none}
+#bsDi .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+#bsDi .cds div{flex:1;min-width:150px;border:1px solid #ccc;border-top:4px solid #1F6FC0;padding:10px 12px;font-size:12px;color:#000}
+#bsDi .cds b{display:block;font-size:19px;color:#56286B}
+#bsDi .cds .due,#bsDi .cds .adv{border-color:transparent}#bsDi .cds .due,#bsDi .cds .adv,#bsDi .cds .due b,#bsDi .cds .adv b{color:#fff}
+@media print{#bsDi{display:none!important}}
 </style>
 
 <div id="bsBan" class="bsBan"></div>
@@ -370,6 +391,7 @@
     <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
   </div>
   <div class="top">
     <h2>Invoice Dashboard</h2>
@@ -398,6 +420,7 @@
     <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
   </div>
   <h2>Challan Entry and Report</h2>
 
@@ -457,13 +480,50 @@
     <button type="button" class="bsTab on" data-go="pad">Pad / Quotation</button>
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
   </div>
   <div class="ptop">
     <h2>Pad / Quotation</h2>
     <button type="button" class="bsBtn s" id="padOpen">Alada tab e kholun (Print er jonno)</button>
   </div>
   <div class="pnote">Niche pad e likhe <b>Print / Save PDF</b> chapun. Phone e print/PDF ar boro screen e dekhte chaile upore-r button diye pad ta <b>alada tab e</b> kholun.</div>
+  <div class="qbar">
+    <button type="button" class="bsBtn s" id="qNew">+ Notun Pad</button>
+    <button type="button" class="bsBtn s g" id="qSave">Save</button>
+    <b id="qMode">Notun pad</b>
+    <input type="text" id="qFind" placeholder="Search: nam / subject / date">
+  </div>
+  <div class="qbar" id="qSum"></div>
+  <div class="qlist"><table><thead><tr><th>Date</th><th>Prapok</th><th>Subject</th><th>Total (Tk)</th><th>Action</th></tr></thead><tbody id="qRows"></tbody></table></div>
   <iframe id="padFrame" title="S.M. Corporation Quotation Pad"></iframe>
+</div>
+
+<!-- ================= DIARY ================= -->
+<div id="bsDi" class="bsWrap">
+  <div class="bsNav">
+    <button type="button" class="bsTab" data-go="dash">Invoices</button>
+    <button type="button" class="bsTab" data-go="ch">Challan Entry</button>
+    <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
+    <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
+    <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab on" data-go="di">Diary</button>
+  </div>
+  <h2>Diary</h2>
+  <div class="msg" id="diMsg"></div>
+  <label style="display:inline-block;margin-bottom:10px">Mas<input type="month" id="diMon"></label>
+  <div class="cds" id="diDash"></div>
+  <div class="g">
+    <label>Dhoron<select id="diT"><option value="recv">Received (Bank / Others)</option><option value="material">Material Purchase / Vendor Payment</option><option value="office">Office Cost</option><option value="loanGiven">Loan dilam</option><option value="loanPaid">Loan paid korlam</option><option value="other">Others payment</option></select></label>
+    <label id="diVBox" style="display:none">Vendor / Supplier<select id="diV"></select></label>
+    <label id="diLBox">Loan er taka? (nilam / ferot)<select id="diL"><option value="">Na</option><option value="1">Ha, loan</option></select></label>
+    <label>Date<input type="date" id="diD"></label>
+    <label>Bibaron / Kar nam / Bank<input id="diN"></label>
+    <label>Kivabe<select id="diM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>
+    <label>Amount (Tk)<input type="number" id="diA" min="0" step="any"></label>
+    <label style="align-self:flex-end"><button type="button" class="bsBtn" id="diSave">Save</button></label>
+  </div>
+  <p><small>Ekhane vendor payment dile Vendor Payment tab eo nije jog hoy.</small></p>
+  <div id="diOut"></div>
 </div>
 
 <!-- ================= VENDOR PAYMENT ================= -->
@@ -474,6 +534,7 @@
     <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab on" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
   </div>
   <h2>Vendor Payment</h2>
   <div class="msg" id="vpMsg"></div>
@@ -499,6 +560,7 @@
     <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
     <button type="button" class="bsTab on" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
   </div>
   <h2>Unbilled Challan (Bill hoyni)</h2>
   <div class="flt">
@@ -543,9 +605,9 @@
       </div>
       <div>
         <b>A/c Name:</b> SM CORPORATION <br>
-        <b>A/c No:</b> 3108 1360 53557<br>
-        Prime Bank Ltd. IBBL Dilkusha Branch<br>
-        <b>Routing No:</b> 170272892<br>
+        <b>A/c No:</b> 2198 1720 13711<br>
+        Prime Bank Ltd. Bashabo Branch<br>
+        <b>Routing No:</b> 170270973<br>
         <b>PO Number:</b> <input type="text" id="cPO" class="inl" placeholder="Enter PO Number">
       </div>
     </div>
@@ -675,6 +737,7 @@
     $('bsPad').style.display = v === 'pad' ? 'block' : 'none';
     $('bsUb').style.display = v === 'ub' ? 'block' : 'none';
     $('bsVp').style.display = v === 'vp' ? 'block' : 'none';
+    $('bsDi').style.display = v === 'di' ? 'block' : 'none';
     if (v === 'inv') { preloadChallans(); }
     window.scrollTo(0, 0);
   }
@@ -970,8 +1033,8 @@
           '<td style="' + base + 'width:50%;border-right:1px solid #333;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
             '<b style="color:#000;">Name:</b><br>' + esc(d.name) + '<br><b style="color:#000;">Address:</b><br>' + esc(d.address) + '</td>' +
           '<td style="' + base + 'width:50%;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
-            '<b style="color:#000;">A/c Name:</b> SM CORPORATION.<br><b style="color:#000;">A/c No:</b> 3108 1360 53557<br>' +
-            'Prime Bank Ltd. IBBL Dilkusha Branch<br><b style="color:#000;">Routing No:</b> 170272892<br>' +
+            '<b style="color:#000;">A/c Name:</b> SM CORPORATION.<br><b style="color:#000;">A/c No:</b> 2198 1720 13711<br>' +
+            'Prime Bank Ltd. Bashabo Branch<br><b style="color:#000;">Routing No:</b> 170270973<br>' +
             '<b style="color:#000;">PO Number:</b> ' + esc(d.po) + '</td>' +
         '</tr></table>' +
         '<table style="width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid #333;border-top:0;">' +
@@ -1763,14 +1826,103 @@
     for (var i = 0; i !== bin.length; i++) { bytes[i] = bin.charCodeAt(i); }
     return new TextDecoder('utf-8').decode(bytes);
   }
-  function loadPad() {
-    if (padLoaded) { return; }
-    $('padFrame').srcdoc = padHtml();
-    padLoaded = true;
+  // ================= PAD / QUOTATION SAVE + DASHBOARD =================
+  var qAll = [], qId = '', qReady = false, qDirty = false;
+  function qRead(doc) {
+    var t = doc.getElementById('terms'), was = t.hidden; t.hidden = false;
+    var st = {
+      date: doc.getElementById('date').value, ref: doc.getElementById('ref').value, terms: !was,
+      text: Array.prototype.map.call(doc.querySelectorAll('#content [contenteditable]:not(td)'), function (e) { return e.innerText; }),
+      rows: Array.prototype.map.call(doc.getElementById('rows').rows, function (r) { return [1, 2, 3, 4].map(function (i) { return r.cells[i].innerText; }); }),
+      checks: Array.prototype.map.call(doc.querySelectorAll('.tb input[type=checkbox]'), function (c) { return c.checked; })
+    };
+    t.hidden = was;
+    return st;
   }
+  // alada tab e-o ei function ta chole, tai baire-r kono variable ja use kore na
+  function qApply(win, st) {
+    var doc = win.document, body = doc.getElementById('rows');
+    doc.getElementById('date').value = st.date; doc.getElementById('ref').value = st.ref;
+    Array.prototype.forEach.call(doc.querySelectorAll('#content [contenteditable]:not(td)'), function (e, i) { if (st.text[i] !== undefined) { e.innerText = st.text[i]; } });
+    body.innerHTML = '';
+    st.rows.forEach(function (v) { win.addRow(); var r = body.rows[body.rows.length - 1]; v.forEach(function (x, i) { r.cells[i + 1].innerText = x; }); });
+    Array.prototype.forEach.call(doc.querySelectorAll('.tb input[type=checkbox]'), function (c, i) { c.checked = st.checks[i]; c.dispatchEvent(new win.Event('change')); });
+    if (doc.getElementById('terms').hidden === st.terms) { win.toggleTerms(); }
+    win.calc();
+  }
+  function qOpen(st, id) {
+    var fr = $('padFrame');
+    qId = id; qDirty = false; padLoaded = true;
+    $('qMode').textContent = id ? 'Edit cholche' : 'Notun pad';
+    fr.onload = function () {
+      if (st) { qApply(fr.contentWindow, st); }
+      fr.contentDocument.addEventListener('input', function () { qDirty = true; });
+    };
+    fr.srcdoc = padHtml();
+  }
+  function loadPad() {
+    if (!padLoaded) { qOpen(null, ''); }
+    qLoad();
+  }
+  function qLoad() {
+    qReady = false;
+    $('qRows').innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    fetch(API + '?action=quotes&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok || !j.quotes) { throw new Error(j.error || 'Notun Code.gs deploy kora hoyni'); }
+      qAll = j.quotes; qReady = true; qRender();
+    }).catch(function (e) { $('qRows').innerHTML = '<tr><td colspan="5" style="color:#c00">Load hoyni: ' + esc(e.message) + '</td></tr>'; });
+  }
+  function qRender() {
+    var f = $('qFind').value.trim().toLowerCase(), now = new Date(), mon = '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+    var sum = 0, mc = 0;
+    qAll.forEach(function (q) { sum += q.total; if (q.date.slice(-8) === mon) { mc++; } });
+    $('qSum').innerHTML = '<b>Total Quotation: ' + qAll.length + '</b> | <b>Total: ' + money(sum) + ' Tk</b> | <b>Ei mase: ' + mc + '</b>';
+    $('qRows').innerHTML = qAll.filter(function (q) { return (q.date + ' ' + q.to + ' ' + q.subject).toLowerCase().indexOf(f) !== -1; }).map(function (q) {
+      return '<tr><td>' + esc(q.date) + '</td><td>' + esc(q.to) + '</td><td>' + esc(q.subject) + '</td><td>' + money(q.total) + '</td><td>' +
+        '<button type="button" class="bsBtn s" data-q="edit" data-id="' + esc(q.id) + '">Edit</button> <button type="button" class="bsBtn s r" data-q="del" data-id="' + esc(q.id) + '">Delete</button></td></tr>';
+    }).join('') || '<tr><td colspan="5">Kono quotation nei</td></tr>';
+  }
+  // purono Code.gs e ojana POST notun bill banay, tai qReady chara POST hoy na
+  function qPost(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) { throw new Error(j.error || 'Hoyni'); } });
+  }
+  function qLeave() { return !qDirty || window.confirm('Save na kora lekha muche jabe. Egiye jaben?'); }
+  $('qNew').onclick = function () { if (qLeave()) { qOpen(null, ''); } };
+  $('qFind').oninput = function () { if (qReady) { qRender(); } };
+  $('qSave').onclick = function () {
+    if (!qReady) { toast('err', 'Save hoyni', 'List load hoyni, tab ta abar khulun'); return; }
+    var doc = $('padFrame').contentDocument, st = qRead(doc), btn = $('qSave');
+    btn.disabled = true;
+    qId = qId || 'Q' + Date.now();
+    var id = qId;
+    qPost({ mode: 'saveQuote', id: id, date: st.date, to: (st.text[0] || '').split('\n')[0], subject: st.text[1] || '',
+      total: parseFloat(doc.getElementById('total').textContent.replace(/,/g, '')) || 0, data: JSON.stringify(st) }).then(function () {
+      qDirty = false; $('qMode').textContent = 'Edit cholche'; toast('ok', 'Quotation save hoyeche', ''); qLoad();
+    }).catch(function (e) { toast('err', 'Save hoyni', e.message); }).then(function () { btn.disabled = false; });
+  };
+  $('qRows').onclick = function (e) {
+    var act = e.target.getAttribute('data-q'), id = e.target.getAttribute('data-id');
+    var q = qAll.filter(function (x) { return x.id === id; })[0];
+    if (!act || !q || !qReady) { return; }
+    if (act === 'edit') {
+      if (!qLeave()) { return; }
+      qOpen(JSON.parse(q.data), id); $('padFrame').scrollIntoView({ behavior: 'smooth' });
+    } else if (window.confirm('Ei quotation delete korben?')) {
+      qPost({ mode: 'deleteQuote', id: id }).then(function () {
+        if (qId === id) { qOpen(null, ''); }
+        toast('ok', 'Delete hoyeche', ''); qLoad();
+      }).catch(function (x) { toast('err', 'Delete hoyni', x.message); });
+    }
+  };
   $('padOpen').onclick = function () {
-    var url = URL.createObjectURL(new Blob([padHtml()], { type: 'text/html' }));
-    var w2 = window.open(url, '_blank');
+    var html = padHtml(), doc = $('padFrame').contentDocument;
+    if (doc && doc.getElementById('rows')) {
+      var st = JSON.stringify(qRead(doc)).replace(/</g, '\\u003c');
+      var add = '<script>(' + qApply.toString() + ')(window,' + st + ');<\/script></body>';
+      html = html.replace('</body>', function () { return add; });
+    }
+    var w2 = window.open(URL.createObjectURL(new Blob([html], { type: 'text/html' })), '_blank');
     if (!w2) { toast('err', 'Alada tab khola jayni', 'Browser er popup block off kore abar chesta korun.'); }
   };
 
@@ -2164,6 +2316,78 @@
   };
   $('bsVp').addEventListener('click', onNav);
 
+  // ================= DIARY =================
+  var diAll = [], diReady = false, diId = '';
+  var DI_T = { recv: 'Received', material: 'Material Purchase', vendor: 'Material / Vendor Payment', office: 'Office Cost', loanGiven: 'Loan dilam', loanRecv: 'Received (Loan)', loanBack: 'Received (Loan)', loanTaken: 'Received (Loan)', loanPaid: 'Loan paid', other: 'Others' };
+  var DI_IN = { recv: 1, loanRecv: 1, loanBack: 1, loanTaken: 1 };
+  function diLoad() {
+    diReady = false; $('diMsg').style.display = 'none'; $('diDash').innerHTML = ''; $('diOut').innerHTML = 'Loading...';
+    if (!$('diMon').value) { $('diMon').value = isoOf(new Date()).slice(0, 7); }
+    if (!$('diD').value) { $('diD').value = isoOf(new Date()); }
+    Promise.all([vpGet('diary'), vpGet('lists'), vpGet('entries')]).then(function (a) {
+      if (!a[0].diary) { throw new Error('Notun Code.gs deploy kora hoyni'); }
+      var names = {};
+      ((a[1].lists && a[1].lists.vendor) || []).concat((a[2].rows || []).map(function (x) { return x.vendor; }), a[0].diary.filter(function (x) { return x.type === 'vendor'; }).map(function (x) { return x.detail.split(' - ')[0]; }))
+        .forEach(function (n) { if (vpKey(n) && !names[vpKey(n)]) { names[vpKey(n)] = String(n).trim(); } });
+      $('diV').innerHTML = '<option value="">-- Vendor select korun --</option>' + Object.keys(names).sort().map(function (k) { return '<option value="' + esc(names[k]) + '">' + esc(names[k]) + '</option>'; }).join('');
+      diAll = a[0].diary; diReady = true; diRender();
+    }).catch(function (e) { $('diOut').innerHTML = ''; $('diMsg').textContent = 'Load hoyni: ' + e.message; $('diMsg').style.display = 'block'; });
+  }
+  function diRender() {
+    var mon = $('diMon').value, open = 0, sum = {}, inn = 0, out = 0, loan = {};
+    var list = diAll.filter(function (x) {
+      var a = numOf(x.amount), m = x.date.slice(0, 7);
+      if (x.type.indexOf('loan') === 0) {
+        var p = loan[vpKey(x.detail)] || (loan[vpKey(x.detail)] = { name: x.detail, net: 0 });
+        p.net += DI_IN[x.type] ? -a : a;
+      }
+      if (m < mon) { open += DI_IN[x.type] ? a : -a; }
+      if (m !== mon) { return false; }
+      var key = x.type === 'material' ? 'vendor' : (DI_IN[x.type] ? 'recv' : x.type);
+      sum[key] = (sum[key] || 0) + a;
+      if (DI_IN[x.type]) { inn += a; } else { out += a; }
+      return true;
+    });
+    function card(label, val, cls) { return '<div class="' + (cls || '') + '">' + label + '<b>' + money(val) + ' Tk</b></div>'; }
+    var bal = open + inn - out;
+    $('diDash').innerHTML = card('Ager Balance', open) + card('Ei mase Collection', inn) + card('Ei mase Payment', out) + card('Hate Balance', bal, bal < 0 ? 'due' : 'adv') +
+      ['recv', 'vendor', 'office', 'loanGiven', 'loanPaid', 'other'].map(function (k) { return card(DI_T[k], sum[k] || 0); }).join('');
+    var loans = Object.keys(loan).map(function (k) {
+      var p = loan[k];
+      function cell(n, cls) { return Math.abs(n) > 0.005 ? '<td class="' + cls + '">' + money(n) + '</td>' : '<td>0.00</td>'; }
+      return '<tr><td>' + esc(p.name) + '</td>' + cell(p.net > 0 ? p.net : 0, 'adv') + cell(p.net < 0 ? -p.net : 0, 'due') + '</tr>';
+    });
+    $('diOut').innerHTML = vpTable('Ei maser entry', ['Date', 'Dhoron', 'Bibaron', 'Kivabe', 'Amount', ''], list.map(function (x) {
+      return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc(x.detail), esc(x.method), money(x.amount),
+        '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '" data-type="' + esc(x.type) + '">Delete</button>']);
+    })) + vpTable('Loan hisab', ['Nam', 'Ami pabo', 'Amake dite hobe'], loans);
+  }
+  $('diMon').onchange = function () { if (diReady && $('diMon').value) { diRender(); } };
+  $('diT').onchange = function () {
+    $('diVBox').style.display = $('diT').value === 'material' ? 'block' : 'none';
+    $('diLBox').style.display = $('diT').value === 'recv' ? 'block' : 'none';
+  };
+  $('diSave').onclick = function () {
+    var a = numOf($('diA').value), n = $('diN').value.trim(), d = $('diD').value, btn = $('diSave');
+    if (!diReady) { toast('err', 'Save hoyni', 'Hisab load hoyni, tab ta abar khulun'); return; }
+    var t = $('diT').value, isV = t === 'material', v = $('diV').value;
+    if (t === 'recv' && $('diL').value) { t = 'loanRecv'; }
+    if (!d || !(a > 0) || (isV ? !v : !n)) { toast('err', 'Save hoyni', isV ? 'Vendor, Date ar Amount din' : 'Date, Bibaron ar Amount din'); return; }
+    btn.disabled = true;
+    diId = diId || 'D' + Date.now() + Math.random().toString(36).slice(2, 6);
+    vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: $('diM').value, note: n }
+      : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: $('diM').value, amount: a }).then(function () {
+      diId = ''; $('diA').value = ''; $('diN').value = ''; $('diL').value = ''; $('diMon').value = d.slice(0, 7);
+      toast('ok', 'Diary te save hoyeche', (isV ? v : n) + ' - ' + money(a)); diLoad();
+    }).catch(function (e) { toast('err', 'Save hoyni', e.message); }).then(function () { btn.disabled = false; });
+  };
+  $('diOut').onclick = function (e) {
+    var id = e.target.getAttribute('data-del');
+    if (!id || !diReady || !window.confirm('Ei entry delete korben?')) { return; }
+    vpPost({ mode: e.target.getAttribute('data-type') === 'vendor' ? 'deletePayment' : 'deleteDiary', id: id }).then(function () { toast('ok', 'Delete hoyeche', ''); diLoad(); }).catch(function (x) { toast('err', 'Delete hoyni', x.message); });
+  };
+  $('bsDi').addEventListener('click', onNav);
+
   
 
   // Tab (Invoices / Challan Entry)
@@ -2175,6 +2399,7 @@
     if (g === 'pad') { showView('pad'); loadPad(); }
     if (g === 'ub') { showView('ub'); ubLoad(); }
     if (g === 'vp') { showView('vp'); vpLoad(); }
+    if (g === 'di') { showView('di'); diLoad(); }
   }
   $('bsDash').addEventListener('click', onNav);
   $('bsCh').addEventListener('click', onNav);

@@ -517,7 +517,7 @@
     <label id="diVBox" style="display:none">Vendor / Supplier<select id="diV"></select></label>
     <label id="diLBox">Loan er taka? (nilam / ferot)<select id="diL"><option value="">Na</option><option value="1">Ha, loan</option></select></label>
     <label>Date<input type="date" id="diD"></label>
-    <label>Bibaron / Kar nam / Bank<input id="diN"></label>
+    <label>Details<input id="diN"></label>
     <label>Kivabe<select id="diM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>
     <label>Amount (Tk)<input type="number" id="diA" min="0" step="any"></label>
     <label style="align-self:flex-end"><button type="button" class="bsBtn" id="diSave">Save</button></label>
@@ -2410,7 +2410,7 @@
       function cell(n, cls) { return Math.abs(n) > 0.005 ? '<td class="' + cls + '">' + money(n) + '</td>' : '<td>0.00</td>'; }
       return '<tr><td>' + esc(p.name) + '</td>' + cell(p.net > 0 ? p.net : 0, 'adv') + cell(p.net < 0 ? -p.net : 0, 'due') + '</tr>';
     });
-    $('diOut').innerHTML = vpTable('Ei maser entry', ['Date', 'Dhoron', 'Bibaron', 'Kivabe', 'Amount', ''], list.map(function (x) {
+    $('diOut').innerHTML = vpTable('Ei maser entry', ['Date', 'Dhoron', 'Details', 'Kivabe', 'Amount', ''], list.map(function (x) {
       return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc(x.detail), esc(x.method), money(x.amount),
         '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '" data-type="' + esc(x.type) + '">Delete</button>']);
     })) + vpTable('Loan hisab', ['Nam', 'Ami pabo', 'Amake dite hobe'], loans);
@@ -2427,7 +2427,7 @@
     if (t === 'recv' && $('diL').value) { t = 'loanRecv'; }
     var meth = bkMethod('diM');
     if (!meth) { toast('err', 'Save hoyni', 'Bank select korun'); return; }
-    if (!d || !(a > 0) || (isV ? !v : !n)) { toast('err', 'Save hoyni', isV ? 'Vendor, Date ar Amount din' : 'Date, Bibaron ar Amount din'); return; }
+    if (!d || !(a > 0) || (isV ? !v : !n)) { toast('err', 'Save hoyni', isV ? 'Vendor, Date ar Amount din' : 'Date, Details ar Amount din'); return; }
     btn.disabled = true;
     diId = diId || 'D' + Date.now() + Math.random().toString(36).slice(2, 6);
     vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: meth, note: n }

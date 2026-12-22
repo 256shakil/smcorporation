@@ -29,8 +29,8 @@ const TZ = 'Asia/Dhaka';
 // ===== LICENSE (optional) =====
 // Owner er License_Control web app ("Anyone" deployment) er URL. FAKA thakle license check hobe na.
 // Owner "SYSTEM OFF" korle / meyad shesh hole ei backend ar kono request e kaj korbe na.
-const LICENSE_URL = '';
-const LICENSE_CLIENT = 'bepari';
+const LICENSE_URL = 'https://script.google.com/macros/s/AKfycbxMNwg3u4qsa2mtyQ7FqAL05IhJ67RlB5KNHRlAp2isgtcfE8bikAzz_goz-_TQNrglgg/exec';
+const LICENSE_CLIENT = 'smcorpo';
 
 function licenseOk_() {
   if (LICENSE_URL === '') return true;
@@ -55,7 +55,7 @@ function licenseOk_() {
   cache.put('lic_ok', ok ? '1' : '0', 120);    // 2 minute cache
   return ok;
 }
-const LICENSE_BLOCKED = { ok: false, licenseLocked: true, error: 'System license bondho ache. Provider er sathe jogajog korun.' };
+const LICENSE_BLOCKED = { ok: false, licenseLocked: true, error: 'The system license is disabled. Contact your provider.' };
 
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -77,8 +77,8 @@ function testSetup() {
   Logger.log('Particulars column: ' + (c.cPart + 1) + ' | Delivery Qty column: ' + (c.cQty + 1) + ' | Area Name column: ' + (c.cArea + 1));
   Logger.log('Vendor: ' + (c.cVendor + 1) + ' | Purchase Rate: ' + (c.cPRate + 1) + ' | Purchase Amount: ' + (c.cPAmt + 1) + ' | Sales Amount: ' + (c.cSAmt + 1) + ' | Profit/Loss: ' + (c.cPL + 1) + ' | RFL Purchaser: ' + (c.cRfl + 1));
   Logger.log('Challan paoa gese: ' + count + ' ta');
-  Logger.log('Porer Bill Number hobe: ' + nextBill_());
-  Logger.log('License check: ' + (LICENSE_URL === '' ? 'bondho (LICENSE_URL faka)' : (licenseOk_() ? 'ON (system chalu)' : 'OFF (system bondho)')));
+  Logger.log('Next Bill Number: ' + nextBill_());
+  Logger.log('License check: ' + (LICENSE_URL === '' ? 'off (LICENSE_URL is empty)' : (licenseOk_() ? 'ON (system chalu)' : 'OFF (system disabled)')));
 }
 
 // header er extra space / new line shob thik kore (jemon "Sales \n Rate" -> "sales rate")
@@ -97,7 +97,7 @@ function findCol_(headers, names) {
 // Challan tab porbe, header row nijei khuje nebe
 function readChallan_() {
   var sh = ss_().getSheetByName(CHALLAN_SHEET);
-  if (!sh) return { error: '"' + CHALLAN_SHEET + '" naame kono tab pawa jayni. Code.gs er CHALLAN_SHEET e tab er shothik naam din.' };
+  if (!sh) return { error: '"' + CHALLAN_SHEET + '" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.' };
   var data = sh.getDataRange().getValues();
   var hdr = -1;
   for (var i = 0; i !== Math.min(data.length, 15); i++) {
@@ -161,6 +161,175 @@ function nextBill_() {
   return BILL_PREFIX + (max + 1);
 }
 
+// ================= VENDOR PAYMENT ("Vendor Payment" tab, nijei toiri hoy) =================
+const PAY_SHEET = 'Vendor Payment';
+var PAY_HEAD_ = ['ID', 'Date', 'Vendor Name', 'Amount', 'Method', 'Bank / Note'];
+
+function paySheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName(PAY_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(PAY_SHEET);
+    sh.appendRow(PAY_HEAD_);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function getPayments_() {
+  var rows = paySheet_().getDataRange().getValues().slice(1).map(function (r) {
+    return { id: String(r[0]), date: dateIso_(r[1]), vendor: String(r[2]).trim(), amount: numCell_(r, 3), method: String(r[4]), note: String(r[5]) };
+  }).filter(function (x) { return x.vendor !== ''; });
+  rows.sort(function (a, b) { return b.date.localeCompare(a.date); });
+  return { ok: true, payments: rows };
+}
+
+function addPayment_(d) {
+  var vendor = String(d.vendor || '').trim(), amount = Number(d.amount), id = String(d.id || '');
+  if (!id || !vendor || !(amount > 0)) return { ok: false, error: 'Enter vendor and amount' };
+  var sh = paySheet_();
+  var dup = sh.getDataRange().getValues().some(function (r) { return String(r[0]) === id; });
+  if (!dup) {
+    var row = sh.getLastRow() + 1;
+    sh.getRange(row, 1, 1, 6).setNumberFormats([['@', '@', '@', '#,##0.00', '@', '@']])
+      .setValues([[id, String(d.date || ''), vendor, amount, String(d.method || ''), String(d.note || '')]]);
+  }
+  buildMonth_(String(d.date || '').slice(0, 7));
+  return { ok: true };
+}
+
+function deletePayment_(d) {
+  var sh = paySheet_();
+  var data = sh.getDataRange().getValues();
+  for (var i = data.length - 1; i >= 1; i--) {
+    if (String(data[i][0]) === String(d.id)) { var month = dateIso_(data[i][1]).slice(0, 7); sh.deleteRow(i + 1); buildMonth_(month); }
+  }
+  return { ok: true };
+}
+
+// ================= PAD / QUOTATION ("Quotations" tab, nijei toiri hoy) =================
+function quoteSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Quotations');
+  if (!sh) {
+    sh = ss.insertSheet('Quotations');
+    sh.appendRow(['ID', 'Date', 'To', 'Subject', 'Total', 'Data', 'Updated']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function getQuotes_() {
+  var rows = quoteSheet_().getDataRange().getDisplayValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: r[0], date: r[1], to: r[2], subject: r[3], total: Number(r[4]) || 0, data: r[5], updated: r[6] };
+  });
+  rows.sort(function (a, b) { return b.updated.localeCompare(a.updated); });
+  return { ok: true, quotes: rows };
+}
+
+// save = notun hole add, ID age thakle oi row update
+function saveQuote_(d, remove) {
+  var sh = quoteSheet_(), id = String(d.id || '');
+  if (!id) return { ok: false, error: 'Missing ID' };
+  var at = sh.getDataRange().getDisplayValues().map(function (r) { return r[0]; }).indexOf(id);
+  if (remove) { if (at > 0) sh.deleteRow(at + 1); return { ok: true }; }
+  var row = at > 0 ? at + 1 : sh.getLastRow() + 1;
+  var vals = [id, d.date, d.to, d.subject, Number(d.total) || 0, d.data, Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')];
+  sh.getRange(row, 1, 1, 7).setNumberFormat('@').setValues([vals.map(function (v) { return String(v === undefined ? '' : v); })]);
+  return { ok: true };
+}
+
+// ================= DIARY (sob entry "Diary Data" tab e; proti maser alada tab nijei toiri hoy) =================
+var DIARY_IN_ = { recv: '', loanRecv: 'Loan: ', loanTaken: 'Loan nilam: ', loanBack: 'Loan ferot pelam: ' };
+var DIARY_OUT_ = { loanGiven: 'Loan given: ', loanPaid: 'Loan repaid: ', other: '' };
+
+function diaryData_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Diary Data');
+  if (!sh) {
+    sh = ss.insertSheet('Diary Data');
+    sh.appendRow(['ID', 'Date', 'Type', 'Detail', 'Method', 'Amount']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+// Diary entry + Vendor Payment tab er sob payment (vendor payment dui bar likhte hoy na)
+function diaryRows_() {
+  var rows = diaryData_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), date: dateIso_(r[1]), type: String(r[2]), detail: String(r[3]), method: String(r[4]), amount: numCell_(r, 5) };
+  });
+  getPayments_().payments.forEach(function (p) {
+    rows.push({ id: p.id, date: p.date, type: 'vendor', detail: p.vendor + (p.note ? ' - ' + p.note : ''), method: p.method, amount: p.amount });
+  });
+  rows.sort(function (a, b) { return a.date.localeCompare(b.date); });
+  return rows;
+}
+
+function buildMonth_(month) {
+  if (!/^\d{4}-\d{2}$/.test(month)) return;
+  var name = 'Diary ' + MONTHS_[Number(month.slice(5)) - 1].toUpperCase() + '-' + month.slice(0, 4);
+  var ss = ss_();
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  var cols = [[], [], [], []], total = [0, 0, 0, 0];
+  diaryRows_().forEach(function (x) {
+    if (x.date.slice(0, 7) !== month) return;
+    var k = DIARY_IN_[x.type] !== undefined ? 0 : (x.type === 'vendor' || x.type === 'material') ? 1 : x.type === 'office' ? 2 : 3;
+    var prefix = k === 0 ? DIARY_IN_[x.type] : k === 3 ? (DIARY_OUT_[x.type] || '') : '';
+    cols[k].push([x.date.split('-').reverse().join('-'), prefix + x.detail + ' (' + x.method + ')', x.amount]);
+    total[k] += x.amount;
+  });
+  var out = [['Rcvd Date', 'Received From Bank/Others', 'Amount', 'Date', 'Material Purchase/Vendor Payment', 'Amount', 'Date', 'Office Cost', 'Amount', 'Date', 'Others/Loan', 'Amount']];
+  var n = Math.max(cols[0].length, cols[1].length, cols[2].length, cols[3].length);
+  for (var i = 0; i < n; i++) {
+    out.push([].concat.apply([], cols.map(function (c) { return c[i] || ['', '', '']; })));
+  }
+  out.push([].concat.apply([], total.map(function (t) { return ['', 'Total', t]; })));
+  sh.clear();
+  sh.getRange(1, 1, out.length, 12).setNumberFormat('@').setValues(out).setBorder(true, true, true, true, true, true);
+  [3, 6, 9, 12].forEach(function (c) { if (out.length > 1) sh.getRange(2, c, out.length - 1, 1).setNumberFormat('#,##0.00').setValues(out.slice(1).map(function (r) { return [r[c - 1]]; })); });
+  sh.getRange(1, 1, 1, 12).setFontWeight('bold').setBackground('#56286B').setFontColor('#ffffff').setWrap(true);
+  sh.getRange(out.length, 1, 1, 12).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  sh.setColumnWidths(1, 12, 110);
+  [2, 5, 8, 11].forEach(function (c) { sh.setColumnWidth(c, 220); });
+}
+
+function saveDiary_(d, remove) {
+  var sh = diaryData_(), id = String(d.id || '');
+  if (!id) return { ok: false, error: 'Missing ID' };
+  var data = sh.getDataRange().getValues();
+  var at = data.map(function (r) { return String(r[0]); }).indexOf(id);
+  if (remove) {
+    if (at > 0) { var month = dateIso_(data[at][1]).slice(0, 7); sh.deleteRow(at + 1); buildMonth_(month); }
+    return { ok: true };
+  }
+  var amount = Number(d.amount);
+  if (!(amount > 0) || !d.date) return { ok: false, error: 'Enter date and amount' };
+  if (at < 0) {
+    sh.getRange(sh.getLastRow() + 1, 1, 1, 6).setNumberFormats([['@', '@', '@', '@', '@', '#,##0.00']])
+      .setValues([[id, String(d.date), String(d.type), String(d.detail || ''), String(d.method || ''), amount]]);
+  }
+  buildMonth_(String(d.date).slice(0, 7));
+  return { ok: true };
+}
+
+// ================= BANK LIST ("Banks" tab) =================
+function getBanks_() {
+  var sh = ss_().getSheetByName('Banks');
+  var banks = sh ? sh.getDataRange().getValues().slice(1).map(function (r) { return String(r[0]).trim(); }) : [];
+  return { ok: true, saved: !!sh, banks: uniqSorted_(banks) };
+}
+
+function saveBanks_(d) {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Banks') || ss.insertSheet('Banks');
+  var out = [['Bank Name']].concat(uniqSorted_(d.banks || []).map(function (b) { return [b]; }));
+  sh.clearContents();
+  sh.getRange(1, 1, out.length, 1).setNumberFormat('@').setValues(out);
+  return { ok: true };
+}
+
 function doGet(e) {
   if (!licenseOk_()) return out_(LICENSE_BLOCKED);
   var action = (e && e.parameter && e.parameter.action) || '';
@@ -168,6 +337,10 @@ function doGet(e) {
   if (action === 'nextbill') return out_({ ok: true, billNo: nextBill_() });
   if (action === 'entries') return out_(getEntries_());
   if (action === 'lists') return out_(getLists_());
+  if (action === 'payments') return out_(getPayments_());
+  if (action === 'quotes') return out_(getQuotes_());
+  if (action === 'banks') return out_(getBanks_());
+  if (action === 'diary') return out_({ ok: true, diary: diaryRows_() });
 
   if (action === 'challans') {
     var c = readChallan_();
@@ -313,9 +486,9 @@ function sortChallanByDate() {
     if (i > c.hdr) { if (String(r[c.cNo]).trim() !== '') { lastRow = i + 1; } }
   });
   var n = lastRow - (c.hdr + 1);
-  if (n < 2) { Logger.log('Sort korar moto row nei'); return; }
+  if (n < 2) { Logger.log('No rows to sort'); return; }
   c.sh.getRange(c.hdr + 2, 1, n, c.sh.getLastColumn()).sort({ column: c.cDate + 1, ascending: true });
-  Logger.log(n + ' ta challan row date onujayi shajano hoyeche');
+  Logger.log(n + ' challan rows sorted by date');
 }
 
 // ===== EKBAR CHALANOR JONNO =====
@@ -334,7 +507,7 @@ function resetAllBills() {
   var bsh = billSheet_();
   var last = bsh.getLastRow();
   if (last > 1) { bsh.deleteRows(2, last - 1); }
-  Logger.log('Reset hoyeche. Porer Bill Number hobe: ' + nextBill_());
+  Logger.log('Reset done. Next Bill Number: ' + nextBill_());
 }
 
 // ================= CHALLAN ENTRY (sheet e notun challan add / edit / delete + report er data) =================
@@ -473,13 +646,13 @@ function saveChallan_(d, isUpdate) {
   if (c.error) return { ok: false, error: c.error };
   var need = [['cNo', 'Challan'], ['cDate', 'DATE'], ['cPart', 'Particulars'], ['cQty', 'Delivery Qty'], ['cPAmt', 'Purchase Amount'], ['cRate', 'Sales Rate']];
   var miss = need.filter(function (x) { return c[x[0]] === -1; }).map(function (x) { return x[1]; });
-  if (miss.length !== 0) return { ok: false, error: 'Sheet e ei column pawa jayni: ' + miss.join(', ') };
+  if (miss.length !== 0) return { ok: false, error: 'Column not found in Sheet: ' + miss.join(', ') };
 
   var challan = String(d.challan || '').trim();
   var orig = String(d.origChallan || '').trim();
-  if (challan === '') return { ok: false, error: 'Challan number likhun' };
+  if (challan === '') return { ok: false, error: 'Enter the challan number' };
   var qty = Number(d.qty), pAmt = Number(d.pAmt), sRate = Number(d.sRate);
-  if (!(qty > 0)) return { ok: false, error: 'Delivery Qty likhun' };
+  if (!(qty > 0)) return { ok: false, error: 'Enter the delivery quantity' };
   if (isNaN(pAmt)) pAmt = 0;
   if (isNaN(sRate)) sRate = 0;
   var tz = sheetTz_();
@@ -503,16 +676,16 @@ function saveChallan_(d, isUpdate) {
       }
     }
   });
-  if (dup !== -1) return { ok: false, error: 'Challan ' + challan + ' ager e sheet e ache (row ' + dup + ')' };
+  if (dup !== -1) return { ok: false, error: 'Challan ' + challan + ' already exists in Sheet (row ' + dup + ')' };
 
   var sh = c.sh;
   var row;
   var tmplRow = lastRow;
   if (isUpdate) {
-    if (target === -1) return { ok: false, error: 'Purono challan ' + orig + ' sheet e pawa jayni' };
+    if (target === -1) return { ok: false, error: 'Purono challan ' + orig + ' not found in Sheet' };
     var tr = c.data[target - 1];
     var billed = (strCell_(tr, c.cBill) !== '') || (strCell_(tr, c.cRe) !== '');
-    if (billed) { if (challan !== orig) return { ok: false, error: 'Ei challan e bill hoye gese, tai challan number bodlano jabe na' }; }
+    if (billed) { if (challan !== orig) return { ok: false, error: 'This challan is billed, so its number cannot be changed' }; }
     row = target;
   } else {
     var hasData = lastRow > c.hdr + 1;
@@ -574,10 +747,10 @@ function deleteChallan_(d) {
     if (b !== '' || re !== '') { rowsFound.push({ billed: true, bill: b, re: re }); }
     else { rowsFound.push({ billed: false, row: i + 1 }); }
   });
-  if (rowsFound.length === 0) return { ok: false, error: 'Challan ' + challan + ' sheet e pawa jayni' };
+  if (rowsFound.length === 0) return { ok: false, error: 'Challan ' + challan + ' not found in Sheet' };
   var blocked = rowsFound.filter(function (x) { return x.billed; });
   if (blocked.length !== 0) {
-    return { ok: false, error: 'Challan ' + challan + ' e bill hoye gese (Bill #' + blocked[0].bill + '). Age invoice theke challan ta bad din, tarpor delete korun.' };
+    return { ok: false, error: 'Challan ' + challan + ' is already billed (Bill #' + blocked[0].bill + '). Remove the challan from the invoice first, then delete.' };
   }
   rowsFound.map(function (x) { return x.row; }).sort(function (a, b) { return b - a; }).forEach(function (rw) { c.sh.deleteRow(rw); });
   return { ok: true, challan: challan };
@@ -595,6 +768,13 @@ function doPost(e) {
     if (d.mode === 'addChallan') { return out_(saveChallan_(d, false)); }      // notun challan entry
     if (d.mode === 'updateChallan') { return out_(saveChallan_(d, true)); }    // challan entry edit
     if (d.mode === 'deleteChallan') { return out_(deleteChallan_(d)); }        // challan entry delete
+    if (d.mode === 'addPayment') { return out_(addPayment_(d)); }              // vendor payment
+    if (d.mode === 'deletePayment') { return out_(deletePayment_(d)); }
+    if (d.mode === 'saveQuote') { return out_(saveQuote_(d, false)); }         // pad / quotation save
+    if (d.mode === 'deleteQuote') { return out_(saveQuote_(d, true)); }
+    if (d.mode === 'saveDiary') { return out_(saveDiary_(d, false)); }
+    if (d.mode === 'deleteDiary') { return out_(saveDiary_(d, true)); }
+    if (d.mode === 'saveBanks') { return out_(saveBanks_(d)); }
     var billNo = nextBill_();
     billSheet_().appendRow([
       billNo, d.date || '', d.name || '', d.address || '', d.po || '',

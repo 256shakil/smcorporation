@@ -146,6 +146,11 @@
 .bsBan.danger{background:#dc2626;color:#fff}
 .bsBan.warn{background:#fff3cd;color:#7a5200;border:1px solid #f0c36d}
 .bsBan.info{background:#1F6FC0;color:#fff}
+.bsBan{overflow:hidden;white-space:nowrap}
+.bsBan span{display:inline-block;padding-left:100%;animation:bsMar var(--bsd,20s) linear infinite}
+.bsBan:hover span{animation-play-state:paused}
+@keyframes bsMar{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.bsBan{white-space:normal}.bsBan span{padding-left:0;animation:none}}
 #bsLic{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100000;background:rgba(34,16,43,.97);align-items:center;justify-content:center;padding:16px;font-family:Arial,Helvetica,sans-serif}
 #bsLic *{box-sizing:border-box}
 #bsLic .lc{background:#fff;max-width:460px;width:100%;border-radius:14px;padding:28px 22px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
@@ -2555,7 +2560,12 @@
   function licShowBanner(b) {
     var el = $('bsBan');
     if (b && b.show && String(b.text || '').trim() !== '') {
-      el.textContent = b.text;
+      // lekha ta dan theke bame sorte thake (loop)
+      el.textContent = '';
+      var sp = document.createElement('span');
+      sp.textContent = b.text;
+      sp.style.setProperty('--bsd', Math.max(12, Math.round(String(b.text).length * 0.35 + 10)) + 's');
+      el.appendChild(sp);
       el.className = 'bsBan ' + ((b.level === 'warn' || b.level === 'info') ? b.level : 'danger');
       el.style.display = 'block';
     } else {

@@ -194,6 +194,11 @@
 .bsToast .bsTx{flex:none;border:0;background:none;cursor:pointer;color:#888;font-size:22px;line-height:1;padding:0 2px;margin:0}
 .bsToast .bsTsp{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:bsSpin .8s linear infinite}
 @keyframes bsSpin{to{transform:rotate(360deg)}}
+:root{--ldImg:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22298%2026%20209%20156%22%3E%3Cstyle%3E.r%2C.p%7Btransform-box%3Afill-box%3Btransform-origin%3Acenter%7D.r%7Bopacity%3A0%3Banimation%3Ar%202.4s%20ease-in-out%20infinite%7D.p%7Bopacity%3A0%3Banimation%3Ap%202.4s%20ease-in-out%20infinite%7D%40keyframes%20r%7B0%25%7Bopacity%3A0%3Btransform%3Arotate%28-150deg%29%20scale%28.2%29%7D24%25%2C76%25%7Bopacity%3A1%3Btransform%3Anone%7D100%25%7Bopacity%3A0%3Btransform%3Arotate%28150deg%29%20scale%28.2%29%7D%7D%40keyframes%20p%7B0%25%7Bopacity%3A0%3Btransform%3AtranslateY%2840px%29%20scale%28.3%29%7D22%25%2C78%25%7Bopacity%3A1%3Btransform%3Anone%7D100%25%7Bopacity%3A0%3Btransform%3AtranslateY%28-30px%29%20scale%28.3%29%7D%7D.d1%7Banimation-delay%3A.1s%7D.d2%7Banimation-delay%3A.3s%7D.d3%7Banimation-delay%3A.45s%7D.d4%7Banimation-delay%3A.6s%7D%3C%2Fstyle%3E%3Cg%20transform%3D%22translate%28308%2036%29%20scale%28.199%20.176%29%20translate%28-357%20-730%29%22%3E%3Cg%20class%3D%22r%22%3E%3Cpath%20fill%3D%22%231f6fc0%22%20d%3D%22M880%20808C830%20760%20760%20730%20685%20730C500%20730%20357%20905%20357%201120C357%201335%20500%201510%20685%201510C760%201510%20830%201480%20880%201432C820%201462%20760%201470%20700%201462C550%201440%20445%201295%20445%201120C445%20945%20550%20800%20700%20778C760%20770%20820%20778%20880%20808Z%22%2F%3E%3C%2Fg%3E%3Cg%20class%3D%22r%20d1%22%20fill%3D%22%2356286b%22%3E%3Cpath%20d%3D%22M595%20860C640%20825%20690%20805%20745%20805C845%20805%20930%20860%20983%20943H885C840%20885%20780%20850%20710%20845C665%20843%20630%20848%20595%20860Z%22%2F%3E%3Cpath%20d%3D%22M595%201380C640%201415%20690%201435%20745%201435C845%201435%20930%201380%20983%201298H885C840%201355%20780%201390%20710%201395C665%201397%20630%201392%20595%201380Z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28342%2079%29%20scale%28.196%20.187%29%20translate%28-543%20-988%29%22%20fill%3D%22%2356286b%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20paint-order%3D%22stroke%22%3E%3Cg%20class%3D%22p%20d2%22%3E%3Cpath%20d%3D%22M610%20988H795L780%201045H625Q600%201045%20600%201065Q600%201085%20625%201088H725C775%201090%20797%201125%20788%201168C778%201220%20740%201250%20690%201250H540L555%201195H700Q730%201195%20730%201172Q730%201150%20705%201148H615C560%201145%20540%201112%20543%201075C548%201022%20570%20988%20610%20988Z%22%2F%3E%3C%2Fg%3E%3Cg%20class%3D%22p%20d3%22%3E%3Cpath%20d%3D%22M818%201250V988H885L955%201095L1025%20988H1092V1250H1022V1095L955%201190L885%201095V1250Z%22%2F%3E%3C%2Fg%3E%3Cg%20class%3D%22p%20d4%22%3E%3Cpath%20d%3D%22M1333%20988L1305%201045H1220C1185%201045%201170%201075%201170%201118C1170%201165%201188%201195%201225%201195H1330L1300%201250H1220C1145%201250%201112%201195%201112%201118C1112%201040%201150%20988%201225%20988Z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E")}
+.ld{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;color:#000;font-weight:700;font-size:15px}
+.ld::before{content:"";flex:none;width:68px;height:51px;background:var(--ldImg) center/contain no-repeat}
+.bsToast.load .bsTi{background:none;width:58px;height:44px;border-radius:0}
+.bsToast .bsTsp{width:58px;height:44px;border:0;border-radius:0;animation:none;background:var(--ldImg) center/contain no-repeat}
 @media print{.bsToast{display:none!important}}
 @media print{#bsInv select.unit{background-image:none!important}#bsDash{display:none!important}#bsPad{display:none!important}.bsBan{display:none!important}#bsInv .np{display:none!important}#bsInv{border:0}#bsInv .ch textarea{border:0}}
 #bsInv.pdf .np{display:none!important}
@@ -384,6 +389,21 @@
 #bsDi .cds b{display:block;font-size:19px;color:#56286B}
 #bsDi .cds .due,#bsDi .cds .adv{border-color:transparent}#bsDi .cds .due,#bsDi .cds .adv,#bsDi .cds .due b,#bsDi .cds .adv b{color:#fff}
 @media print{#bsDi{display:none!important}}
+#bsBr{display:none;max-width:1100px;margin:0 auto;padding:14px;background:#fff;border:1px solid #333}
+#bsBr h2,#bsBr h3{color:#56286B;margin:0 0 10px}#bsBr h3{font-size:16px;margin-top:18px}
+#bsBr .g{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #56286B;background:#f5f9fd;padding:12px}
+#bsBr label{flex:1;min-width:150px;font-size:12px;font-weight:700}
+#bsBr input,#bsBr select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #999;font:inherit;background:#fff;color:#000}
+#bsBr .sc{overflow-x:auto}#bsBr table{width:100%;border-collapse:collapse;font-size:13px}
+#bsBr th{background:#56286B;color:#fff;padding:8px;text-align:center}
+#bsBr td{border-bottom:1px solid #ddd;padding:8px;text-align:center;color:#000}
+#bsBr .due{background:#dc2626;color:#fff;font-weight:700}#bsBr .adv{background:#16a34a;color:#fff;font-weight:700}
+#bsBr .msg{background:#fff3cd;color:#7a5200;padding:10px;margin-bottom:10px;display:none}
+#bsBr .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+#bsBr .cds div{flex:1;min-width:150px;border:1px solid #ccc;border-top:4px solid #1F6FC0;padding:10px 12px;font-size:12px;color:#000}
+#bsBr .cds b{display:block;font-size:19px;color:#56286B}
+#bsBr .cds .due,#bsBr .cds .adv{border-color:transparent}#bsBr .cds .due,#bsBr .cds .adv,#bsBr .cds .due b,#bsBr .cds .adv b{color:#fff}
+#bsBr tr.sel td:not(.due){background:#eef5fc}
 </style>
 
 <div id="bsBan" class="bsBan"></div>
@@ -397,6 +417,7 @@
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <div class="top">
     <h2>Invoice Dashboard</h2>
@@ -412,7 +433,7 @@
   <div class="tw">
     <table>
       <thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Challan</th><th style="text-align:right">Total (Tk)</th><th>Action</th></tr></thead>
-      <tbody id="dRows"><tr><td colspan="6" class="em">Loading...</td></tr></tbody>
+      <tbody id="dRows"><tr><td colspan="6" class="em"><span class="ld">Loading...</span></td></tr></tbody>
     </table>
   </div>
 </div>
@@ -426,6 +447,7 @@
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <h2>Challan Entry and Report</h2>
 
@@ -473,7 +495,7 @@
   <div class="tw">
     <table>
       <thead><tr><th>Date</th><th>Particulars</th><th>Vendor</th><th>Challan</th><th style="text-align:right">Qty</th><th style="text-align:right">Purchase</th><th style="text-align:right">Sales Rate</th><th style="text-align:right">Sale</th><th style="text-align:right">Profit/Loss</th><th>Area</th><th>Bill</th><th>Action</th></tr></thead>
-      <tbody id="chRows"><tr><td colspan="12" class="em">Loading...</td></tr></tbody>
+      <tbody id="chRows"><tr><td colspan="12" class="em"><span class="ld">Loading...</span></td></tr></tbody>
     </table>
   </div>
 </div>
@@ -487,6 +509,7 @@
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <div class="ptop">
     <h2>Pad / Quotation</h2>
@@ -504,6 +527,28 @@
   <iframe id="padFrame" title="S.M. Corporation Quotation Pad"></iframe>
 </div>
 
+<!-- ================= BILL REPORT ================= -->
+<div id="bsBr" class="bsWrap">
+  <div class="bsNav">
+    <button type="button" class="bsTab" data-go="dash">Invoices</button>
+    <button type="button" class="bsTab" data-go="ch">Challan Entry</button>
+    <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
+    <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
+    <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+    <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab on" data-go="br">Bill Report</button>
+  </div>
+  <h2>Bill Report</h2>
+  <div class="msg" id="brMsg"></div>
+  <div class="cds" id="brDash"></div>
+  <div class="g" style="margin-bottom:10px">
+    <label>Search<input id="brQ" placeholder="Bill no / name / location"></label>
+    <label>Show<select id="brF"><option value="all">All bills</option><option value="due">Due only</option><option value="paid">Fully paid</option></select></label>
+  </div>
+  <div id="brPay"></div>
+  <div id="brOut"></div>
+</div>
+
 <!-- ================= DIARY ================= -->
 <div id="bsDi" class="bsWrap">
   <div class="bsNav">
@@ -513,6 +558,7 @@
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab on" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <h2>Diary</h2>
   <div class="msg" id="diMsg"></div>
@@ -541,6 +587,7 @@
     <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab on" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <h2>Vendor Payment</h2>
   <div class="msg" id="vpMsg"></div>
@@ -567,6 +614,7 @@
     <button type="button" class="bsTab on" data-go="ub">Unbilled Challan</button>
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
   </div>
   <h2>Unbilled Challans</h2>
   <div class="flt">
@@ -586,7 +634,7 @@
   <div class="tw">
     <table>
       <thead><tr><th>Date</th><th>Item Name</th><th>Challan No</th><th style="text-align:right">Sale Rate</th><th>Location</th><th>Purchaser</th></tr></thead>
-      <tbody id="ubRows"><tr><td colspan="6" class="em">Loading...</td></tr></tbody>
+      <tbody id="ubRows"><tr><td colspan="6" class="em"><span class="ld">Loading...</span></td></tr></tbody>
     </table>
   </div>
 </div>
@@ -670,7 +718,7 @@
   <input type="text" id="pSearch" placeholder="Search challan / party..." style="margin-top:8px">
   <label class="it" style="border:0"><input type="checkbox" class="bsCb" id="pAll"><span class="bsCk"></span><span class="bsTx"><b>Select all challans shown</b></span></label>
   <label class="it" style="border:0"><input type="checkbox" class="bsCb" id="pBilled"><span class="bsCk"></span><span class="bsTx">Also show billed challans (if billed again, the number goes to <b>Re Bill</b> )</span></label>
-  <div class="lst" id="pList">Loading...</div>
+  <div class="lst" id="pList"><span class="ld">Loading...</span></div>
   <div class="pFoot"><span id="pCount"></span><button class="bsBtn" id="pDone" type="button">Done</button></div>
 </div></div>
 
@@ -747,6 +795,7 @@
     $('bsUb').style.display = v === 'ub' ? 'block' : 'none';
     $('bsVp').style.display = v === 'vp' ? 'block' : 'none';
     $('bsDi').style.display = v === 'di' ? 'block' : 'none';
+    $('bsBr').style.display = v === 'br' ? 'block' : 'none';
     if (v === 'inv') { preloadChallans(); }
     window.scrollTo(0, 0);
   }
@@ -1083,7 +1132,7 @@
   }
 
   function makePdf(d, billNo) {
-    toast('load', 'PDF toiri hocche...');
+    toast('load', 'Creating PDF...');
     var fr = document.createElement('iframe');
     fr.setAttribute('aria-hidden', 'true');
     fr.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:1400px;border:0;';
@@ -1187,7 +1236,7 @@
     $('dRows').innerHTML = html || '<tr><td colspan="6" class="em">No invoices found</td></tr>';
   }
   function loadDash() {
-    $('dRows').innerHTML = '<tr><td colspan="6" class="em">Loading...</td></tr>';
+    $('dRows').innerHTML = '<tr><td colspan="6" class="em"><span class="ld">Loading...</span></td></tr>';
     db.collection(COL).orderBy('createdAt', 'desc').limit(1000).get().then(function (snap) {
       cache = [];
       snap.forEach(function (doc) { cache.push({ id: doc.id, data: doc.data() }); });
@@ -1540,7 +1589,7 @@
     $('chRows').innerHTML = html || '<tr><td colspan="12" class="em">No challans in this period</td></tr>';
   }
   function loadEntries() {
-    $('chRows').innerHTML = '<tr><td colspan="12" class="em">Loading...</td></tr>';
+    $('chRows').innerHTML = '<tr><td colspan="12" class="em"><span class="ld">Loading...</span></td></tr>';
     fetch(API + '?action=entries&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) { throw new Error(j.error || 'Sheet porte parini'); }
       if (j.rows === undefined) { throw new Error('The new Code.gs is not deployed in Apps Script (Deploy \u2192 Manage deployments \u2192 New version).'); }
@@ -1591,7 +1640,7 @@
     $('chQty').value = x.qty; $('chPAmt').value = x.pAmt; $('chSRate').value = x.sRate;
     setSel('chArea', x.area); setSel('chRfl', x.rfl);
     $('chNo').readOnly = (x.bill !== '' || x.reBill !== '');
-    $('chFormTitle').textContent = 'Challan edit korchhen: ' + x.challan + ($('chNo').readOnly ? '  (already billed, so the challan number cannot be changed)' : '');
+    $('chFormTitle').textContent = 'Editing challan: ' + x.challan + ($('chNo').readOnly ? '  (already billed, so the challan number cannot be changed)' : '');
     $('chSave').textContent = 'Update Challan';
     $('chCancel').style.display = 'inline-block';
     chCalc();
@@ -1623,12 +1672,13 @@
     o.mode = isUpd ? 'updateChallan' : 'addChallan';
     if (isUpd) { o.origChallan = chEdit; }
     chBusy = true;
-    toast('load', isUpd ? 'Challan update hocche...' : 'Challan save hocche...');
+    toast('load', isUpd ? 'Updating challan...' : 'Saving challan...');
     chPost(o).then(function () {
       chBusy = false;
       all = null;      // invoice er challan picker abar notun kore load hobe
-      toast('ok', 'Challan ' + o.challan + (isUpd ? ' updated' : ' saved'), 'In Google Sheet ' + (isUpd ? 'bodle gese' : 'added as a new row'));
-      chResetKeep();
+      toast('ok', 'Challan ' + o.challan + (isUpd ? ' updated' : ' saved'), 'In Google Sheet ' + (isUpd ? 'updated' : 'added as a new row'));
+      chClearAll();     // save / update er por form puro faka hoy
+      $('chItem').focus();
       loadEntries();
     }).catch(function (err) {
       chBusy = false;
@@ -1887,7 +1937,7 @@
   }
   function qLoad() {
     qReady = false;
-    $('qRows').innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    $('qRows').innerHTML = '<tr><td colspan="5"><span class="ld">Loading...</span></td></tr>';
     fetch(API + '?action=quotes&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok || !j.quotes) { throw new Error(j.error || 'The new Code.gs is not deployed yet'); }
       qAll = j.quotes; qReady = true; qRender();
@@ -2058,7 +2108,7 @@
     $('ubRows').innerHTML = html || '<tr><td colspan="6" class="em">No unbilled challans</td></tr>';
   }
   function ubLoad() {
-    $('ubRows').innerHTML = '<tr><td colspan="6" class="em">Loading...</td></tr>';
+    $('ubRows').innerHTML = '<tr><td colspan="6" class="em"><span class="ld">Loading...</span></td></tr>';
     fetch(API + '?action=entries&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok) { throw new Error(j.error || 'Sheet porte parini'); }
       if (j.rows === undefined) { throw new Error('The new Code.gs is not deployed in Apps Script (Deploy \u2192 Manage deployments \u2192 New version).'); }
@@ -2143,7 +2193,7 @@
   function ubExcel() {
     var d = ubData();
     if (d.length === 0) { toast('err', 'Excel failed', 'No challans'); return; }
-    toast('load', 'Excel toiri hocche...');
+    toast('load', 'Creating Excel...');
     ubLoadXlsx(function (err) {
       if (err) { ubCsv(d); return; }
       try {
@@ -2186,7 +2236,7 @@
     var d = ubData();
     if (d.length === 0) { toast('err', 'PDF failed', 'No challans'); return; }
     var meta = ubMeta();
-    toast('load', 'PDF toiri hocche...');
+    toast('load', 'Creating PDF...');
     var fr = document.createElement('iframe');
     fr.setAttribute('aria-hidden', 'true');
     fr.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:1200px;border:0;';
@@ -2261,7 +2311,7 @@
   function vpLoad() {
     bkLoad();
     vpReady = false; vpMsg(''); $('vpDet').innerHTML = ''; $('vpDash').innerHTML = '';
-    $('vpSum').innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
+    $('vpSum').innerHTML = '<tr><td colspan="4"><span class="ld">Loading...</span></td></tr>';
     if (!$('vpD').value) { $('vpD').value = isoOf(new Date()); }
     Promise.all([vpGet('entries'), vpGet('payments'), vpGet('lists')]).then(function (a) {
       if (!a[0].rows || !a[1].payments) { throw new Error('The new Code.gs is not deployed yet (Deploy > Manage deployments > New version)'); }
@@ -2339,7 +2389,7 @@
   $('bsVp').addEventListener('click', onNav);
 
   // ================= LANGUAGE (English / Bangla) =================
-  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "পূর্বের ব্যালেন্স", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "পণ্য", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ টাকা", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill #": "বিল হয়ে গেছে (Bill #", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "পণ্যের বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল"}, lg = 'en';
+  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "পূর্বের ব্যালেন্স", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "পণ্য", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ টাকা", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill #": "বিল হয়ে গেছে (Bill #", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "পণ্যের বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল", "Creating PDF...": "PDF তৈরি হচ্ছে...", "Creating Excel...": "Excel তৈরি হচ্ছে...", "Updating challan...": "চালান আপডেট হচ্ছে...", "Saving challan...": "চালান সেভ হচ্ছে...", "Editing challan": "চালান সম্পাদনা চলছে", "Bill Report": "বিল রিপোর্ট", "Bill Submit Date": "বিল জমার তারিখ", "Location": "স্থান", "Bill Amount": "বিলের টাকা", "Received Amount": "প্রাপ্ত টাকা", "Received Date": "প্রাপ্তির তারিখ", "Due": "বকেয়া", "Paid": "পরিশোধিত", "Receive Payment": "পেমেন্ট গ্রহণ", "Total Received (Tk)": "মোট প্রাপ্ত (টাকা)", "Total Bills": "মোট বিল", "Bills with due": "বকেয়া বিল", "All bills": "সব বিল", "Due only": "শুধু বকেয়া", "Fully paid": "সম্পূর্ণ পরিশোধিত", "Show": "দেখান", "Search": "খুঁজুন", "Bills": "বিল", "No bills found": "কোনো বিল পাওয়া যায়নি", "Bill / Name / Location": "বিল / নাম / স্থান", "Allocated": "বণ্টিত"}, lg = 'en';
   try { lg = localStorage.getItem('smcLang') || 'en'; } catch (e) {}
   var lgKeys = Object.keys(LG).filter(function (k) { return k.length > 11; }).sort(function (a, b) { return b.length - a.length; });
   function lgText(t) {
@@ -2407,6 +2457,122 @@
   window.prompt = function (m, d) { return lgP(lgText(String(m)), d || ''); };
   lgApply();
 
+// ================= BILL REPORT =================
+  var brBills = [], brRecv = [], brSel = {}, brReady = false, brGroup = '', brTot = 0;
+  function brLoad() {
+    brReady = false; brSel = {}; $('brMsg').style.display = 'none'; $('brDash').innerHTML = ''; $('brPay').innerHTML = '';
+    $('brOut').innerHTML = '<span class="ld">Loading...</span>';
+    Promise.all([db.collection(COL).get(), vpGet('receipts')]).then(function (a) {
+      if (!a[1].receipts) { throw new Error('The new Code.gs is not deployed yet'); }
+      brBills = [];
+      a[0].forEach(function (doc) {
+        var d = doc.data();
+        if (d.billNo !== undefined && d.billNo !== '') { brBills.push({ no: String(d.billNo), date: d.date || '', loc: d.address || '', amt: Number(d.total) || 0, name: d.name || '' }); }
+      });
+      brBills.sort(function (p, q) { return (Number(q.no) || 0) - (Number(p.no) || 0); });
+      brRecv = a[1].receipts; brReady = true; brRender();
+    }).catch(function (e) { $('brOut').innerHTML = ''; $('brMsg').textContent = 'Could not load: ' + e.message; $('brMsg').style.display = 'block'; });
+  }
+  function brInfo() {
+    var m = {};
+    brRecv.forEach(function (r) {
+      var x = m[r.bill] || (m[r.bill] = { sum: 0, last: '' });
+      x.sum += r.amount; if (r.date > x.last) { x.last = r.date; }
+    });
+    return m;
+  }
+  function brRender() {
+    var info = brInfo(), q = $('brQ').value.trim().toLowerCase(), f = $('brF').value, tot = 0, got = 0, nDue = 0;
+    var rows = brBills.filter(function (b) {
+      var x = info[b.no] || { sum: 0 }, due = b.amt - x.sum;
+      tot += b.amt; got += x.sum; if (due > 0.005) { nDue++; }
+      if (f === 'due' && !(due > 0.005)) { return false; }
+      if (f === 'paid' && due > 0.005) { return false; }
+      return (b.no + ' ' + b.name + ' ' + b.loc).toLowerCase().indexOf(q) !== -1;
+    });
+    function card(l, v, c) { return '<div class="' + (c || '') + '">' + l + '<b>' + v + '</b></div>'; }
+    $('brDash').innerHTML = card('Total Bills', brBills.length) + card('Bill Amount', money(tot) + ' Tk') + card('Received Amount', money(got) + ' Tk') +
+      card('Total Due', money(Math.max(tot - got, 0)) + ' Tk', 'due') + card('Bills with due', nDue);
+    $('brOut').innerHTML = '<div class="sc"><table><thead><tr><th></th><th>Bill Submit Date</th><th>Bill No</th><th>Location</th><th>Bill Amount</th><th>Name</th><th>Received Amount</th><th>Received Date</th><th>Due</th></tr></thead><tbody>' +
+      (rows.map(function (b) {
+        var x = info[b.no] || { sum: 0, last: '' }, due = b.amt - x.sum;
+        return '<tr class="' + (brSel[b.no] ? 'sel' : '') + '"><td>' + (due > 0.005 ? '<input type="checkbox" data-b="' + esc(b.no) + '"' + (brSel[b.no] ? ' checked' : '') + ' style="width:auto">' : '') + '</td><td>' + esc(b.date) + '</td><td><b>#' + esc(b.no) + '</b></td><td>' + esc(b.loc) +
+          '</td><td>' + money(b.amt) + '</td><td>' + esc(b.name) + '</td><td>' + money(x.sum) + '</td><td>' + (x.last ? esc(showDate(x.last)) : '') + '</td>' +
+          (due > 0.005 ? '<td class="due">' + money(due) + '</td>' : '<td class="adv">Paid</td>') + '</tr>';
+      }).join('') || '<tr><td colspan="9">No bills found</td></tr>') + '</tbody></table></div>' + brHistory();
+    brPanel();
+  }
+  function brHistory() {
+    var g = {}, order = [];
+    brRecv.forEach(function (r) { if (!g[r.group]) { g[r.group] = { id: r.group, date: r.date, items: [], sum: 0 }; order.push(r.group); } g[r.group].items.push('#' + r.bill + ': ' + money(r.amount)); g[r.group].sum += r.amount; });
+    order.sort(function (a, b) { return g[b].date.localeCompare(g[a].date); });
+    return vpTable('Payment history', ['Received Date', 'Bills', 'Total (Tk)', ''], order.map(function (k) {
+      return vpRow([esc(showDate(g[k].date)), esc(g[k].items.join(' | ')), money(g[k].sum), '<button type="button" class="bsBtn s r" data-delr="' + esc(k) + '">Delete</button>']);
+    }));
+  }
+  function brDue(no) {
+    var b = brBills.filter(function (x) { return x.no === no; })[0], x = brInfo()[no] || { sum: 0 };
+    return b ? Math.max(Math.round((b.amt - x.sum) * 100) / 100, 0) : 0;
+  }
+  function brNos() { return Object.keys(brSel).filter(function (k) { return brSel[k]; }).sort(function (a, b) { return Number(a) - Number(b); }); }
+  function brPanel() {
+    var nos = brNos().filter(function (n) { return brDue(n) > 0; });
+    if (!nos.length) { $('brPay').innerHTML = ''; return; }
+    $('brPay').innerHTML = '<h3>Receive Payment</h3><div class="g"><label>Received Date<input type="date" id="brD" value="' + isoOf(new Date()) + '"></label>' +
+      '<label>Total Received (Tk)<input type="number" id="brT" min="0" step="any" value="' + (brTot || '') + '"></label>' +
+      nos.map(function (n) { return '<label>Bill #' + esc(n) + ' (Due ' + money(brDue(n)) + ')<input type="number" class="brA" data-n="' + esc(n) + '" min="0" step="any"></label>'; }).join('') +
+      '<label style="align-self:flex-end"><button type="button" class="bsBtn" id="brSave">Save Payment</button></label></div><p id="brSum"></p>';
+    brAlloc();
+  }
+  // total taka bill gulor moddhe krom onujayi bhag hoy; pore pratita box nijer moto bodlano jay
+  function brAlloc() {
+    var left = numOf($('brT').value);
+    Array.prototype.forEach.call(document.querySelectorAll('#brPay .brA'), function (i) {
+      var a = Math.min(left, brDue(i.getAttribute('data-n'))); left = Math.round((left - a) * 100) / 100;
+      i.value = a > 0 ? a : '';
+    });
+    brSum();
+  }
+  function brSum() {
+    var s = 0; Array.prototype.forEach.call(document.querySelectorAll('#brPay .brA'), function (i) { s += numOf(i.value); });
+    var t = numOf($('brT').value), ok = Math.abs(s - t) < 0.005;
+    $('brSum').innerHTML = 'Allocated: <b>' + money(s) + '</b> / Total: <b>' + money(t) + '</b> ' + (ok ? '' : '<b style="color:#dc2626">(must match)</b>');
+  }
+  $('brQ').oninput = function () { if (brReady) { brRender(); } };
+  $('brF').onchange = function () { if (brReady) { brRender(); } };
+  $('brOut').onchange = function (e) {
+    var b = e.target.getAttribute('data-b');
+    if (b) { brSel[b] = e.target.checked; brRender(); }
+  };
+  $('brPay').addEventListener('input', function (e) {
+    brTot = numOf(($('brT') || {}).value);
+    if (e.target.id === 'brT') { brAlloc(); } else if (e.target.className === 'brA') { brSum(); }
+  });
+  $('brPay').addEventListener('click', function (e) {
+    if (e.target.id !== 'brSave') { return; }
+    var items = [], s = 0, bad = '';
+    Array.prototype.forEach.call(document.querySelectorAll('#brPay .brA'), function (i) {
+      var a = numOf(i.value), n = i.getAttribute('data-n'); s += a;
+      if (a > brDue(n) + 0.005) { bad = 'Bill #' + n + ' amount is more than its due'; }
+      if (a > 0) { items.push({ bill: n, amount: a }); }
+    });
+    var t = numOf($('brT').value);
+    if (!brReady || !$('brD').value || !(t > 0) || !items.length) { toast('err', 'Save failed', 'Enter date and received amount'); return; }
+    if (bad) { toast('err', 'Save failed', bad); return; }
+    if (Math.abs(s - t) > 0.005) { toast('err', 'Save failed', 'Bill amounts must add up to the total received'); return; }
+    var btn = e.target; btn.disabled = true;
+    brGroup = brGroup || 'R' + Date.now() + Math.random().toString(36).slice(2, 6);
+    vpPost({ mode: 'saveReceipt', group: brGroup, date: $('brD').value, items: items }).then(function () {
+      brGroup = ''; brTot = 0; toast('ok', 'Payment saved', money(t) + ' Tk'); brLoad();
+    }).catch(function (x) { toast('err', 'Save failed', x.message); btn.disabled = false; });
+  });
+  $('brOut').addEventListener('click', function (e) {
+    var g = e.target.getAttribute('data-delr');
+    if (!g || !brReady || !window.confirm('Delete this payment?')) { return; }
+    vpPost({ mode: 'deleteReceipt', group: g }).then(function () { toast('ok', 'Deleted', ''); brLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); });
+  });
+  $('bsBr').addEventListener('click', onNav);
+
   // ================= BANK LIST =================
   var BK_DEF = ['AB Bank', 'Agrani Bank', 'Al-Arafah Islami Bank', 'Bangladesh Krishi Bank', 'Bank Asia', 'BASIC Bank', 'BRAC Bank', 'City Bank', 'Dhaka Bank', 'Dutch-Bangla Bank', 'Eastern Bank', 'IFIC Bank', 'Islami Bank Bangladesh', 'Jamuna Bank', 'Janata Bank', 'Mercantile Bank', 'Mutual Trust Bank', 'National Bank', 'NCC Bank', 'NRB Bank', 'One Bank', 'Premier Bank', 'Prime Bank', 'Pubali Bank', 'Rupali Bank', 'Sammilito Islami Bank', 'Shahjalal Islami Bank', 'Sonali Bank', 'Southeast Bank', 'Standard Chartered', 'Trust Bank', 'United Commercial Bank (UCB)', 'Uttara Bank'];
   var bkList = BK_DEF.slice(), bkReady = false, BK_IDS = ['vpM', 'diM'];
@@ -2464,7 +2630,7 @@
   var DI_IN = { recv: 1, loanRecv: 1, loanBack: 1, loanTaken: 1 };
   function diLoad() {
     bkLoad();
-    diReady = false; $('diMsg').style.display = 'none'; $('diDash').innerHTML = ''; $('diOut').innerHTML = 'Loading...';
+    diReady = false; $('diMsg').style.display = 'none'; $('diDash').innerHTML = ''; $('diOut').innerHTML = '<span class="ld">Loading...</span>';
     if (!$('diMon').value) { $('diMon').value = isoOf(new Date()).slice(0, 7); }
     if (!$('diD').value) { $('diD').value = isoOf(new Date()); }
     Promise.all([vpGet('diary'), vpGet('lists'), vpGet('entries')]).then(function (a) {
@@ -2545,6 +2711,7 @@
     if (g === 'ub') { showView('ub'); ubLoad(); }
     if (g === 'vp') { showView('vp'); vpLoad(); }
     if (g === 'di') { showView('di'); diLoad(); }
+    if (g === 'br') { showView('br'); brLoad(); }
   }
   $('bsDash').addEventListener('click', onNav);
   $('bsCh').addEventListener('click', onNav);

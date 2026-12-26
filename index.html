@@ -404,6 +404,23 @@
 #bsBr .cds b{display:block;font-size:19px;color:#56286B}
 #bsBr .cds .due,#bsBr .cds .adv{border-color:transparent}#bsBr .cds .due,#bsBr .cds .adv,#bsBr .cds .due b,#bsBr .cds .adv b{color:#fff}
 #bsBr tr.sel td:not(.due){background:#eef5fc}
+#bsAc{display:none;max-width:1100px;margin:0 auto;padding:14px;background:#fff;border:1px solid #333}
+#bsAc h2,#bsAc h3{color:#56286B;margin:0 0 10px}#bsAc h3{font-size:16px;margin-top:18px}
+#bsAc .g{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #56286B;background:#f5f9fd;padding:12px}
+#bsAc label{flex:1;min-width:150px;font-size:12px;font-weight:700}
+#bsAc input,#bsAc select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:8px;border:1px solid #999;font:inherit;background:#fff;color:#000}
+#bsAc .sc{overflow-x:auto}#bsAc table{width:100%;border-collapse:collapse;font-size:13px}
+#bsAc th{background:#56286B;color:#fff;padding:8px;text-align:center}
+#bsAc td{border-bottom:1px solid #ddd;padding:8px;text-align:center;color:#000}
+#bsAc .due{background:#dc2626;color:#fff;font-weight:700}#bsAc .adv{background:#16a34a;color:#fff;font-weight:700}
+#bsAc .msg{background:#fff3cd;color:#7a5200;padding:10px;margin-bottom:10px;display:none}
+#bsAc .cds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+#bsAc .cds div{flex:1;min-width:150px;border:1px solid #ccc;border-top:4px solid #1F6FC0;padding:10px 12px;font-size:12px;color:#000}
+#bsAc .cds b{display:block;font-size:19px;color:#56286B}
+#bsAc .cds .due,#bsAc .cds .adv{border-color:transparent}#bsAc .cds .due,#bsAc .cds .adv,#bsAc .cds .due b,#bsAc .cds .adv b{color:#fff}
+#bsAc .sub{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#bsAc .sub button.on{background:#56286B;color:#fff}#bsAc .sub button{background:#e9e1ee;color:#56286B}
+#bsAc .tl td:first-child{text-align:left}#bsAc tr.tot td{font-weight:700;background:#f0eaf3}#bsAc .pos{color:#16a34a;font-weight:700}#bsAc .neg{color:#dc2626;font-weight:700}#bsAc .v{display:none}
+@media print{#bsAc{display:none!important}}
 </style>
 
 <div id="bsBan" class="bsBan"></div>
@@ -418,6 +435,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <div class="top">
     <h2>Invoice Dashboard</h2>
@@ -448,6 +466,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <h2>Challan Entry and Report</h2>
 
@@ -478,6 +497,7 @@
       <div class="fld full"><div class="fl"><label for="chVendor">Vendor Name</label><button type="button" class="lmb" data-lm="vendor">Edit list</button></div><select id="chVendor"></select></div>
       <label>Challan No<input type="text" id="chNo" autocomplete="off" placeholder="57346"></label>
       <label>Delivery Qty<input type="number" step="any" id="chQty" placeholder="0"></label>
+      <label>Purchase Rate (Tk)<input type="number" step="any" id="chPRateIn" placeholder="0"></label>
       <label>Purchase Amount (Tk)<input type="number" step="any" id="chPAmt" placeholder="0"></label>
       <label>Sales Rate (Tk)<input type="number" step="any" id="chSRate" placeholder="0"></label>
       <div class="fld full"><div class="fl"><label for="chArea">Area Name</label><button type="button" class="lmb" data-lm="area">Edit list</button></div><select id="chArea"></select></div>
@@ -510,6 +530,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <div class="ptop">
     <h2>Pad / Quotation</h2>
@@ -527,6 +548,79 @@
   <iframe id="padFrame" title="S.M. Corporation Quotation Pad"></iframe>
 </div>
 
+<!-- ================= ACCOUNTS ================= -->
+<div id="bsAc" class="bsWrap">
+  <div class="bsNav">
+
+    <button type="button" class="bsTab" data-go="dash">Invoices</button>
+
+    <button type="button" class="bsTab" data-go="ch">Challan Entry</button>
+
+    <button type="button" class="bsTab" data-go="pad">Pad / Quotation</button>
+
+    <button type="button" class="bsTab" data-go="ub">Unbilled Challan</button>
+
+    <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
+
+    <button type="button" class="bsTab" data-go="di">Diary</button>
+
+    <button type="button" class="bsTab" data-go="br">Bill Report</button>
+
+    <button type="button" class="bsTab on" data-go="ac">Accounts</button>
+
+  </div>
+  <h2>Accounts</h2>
+  <div class="msg" id="acMsg"></div>
+  <div class="g">
+    <label>From<input type="date" id="acFr"></label>
+    <label>To<input type="date" id="acTo"></label>
+    <label style="flex:3;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end"><button type="button" class="bsBtn s" data-p="m">This Month</button><button type="button" class="bsBtn s" data-p="l">Last Month</button><button type="button" class="bsBtn s" data-p="y">This Year</button><button type="button" class="bsBtn s" data-p="a">All Time</button></label>
+  </div>
+  <div class="sub" id="acSub"><button type="button" class="bsBtn s on" data-v="ov">Overview</button><button type="button" class="bsBtn s" data-v="sl">Sales</button><button type="button" class="bsBtn s" data-v="pu">Purchase</button><button type="button" class="bsBtn s" data-v="ca">Cash</button><button type="button" class="bsBtn s" data-v="ba">Bank</button><button type="button" class="bsBtn s" data-v="cu">Customers</button><button type="button" class="bsBtn s" data-v="su">Suppliers</button><button type="button" class="bsBtn s" data-v="ex">Expenses</button><button type="button" class="bsBtn s" data-v="pr">Payroll</button><button type="button" class="bsBtn s" data-v="tx">Tax &amp; VAT</button><button type="button" class="bsBtn s" data-v="ln">Loans &amp; Liabilities</button><button type="button" class="bsBtn s" data-v="rp">Financial Reports</button><button type="button" class="bsBtn s" data-v="ld">Ledger</button><button type="button" class="bsBtn s" data-v="lg">Cash Book</button><button type="button" class="bsBtn s" data-v="en">Add Entry</button><button type="button" class="bsBtn s" data-v="iv">Investors</button></div>
+  <div id="acV_ov" class="v"></div>
+  <div id="acV_sl" class="v"></div>
+  <div id="acV_pu" class="v"></div>
+  <div id="acV_ca" class="v"></div>
+  <div id="acV_cu" class="v"></div>
+  <div id="acV_su" class="v"></div>
+  <div id="acV_ex" class="v"></div>
+  <div id="acV_pr" class="v"></div>
+  <div id="acV_tx" class="v"></div>
+  <div id="acV_ln" class="v"></div>
+  <div id="acV_rp" class="v"></div>
+  <div id="acV_ld" class="v"></div>
+  <div id="acV_lg" class="v"></div>
+  <div id="acV_ba" class="v"><div id="acBaMain"></div>
+    <h3>Bank Reconciliation</h3>
+    <div class="g"><label>Bank Account<select id="acRB"></select></label><label>Statement Date<input type="date" id="acRD"></label><label>Closing Balance per Bank Statement<input type="number" id="acRS" step="any"></label><label style="align-self:flex-end"><button type="button" class="bsBtn" id="acRC">Reconcile</button></label></div>
+    <div id="acRR"></div></div>
+  <div id="acV_en" class="v">
+    <p><small>Customer receipts (Bill Report), vendor payments and Diary entries come in automatically. Add only the other items here.</small></p>
+    <div class="g">
+      <label>Entry Type<select id="acT0"><option value="expense">Expense</option><option value="income">Other Income</option><option value="opening">Opening Balance</option><option value="capital">Investor Capital In</option><option value="withdraw">Investor Withdrawal</option><option value="profitPaid">Profit Paid to Investor</option><option value="transfer">Transfer Between Accounts</option><option value="salesReturn">Sales Return</option><option value="salesDiscount">Sales Discount</option><option value="purchaseReturn">Purchase Return</option><option value="purchaseDiscount">Purchase Discount</option><option value="tax">Tax &amp; VAT</option></select></label>
+      <label>Date<input type="date" id="acD"></label>
+      <label id="acHB">Expense Head<input id="acH" list="acHL" placeholder="e.g. Rent, Salary"><datalist id="acHL"></datalist></label>
+      <label id="acPB" style="display:none">Investor<select id="acP"></select></label>
+      <label id="acQB" style="display:none">Customer<input id="acQ" list="acQL"><datalist id="acQL"></datalist></label>
+      <label id="acKB" style="display:none">Kind<select id="acK"><option>VAT Payable</option><option>VAT Receivable</option><option>TDS</option><option>VDS</option><option>Tax Payment</option></select></label>
+      <label>Account / Method<select id="acM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option><option>Petty Cash</option></select></label>
+      <label id="acTB" style="display:none">Transfer To<select id="acT"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option><option>Petty Cash</option></select></label>
+      <label>Amount (Tk)<input type="number" id="acA" min="0" step="any"></label>
+      <label>Note<input id="acN"></label>
+      <label style="align-self:flex-end"><button type="button" class="bsBtn" id="acSave">Save</button></label>
+    </div>
+    <div id="acEList"></div>
+  </div>
+  <div id="acV_iv" class="v">
+    <div class="g">
+      <label>Investor Name<input id="ivN"></label>
+      <label>Profit Share %<input type="number" id="ivS" min="0" max="100" step="any"></label>
+      <label style="align-self:flex-end"><button type="button" class="bsBtn" id="ivSave">Save Investor</button></label>
+    </div>
+    <div id="ivOut"></div>
+  </div>
+</div>
+
 <!-- ================= BILL REPORT ================= -->
 <div id="bsBr" class="bsWrap">
   <div class="bsNav">
@@ -537,6 +631,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab on" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <h2>Bill Report</h2>
   <div class="msg" id="brMsg"></div>
@@ -559,6 +654,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab on" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <h2>Diary</h2>
   <div class="msg" id="diMsg"></div>
@@ -569,7 +665,12 @@
     <label id="diVBox" style="display:none">Vendor / Supplier<select id="diV"></select></label>
     <label id="diLBox">Is this loan money?<select id="diL"><option value="">No</option><option value="1">Yes, loan</option></select></label>
     <label>Date<input type="date" id="diD"></label>
+    <label id="diHBox" style="display:none">Expense Head<select id="diH"><option>Office Rent</option><option>Employee Salary</option><option>Employee Advance</option><option>Transportation Cost</option><option>Delivery Charge</option><option>Loading &amp; Unloading</option><option>Electricity Bill</option><option>Internet Bill</option><option>Stationery</option><option>Maintenance Cost</option><option>Bank Charge</option><option>Other Expenses</option></select></label>
+    <label id="diLTBox" style="display:none">Loan Type<select id="diLT"><option>Bank Loan</option><option>Owner's Loan</option><option>Short-term Loan</option><option>Long-term Loan</option></select></label>
     <label>Description / Name<input id="diN"></label>
+    <div id="diPay" style="display:none;flex:1 1 100%;gap:8px;flex-wrap:wrap;border:1px dashed #56286B;padding:8px"><b style="flex:1 1 100%;font-size:12px">Payroll: Description / Name = Employee name. Net Salary = Basic + Allowance + Overtime - Advance - Deduction</b>
+      <label>Salary Month<input type="month" id="diPM"></label><label>Basic Salary<input type="number" id="diB" min="0" step="any"></label><label>Allowance<input type="number" id="diAl" min="0" step="any"></label>
+      <label>Overtime<input type="number" id="diOt" min="0" step="any"></label><label>Advance Salary (deducted)<input type="number" id="diAd" min="0" step="any"></label><label>Salary Deduction<input type="number" id="diDd" min="0" step="any"></label></div>
     <label>Payment Method<select id="diM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>
     <label>Amount (Tk)<input type="number" id="diA" min="0" step="any"></label>
     <label style="align-self:flex-end"><button type="button" class="bsBtn" id="diSave">Save</button></label>
@@ -588,6 +689,7 @@
     <button type="button" class="bsTab on" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <h2>Vendor Payment</h2>
   <div class="msg" id="vpMsg"></div>
@@ -615,6 +717,7 @@
     <button type="button" class="bsTab" data-go="vp">Vendor Payment</button>
     <button type="button" class="bsTab" data-go="di">Diary</button>
     <button type="button" class="bsTab" data-go="br">Bill Report</button>
+    <button type="button" class="bsTab" data-go="ac">Accounts</button>
   </div>
   <h2>Unbilled Challans</h2>
   <div class="flt">
@@ -659,9 +762,9 @@
       </div>
       <div>
         <b>A/c Name:</b> SM CORPORATION <br>
-        <b>A/c No:</b> 3108 1360 53557<br>
-        Prime Bank Ltd. IBB Dilkusha Branch<br>
-        <b>Routing No:</b> 170272892<br>
+        <b>A/c No:</b> 2198 1720 13711<br>
+        Prime Bank Ltd. Bashabo Branch<br>
+        <b>Routing No:</b> 170270973<br>
         <b>PO Number:</b> <input type="text" id="cPO" class="inl" placeholder="Enter PO Number">
       </div>
     </div>
@@ -796,6 +899,7 @@
     $('bsVp').style.display = v === 'vp' ? 'block' : 'none';
     $('bsDi').style.display = v === 'di' ? 'block' : 'none';
     $('bsBr').style.display = v === 'br' ? 'block' : 'none';
+    $('bsAc').style.display = v === 'ac' ? 'block' : 'none';
     if (v === 'inv') { preloadChallans(); }
     window.scrollTo(0, 0);
   }
@@ -1091,8 +1195,8 @@
           '<td style="' + base + 'width:50%;border-right:1px solid #333;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
             '<b style="color:#000;">Name:</b><br>' + esc(d.name) + '<br><b style="color:#000;">Address:</b><br>' + esc(d.address) + '</td>' +
           '<td style="' + base + 'width:50%;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
-            '<b style="color:#000;">A/c Name:</b> SM CORPORATION.<br><b style="color:#000;">A/c No:</b> 3108 1360 53557<br>' +
-            'Prime Bank Ltd. IBB Dilkusha Branch<br><b style="color:#000;">Routing No:</b> 170272892<br>' +
+            '<b style="color:#000;">A/c Name:</b> SM CORPORATION.<br><b style="color:#000;">A/c No:</b> 2198 1720 13711<br>' +
+            'Prime Bank Ltd. Bashabo Branch<br><b style="color:#000;">Routing No:</b> 170270973<br>' +
             '<b style="color:#000;">PO Number:</b> ' + esc(d.po) + '</td>' +
         '</tr></table>' +
         '<table style="width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid #333;border-top:0;">' +
@@ -1602,8 +1706,12 @@
   }
 
   // ----- form -----
+  // Purchase Rate ba Purchase Amount je kono ekta likhle arekta nije hishab hoy
+  var chLast = 'a';
+  function chRound(n, d) { return String(Math.round(n * Math.pow(10, d)) / Math.pow(10, d)); }
   function chCalc() {
     var q = numOf($('chQty').value), pa = numOf($('chPAmt').value), sr = numOf($('chSRate').value);
+    if (chLast !== 'r') { $('chPRateIn').value = (q > 0 && pa > 0) ? chRound(pa / q, 4) : ''; }
     var sa = q * sr, pl = sa - pa;
     $('chPRate').textContent = q > 0 ? (pa / q).toFixed(4) : '0';
     $('chSAmt').textContent = money(sa);
@@ -1620,7 +1728,7 @@
   // entry sheshe: Date / Item / Vendor / Area / RFL / Sales Rate thakbe (porer challan tai druto likha jay)
   function chResetKeep() {
     chExitEdit();
-    $('chNo').value = ''; $('chQty').value = ''; $('chPAmt').value = '';
+    $('chNo').value = ''; $('chQty').value = ''; $('chPAmt').value = ''; $('chPRateIn').value = ''; chLast = 'a';
     chCalc();
     $('chNo').focus();
   }
@@ -1637,7 +1745,7 @@
     chEdit = x.challan;
     $('chDate').value = x.date || isoOf(new Date());
     setSel('chItem', x.item); setSel('chVendor', x.vendor); $('chNo').value = x.challan;
-    $('chQty').value = x.qty; $('chPAmt').value = x.pAmt; $('chSRate').value = x.sRate;
+    chLast = 'a'; $('chQty').value = x.qty; $('chPAmt').value = x.pAmt; $('chSRate').value = x.sRate;
     setSel('chArea', x.area); setSel('chRfl', x.rfl);
     $('chNo').readOnly = (x.bill !== '' || x.reBill !== '');
     $('chFormTitle').textContent = 'Editing challan: ' + x.challan + ($('chNo').readOnly ? '  (already billed, so the challan number cannot be changed)' : '');
@@ -1699,7 +1807,21 @@
   $('chSave').onclick = chSave;
   $('chClear').onclick = chClearAll;
   $('chCancel').onclick = chClearAll;
-  ['chQty', 'chPAmt', 'chSRate'].forEach(function (id) { $(id).addEventListener('input', chCalc); });
+  $('chPRateIn').addEventListener('input', function () {
+    chLast = 'r';
+    var v = numOf($('chPRateIn').value) * numOf($('chQty').value);
+    $('chPAmt').value = v > 0 ? chRound(v, 2) : '';
+    chCalc();
+  });
+  $('chPAmt').addEventListener('input', function () { chLast = 'a'; chCalc(); });
+  $('chQty').addEventListener('input', function () {
+    if (chLast === 'r') {
+      var v = numOf($('chPRateIn').value) * numOf($('chQty').value);
+      $('chPAmt').value = v > 0 ? chRound(v, 2) : '';
+    }
+    chCalc();
+  });
+  $('chSRate').addEventListener('input', chCalc);
   ['chNo', 'chQty', 'chPAmt', 'chSRate'].forEach(function (id) {
     $(id).addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); chSave(); } });
   });
@@ -2389,7 +2511,7 @@
   $('bsVp').addEventListener('click', onNav);
 
   // ================= LANGUAGE (English / Bangla) =================
-  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "পূর্বের ব্যালেন্স", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "পণ্য", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ টাকা", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill #": "বিল হয়ে গেছে (Bill #", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "পণ্যের বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল", "Creating PDF...": "PDF তৈরি হচ্ছে...", "Creating Excel...": "Excel তৈরি হচ্ছে...", "Updating challan...": "চালান আপডেট হচ্ছে...", "Saving challan...": "চালান সেভ হচ্ছে...", "Editing challan": "চালান সম্পাদনা চলছে", "Bill Report": "বিল রিপোর্ট", "Bill Submit Date": "বিল জমার তারিখ", "Location": "স্থান", "Bill Amount": "বিলের টাকা", "Received Amount": "প্রাপ্ত টাকা", "Received Date": "প্রাপ্তির তারিখ", "Due": "বকেয়া", "Paid": "পরিশোধিত", "Receive Payment": "পেমেন্ট গ্রহণ", "Total Received (Tk)": "মোট প্রাপ্ত (টাকা)", "Total Bills": "মোট বিল", "Bills with due": "বকেয়া বিল", "All bills": "সব বিল", "Due only": "শুধু বকেয়া", "Fully paid": "সম্পূর্ণ পরিশোধিত", "Show": "দেখান", "Search": "খুঁজুন", "Bills": "বিল", "No bills found": "কোনো বিল পাওয়া যায়নি", "Bill / Name / Location": "বিল / নাম / স্থান", "Allocated": "বণ্টিত", "Selected bills": "নির্বাচিত বিল", "Total Bill Amount": "মোট বিলের টাকা", "Fill total due": "মোট বকেয়া বসান"}, lg = 'en';
+  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "প্রারম্ভিক জের", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "পণ্য", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill #": "বিল হয়ে গেছে (Bill #", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল", "Creating PDF...": "PDF তৈরি হচ্ছে...", "Creating Excel...": "Excel তৈরি হচ্ছে...", "Updating challan...": "চালান আপডেট হচ্ছে...", "Saving challan...": "চালান সেভ হচ্ছে...", "Editing challan": "চালান সম্পাদনা চলছে", "Bill Report": "বিল রিপোর্ট", "Bill Submit Date": "বিল জমার তারিখ", "Location": "স্থান", "Bill Amount": "বিলের টাকা", "Received Amount": "প্রাপ্ত টাকা", "Received Date": "প্রাপ্তির তারিখ", "Due": "বকেয়া", "Paid": "পরিশোধিত", "Receive Payment": "পেমেন্ট গ্রহণ", "Total Received (Tk)": "মোট প্রাপ্ত (টাকা)", "Total Bills": "মোট বিল", "Bills with due": "বকেয়া বিল", "All bills": "সব বিল", "Due only": "শুধু বকেয়া", "Fully paid": "সম্পূর্ণ পরিশোধিত", "Show": "দেখান", "Search": "খুঁজুন", "Bills": "বিল", "No bills found": "কোনো বিল পাওয়া যায়নি", "Bill / Name / Location": "বিল / নাম / স্থান", "Allocated": "বণ্টিত", "Selected bills": "নির্বাচিত বিল", "Total Bill Amount": "মোট বিলের টাকা", "Fill total due": "মোট বকেয়া বসান", "Accounts": "হিসাব", "Overview": "সারসংক্ষেপ", "Profit & Loss": "লাভ-ক্ষতি", "Cash Book": "ক্যাশ বুক", "Add Entry": "এন্ট্রি যোগ", "Investors": "বিনিয়োগকারী", "From": "শুরু", "To": "শেষ", "This Month": "এই মাস", "Last Month": "গত মাস", "This Year": "এই বছর", "All Time": "সব সময়", "Total Receipts": "মোট প্রাপ্তি", "Total Payments": "মোট পেমেন্ট", "Closing Balance": "সমাপনী জের", "Sales": "বিক্রয়", "Purchase Cost": "ক্রয় খরচ", "Gross Profit": "মোট লাভ", "Expenses": "খরচ", "Net Profit": "নিট লাভ", "Net Loss": "নিট ক্ষতি", "Account-wise Balance": "অ্যাকাউন্ট অনুযায়ী ব্যালেন্স", "Account": "অ্যাকাউন্ট", "Opening": "শুরু", "Receipts": "প্রাপ্তি", "Payments": "পেমেন্ট", "Closing": "শেষ", "Financial Position (till date)": "আর্থিক অবস্থা (আজ পর্যন্ত)", "Total Assets": "মোট সম্পদ", "Total Liabilities": "মোট দায়", "Net Worth (Assets - Liabilities)": "নিট সম্পদ (সম্পদ - দায়)", "Profit & Loss Statement": "লাভ-ক্ষতির বিবরণী", "Month-wise Summary": "মাস অনুযায়ী সারসংক্ষেপ", "Total Expenses": "মোট খরচ", "Expense Head": "খরচের খাত", "Income Head": "আয়ের খাত", "Expense": "খরচ", "Other Income": "অন্যান্য আয়", "Investor Capital In": "বিনিয়োগ জমা", "Investor Withdrawal": "বিনিয়োগ উত্তোলন", "Profit Paid to Investor": "বিনিয়োগকারীকে লাভ প্রদান", "Transfer Between Accounts": "অ্যাকাউন্টের মধ্যে স্থানান্তর", "Transfer To": "যে অ্যাকাউন্টে", "Investor": "বিনিয়োগকারী", "Investor Name": "বিনিয়োগকারীর নাম", "Profit Share %": "লাভের অংশ %", "Save Investor": "বিনিয়োগকারী সেভ", "Investor Statement": "বিনিয়োগকারীর বিবরণী", "Capital In": "জমা মূলধন", "Withdrawn": "উত্তোলন", "Capital Balance": "মূলধন ব্যালেন্স", "Profit Paid": "প্রদত্ত লাভ", "Payable to Investor": "বিনিয়োগকারীকে দেয়", "Download CSV": "CSV ডাউনলোড", "All accounts": "সব অ্যাকাউন্ট", "Entries": "এন্ট্রি", "Note": "নোট", "Source": "উৎস", "Details": "বিবরণ", "Receipt": "প্রাপ্তি", "Payment": "পেমেন্ট", "Balance": "ব্যালেন্স", "Account / Method": "অ্যাকাউন্ট / মাধ্যম", "Entry saved": "এন্ট্রি সেভ হয়েছে", "Investor saved": "বিনিয়োগকারী সেভ হয়েছে", "Customer Receipt": "গ্রাহকের পেমেন্ট", "Head / Investor": "খাত / বিনিয়োগকারী", "of which Investor capital (net)": "এর মধ্যে বিনিয়োগকারীর মূলধন (নিট)", "Earnings above capital": "মূলধনের অতিরিক্ত আয়", "Purchase Rate (Tk)": "ক্রয় দর (টাকা)", "Ledger": "লেজার", "Receivable / Payable": "পাওনা / দেনা", "Ledger Type": "লেজারের ধরন", "Loan Party": "ঋণের পক্ষ", "Cash / Bank Account": "নগদ / ব্যাংক অ্যাকাউন্ট", "Debit": "ডেবিট", "Credit": "ক্রেডিট", "Customers (Bills)": "গ্রাহক (বিল)", "Vendors / Suppliers": "ভেন্ডর / সরবরাহকারী", "Loan Parties": "ঋণের পক্ষ", "Billed": "বিল", "Purchased": "ক্রয়", "Given / Repaid": "দেওয়া / পরিশোধ", "Total / Closing": "মোট / শেষ জের", "Click a row to open that party's ledger.": "লেজার দেখতে সারিতে ক্লিক করুন।", "No records for this ledger type": "এই লেজারে কোনো তথ্য নেই", "Purchase": "ক্রয়", "Customers": "গ্রাহক", "Suppliers": "সরবরাহকারী", "Payroll": "বেতন", "Tax & VAT": "ট্যাক্স ও ভ্যাট", "Loans & Liabilities": "ঋণ ও দায়", "Financial Reports": "আর্থিক প্রতিবেদন", "Petty Cash": "পেটি ক্যাশ", "Daily Sales": "দৈনিক বিক্রয়", "Daily Purchase": "দৈনিক ক্রয়", "Daily Cash Book": "দৈনিক ক্যাশ বুক", "Monthly Sales Report": "মাসিক বিক্রয় প্রতিবেদন", "Supplier-wise Purchase": "সরবরাহকারী অনুযায়ী ক্রয়", "Purchase Due": "ক্রয়ের বকেয়া", "Net Sales": "নিট বিক্রয়", "Net Purchase": "নিট ক্রয়", "Sales Return": "বিক্রয় ফেরত", "Sales Discount": "বিক্রয় ছাড়", "Purchase Return": "ক্রয় ফেরত", "Purchase Discount": "ক্রয় ছাড়", "Cash In": "নগদ প্রাপ্তি", "Cash Out": "নগদ প্রদান", "Bank Deposit (Cash to Bank)": "ব্যাংক জমা (নগদ থেকে)", "Bank Withdrawal (Bank to Cash)": "ব্যাংক উত্তোলন (নগদে)", "Bank Transfer (Bank to Bank)": "ব্যাংক ট্রান্সফার", "Bank Charges": "ব্যাংক চার্জ", "Cheque Payments": "চেক পেমেন্ট", "Bank Reconciliation": "ব্যাংক রিকনসিলিয়েশন", "Reconcile": "মিলিয়ে দেখুন", "Customer Name": "গ্রাহকের নাম", "Supplier Name": "সরবরাহকারীর নাম", "Previous Due": "আগের বকেয়া", "Total Sales": "মোট বিক্রয়", "Current Due": "বর্তমান বকেয়া", "Current Payable": "বর্তমান দেনা", "Employee Name": "কর্মচারীর নাম", "Basic Salary": "মূল বেতন", "Allowance": "ভাতা", "Overtime": "ওভারটাইম", "Advance Salary": "অগ্রিম বেতন", "Salary Deduction": "বেতন কর্তন", "Net Salary": "নিট বেতন", "Payroll Sheet": "বেতন শীট", "VAT Payable": "ভ্যাট দেনা", "VAT Receivable": "ভ্যাট পাওনা", "TDS": "উৎসে কর (TDS)", "VDS": "উৎসে ভ্যাট (VDS)", "Tax Payment": "ট্যাক্স পরিশোধ", "Total Loans We Owe": "মোট ঋণ (আমরা দেনাদার)", "Trial Balance": "ট্রায়াল ব্যালেন্স", "Balance Sheet": "ব্যালেন্স শিট", "Cash Flow Statement": "ক্যাশ ফ্লো স্টেটমেন্ট", "Accounts Receivable Report": "পাওনা প্রতিবেদন", "Accounts Payable Report": "দেনা প্রতিবেদন", "Stock Report": "স্টক প্রতিবেদন", "Monthly Income & Expense Report": "মাসিক আয়-ব্যয় প্রতিবেদন", "Save this period to Google Sheet": "এই সময় Google Sheet-এ সেভ করুন", "Create / update all months": "সব মাস তৈরি / আপডেট", "Salary Month": "বেতনের মাস", "Loan Type": "ঋণের ধরন", "Kind": "ধরন", "Customer / Purchaser": "গ্রাহক / ক্রেতা"}, lg = 'en';
   try { lg = localStorage.getItem('smcLang') || 'en'; } catch (e) {}
   var lgKeys = Object.keys(LG).filter(function (k) { return k.length > 11; }).sort(function (a, b) { return b.length - a.length; });
   function lgText(t) {
@@ -2516,6 +2638,7 @@
   }
   function brNos() { return Object.keys(brSel).filter(function (k) { return brSel[k]; }).sort(function (a, b) { return Number(a) - Number(b); }); }
   function brPanel() {
+    var keep = $('brM') ? [$('brM').value, $('brMBank').value] : null;
     var nos = brNos().filter(function (n) { return brDue(n) > 0; });
     if (!nos.length) { $('brPay').innerHTML = ''; return; }
     var sumAmt = 0, sumDue = 0;
@@ -2524,12 +2647,15 @@
     });
     $('brPay').innerHTML = '<h3>Receive Payment</h3><div class="g"><label>Received Date<input type="date" id="brD" value="' + isoOf(new Date()) + '"></label>' +
       '<label>Total Received (Tk)<input type="number" id="brT" min="0" step="any" value="' + (brTot || '') + '"></label>' +
+      '<label>Method<select id="brM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>' +
       nos.map(function (n) { return '<label>Bill #' + esc(n) + ' (Due ' + money(brDue(n)) + ')<input type="number" class="brA" data-n="' + esc(n) + '" min="0" step="any"></label>'; }).join('') +
       '<label style="align-self:flex-end"><button type="button" class="bsBtn" id="brSave">Save Payment</button></label></div>' +
       '<div id="brTot" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0;padding:10px 14px;background:#eef5fc;border:2px solid #1F6FC0;font-size:14px;color:#000">' +
       '<span>Selected bills: <b>' + nos.length + '</b></span><span>Total Bill Amount: <b style="font-size:18px;color:#56286B">' + money(sumAmt) + ' Tk</b></span>' +
       '<span>Total Due: <b style="font-size:18px;color:#dc2626">' + money(sumDue) + ' Tk</b></span>' +
       '<button type="button" class="bsBtn s" id="brFill">Fill total due</button></div><p id="brSum"></p>';
+    bkAttach('brM'); bkFill();
+    if (keep) { $('brM').value = keep[0]; $('brM').dispatchEvent(new Event('change')); $('brMBank').value = keep[1]; }
     brAlloc();
   }
   // total taka bill gulor moddhe krom onujayi bhag hoy; pore pratita box nijer moto bodlano jay
@@ -2572,9 +2698,11 @@
     if (!brReady || !$('brD').value || !(t > 0) || !items.length) { toast('err', 'Save failed', 'Enter date and received amount'); return; }
     if (bad) { toast('err', 'Save failed', bad); return; }
     if (Math.abs(s - t) > 0.005) { toast('err', 'Save failed', 'Bill amounts must add up to the total received'); return; }
+    var meth = bkMethod('brM');
+    if (!meth) { toast('err', 'Save failed', 'Select a bank'); return; }
     var btn = e.target; btn.disabled = true;
     brGroup = brGroup || 'R' + Date.now() + Math.random().toString(36).slice(2, 6);
-    vpPost({ mode: 'saveReceipt', group: brGroup, date: $('brD').value, items: items }).then(function () {
+    vpPost({ mode: 'saveReceipt', group: brGroup, date: $('brD').value, method: meth, items: items }).then(function () {
       brGroup = ''; brTot = 0; toast('ok', 'Payment saved', money(t) + ' Tk'); brLoad();
     }).catch(function (x) { toast('err', 'Save failed', x.message); btn.disabled = false; });
   });
@@ -2585,12 +2713,583 @@
   });
   $('bsBr').addEventListener('click', onNav);
 
+// ================= ACCOUNTS =================
+  var AC = null, acView = 'ov', acInit = false, acAuto = false, acEntId = '', ivEntId = '', acRepUrl = '';
+  var AC_T = { expense: 'Expense', income: 'Other Income', opening: 'Opening Balance', capital: 'Investor Capital In', withdraw: 'Investor Withdrawal', profitPaid: 'Profit Paid to Investor', transfer: 'Transfer', salesReturn: 'Sales Return', salesDiscount: 'Sales Discount', purchaseReturn: 'Purchase Return', purchaseDiscount: 'Purchase Discount', tax: 'Tax & VAT' };
+  var TAX_K = ['VAT Payable', 'VAT Receivable', 'TDS', 'VDS', 'Tax Payment'];
+  var DEF_LOAN = 'Short-term Loan', MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function acMsg(t) { $('acMsg').textContent = t; $('acMsg').style.display = t ? 'block' : 'none'; }
+  function acPreset(p) {
+    var n = new Date(), y = n.getFullYear(), m = n.getMonth(), a = null, b = null;
+    if (p === 'm') { a = new Date(y, m, 1); b = new Date(y, m + 1, 0); }
+    if (p === 'l') { a = new Date(y, m - 1, 1); b = new Date(y, m, 0); }
+    if (p === 'y') { a = new Date(y, 0, 1); b = new Date(y, 11, 31); }
+    $('acFr').value = a ? isoOf(a) : ''; $('acTo').value = b ? isoOf(b) : '';
+  }
+  function acInvIso(d) {
+    var m = String(d || '').match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+    return m ? m[3] + '-' + pad(Number(m[2])) + '-' + pad(Number(m[1])) : '';
+  }
+  function acLoad() {
+    AC = null; acMsg(''); bkLoad();
+    if (!acInit) { acPreset('m'); acInit = true; }
+    if (!$('acD').value) { $('acD').value = isoOf(new Date()); }
+    $('acV_ov').innerHTML = '<span class="ld">Loading...</span>'; acShow();
+    Promise.all([vpGet('entries'), db.collection(COL).get(), vpGet('receipts'), vpGet('diary'), vpGet('accounts')]).then(function (a) {
+      if (!a[2].receipts || !a[3].diary || !a[4].acc) { throw new Error('The new Code.gs is not deployed yet'); }
+      var inv = [];
+      a[1].forEach(function (d) { var x = d.data(); if (x.billNo !== undefined && x.billNo !== '') { inv.push({ no: String(x.billNo), amt: Number(x.total) || 0, name: String(x.name || '').trim(), date: acInvIso(x.date) }); } });
+      AC = { ent: a[0].rows || [], inv: inv, rec: a[2].receipts, dia: a[3].diary, acc: a[4].acc, ivs: a[4].investors || [] };
+      acBuild(); acRender();
+      if (!acAuto) { acAuto = true; acSync(isoOf(new Date()).slice(0, 7), true); }
+    }).catch(function (e) { $('acV_ov').innerHTML = ''; acMsg('Could not load: ' + e.message); });
+  }
+  // sob source ek jaygay: L = cash/bank lenden, X = khoroch, P = payroll, baki gulo alada list
+  function acBuild() {
+    var L = [], X = [], P = [], EA = [], SR = [], SD = [], PR = [], PD = [], TX = [];
+    function m(x) { return String(x || 'Cash').trim() || 'Cash'; }
+    var CAT = { recv: 'othRcpt', loanRecv: 'loanIn', loanTaken: 'loanIn', loanBack: 'loanBack', vendor: 'vend', material: 'vend', office: 'exp', other: 'exp', loanGiven: 'loanGiven', loanPaid: 'loanPaid' };
+    AC.dia.forEach(function (r) {
+      var a = numOf(r.amount), inn = DI_IN[r.type], cat = CAT[r.type] || 'exp', h = r.head || '';
+      if ((r.type === 'office' || r.type === 'other') && h === 'Employee Advance') { cat = 'empAdv'; EA.push({ d: r.date, emp: r.detail, a: a }); }
+      else if (r.type === 'office' || r.type === 'other') {
+        var ex = r.extra, hd = h || 'Other Expenses';
+        X.push({ d: r.date, head: hd, a: a + (ex ? numOf(ex.adv) : 0), desc: r.detail, m: m(r.method) });
+        if (hd === 'Employee Salary' && ex) { P.push({ d: r.date, month: ex.month || r.date.slice(0, 7), emp: r.detail, basic: numOf(ex.basic), allow: numOf(ex.allow), ot: numOf(ex.ot), adv: numOf(ex.adv), ded: numOf(ex.ded), net: a }); }
+      }
+      L.push({ d: r.date, src: DI_T[r.type] || r.type, desc: (h ? '[' + h + '] ' : '') + r.detail, m: m(r.method), i: inn ? a : 0, o: inn ? 0 : a, cat: cat, head: h, loan: r.type.indexOf('loan') === 0 });
+    });
+    AC.rec.forEach(function (r) { L.push({ d: r.date, src: 'Customer Receipt', desc: 'Bill #' + r.bill, m: m(r.method), i: r.amount, o: 0, cat: 'cust' }); });
+    AC.acc.forEach(function (r) {
+      var a = r.amount, t = r.type, lbl = AC_T[t] || t, note = [r.party, r.note].filter(Boolean).join(' - ');
+      if (t === 'transfer') {
+        L.push({ d: r.date, src: lbl, desc: 'To ' + r.head + (r.note ? ' - ' + r.note : ''), m: m(r.method), i: 0, o: a, cat: 'xfer', xf: m(r.method), xt: m(r.head) });
+        L.push({ d: r.date, src: lbl, desc: 'From ' + m(r.method) + (r.note ? ' - ' + r.note : ''), m: m(r.head), i: a, o: 0, cat: 'xfer', xf: m(r.method), xt: m(r.head) });
+        return;
+      }
+      if (t === 'salesReturn') { SR.push({ d: r.date, party: r.party, a: a, note: r.note }); return; }
+      if (t === 'salesDiscount') { SD.push({ d: r.date, party: r.party, a: a, note: r.note }); return; }
+      if (t === 'purchaseReturn') { PR.push({ d: r.date, party: r.party, a: a, note: r.note }); return; }
+      if (t === 'purchaseDiscount') { PD.push({ d: r.date, party: r.party, a: a, note: r.note }); return; }
+      if (t === 'tax') {
+        TX.push({ d: r.date, kind: r.head, a: a, note: r.note, m: m(r.method), id: r.id });
+        if (r.head === 'Tax Payment') { L.push({ d: r.date, src: lbl + ': ' + r.head, desc: note, m: m(r.method), i: 0, o: a, cat: 'tax' }); }
+        return;
+      }
+      var inn = t === 'income' || t === 'opening' || t === 'capital', cat = { income: 'inc', opening: 'open', capital: 'cap', withdraw: 'wd', profitPaid: 'pp', expense: 'exp' }[t];
+      L.push({ d: r.date, src: lbl + (r.head && (t === 'expense' || t === 'income') ? ': ' + r.head : ''), desc: note, m: m(r.method), i: inn ? a : 0, o: inn ? 0 : a, cat: cat });
+      if (t === 'expense') { X.push({ d: r.date, head: r.head || 'Other Expenses', a: a, desc: r.note, m: m(r.method) }); }
+    });
+    L.sort(function (p, q) { return String(p.d).localeCompare(String(q.d)); });
+    AC.L = L; AC.X = X; AC.P = P; AC.EA = EA; AC.SR = SR; AC.SD = SD; AC.PR = PR; AC.PD = PD; AC.TX = TX;
+    AC.I = L.filter(function (x) { return x.cat === 'inc'; }).map(function (x) { return { d: x.d, a: x.i }; });
+  }
+  function acIn(d, f, t) { return (!f || d >= f) && (!t || d <= t); }
+  function acS(arr, f, t, key) { return arr.reduce(function (s, x) { return acIn(x.d, f, t) ? s + numOf(x[key || 'a']) : s; }, 0); }
+  function acPL(f, t) {
+    var sales = 0, pur = 0, ex = {}, et = 0;
+    AC.ent.forEach(function (e) { if (acIn(e.date, f, t)) { sales += numOf(e.sAmt); pur += numOf(e.pAmt); } });
+    AC.X.forEach(function (x) { if (acIn(x.d, f, t)) { ex[x.head] = (ex[x.head] || 0) + x.a; et += x.a; } });
+    var sr = acS(AC.SR, f, t), sd = acS(AC.SD, f, t), pr = acS(AC.PR, f, t), pd = acS(AC.PD, f, t), inc = acS(AC.I, f, t);
+    var ns = sales - sr - sd, np = pur - pr - pd;
+    return { sales: sales, sr: sr, sd: sd, ns: ns, pur: pur, pr: pr, pd: pd, np: np, gross: ns - np, ex: ex, et: et, inc: inc, net: ns - np + inc - et };
+  }
+  // per-method balance: opening, receipts, payments, closing (filter = method check)
+  function acBal(f, t, only) {
+    var o = {}, r = {}, p = {}, names = {};
+    AC.L.forEach(function (x) {
+      if (only && !only(x.m)) { return; }
+      names[x.m] = 1;
+      if (f && x.d < f) { o[x.m] = (o[x.m] || 0) + x.i - x.o; } else if (!t || x.d <= t) { r[x.m] = (r[x.m] || 0) + x.i; p[x.m] = (p[x.m] || 0) + x.o; }
+    });
+    return Object.keys(names).sort().map(function (k) { var a = o[k] || 0, b = r[k] || 0, c = p[k] || 0; return { m: k, o: a, r: b, p: c, c: a + b - c }; });
+  }
+  function isCashM(m) { return m === 'Cash' || m === 'Petty Cash'; }
+  function isBankM(m) { return !isCashM(m); }
+  // vendor / customer / loan: prev, in-period movement, current  (credit-positive for vendor, debit-positive for customer & loan)
+  function acParty(kind, f, t) {
+    var o = {};
+    function ev(name, d, field, a) {
+      var k = vpKey(name) || '(none)', x = o[k] || (o[k] = { n: String(name || '').trim() || '(none)', prev: 0, a: 0, b: 0, c: 0, cur: 0, type: '' });
+      var sign = field === 'a' ? 1 : -1;
+      if (f && d < f) { x.prev += sign * a; } else if (!t || d <= t) { x[field] += a; }
+    }
+    if (kind === 'vendor') {
+      AC.ent.forEach(function (e) { if (e.vendor) { ev(e.vendor, e.date, 'a', numOf(e.pAmt)); } });
+      AC.dia.forEach(function (r) { if (r.type === 'vendor' || r.type === 'material') { ev(r.detail.split(' - ')[0], r.date, 'b', numOf(r.amount)); } });
+      AC.PR.concat(AC.PD).forEach(function (x) { ev(x.party, x.d, 'c', x.a); });
+    }
+    if (kind === 'customer') {
+      var who = {};
+      AC.inv.forEach(function (b) { who[b.no] = b.name; ev(b.name, b.date, 'a', b.amt); });
+      AC.rec.forEach(function (r) { ev(who[r.bill] || '(none)', r.date, 'b', r.amount); });
+      AC.SR.concat(AC.SD).forEach(function (x) { ev(x.party, x.d, 'c', x.a); });
+    }
+    Object.keys(o).forEach(function (k) { var x = o[k]; x.cur = x.prev + x.a - x.b - x.c; });
+    return Object.keys(o).sort().map(function (k) { return o[k]; });
+  }
+  function acLoans(t) {
+    var o = {};
+    AC.dia.forEach(function (r) {
+      if (r.type.indexOf('loan') !== 0 || (t && r.date > t)) { return; }
+      var k = vpKey(r.detail), x = o[k] || (o[k] = { n: r.detail, type: '', out: 0, inn: 0, net: 0 }), a = numOf(r.amount);
+      if (r.head) { x.type = r.head; }
+      if (DI_IN[r.type]) { x.inn += a; x.net -= a; } else { x.out += a; x.net += a; }
+    });
+    return Object.keys(o).sort().map(function (k) { return o[k]; });
+  }
+  function acSum(name, type) {
+    return AC.acc.filter(function (r) { return r.type === type && vpKey(r.party) === vpKey(name); }).reduce(function (a, r) { return a + r.amount; }, 0);
+  }
+  function acMonths(f, t) {
+    var ds = AC.ent.map(function (e) { return e.date; }).concat(AC.X.map(function (x) { return x.d; }), AC.L.map(function (x) { return x.d; })).filter(Boolean).sort();
+    var a = (f || ds[0] || isoOf(new Date())).slice(0, 7), z = (t || isoOf(new Date())).slice(0, 7), ms = [];
+    while (a <= z && ms.length < 120) { ms.push(a); var y = Number(a.slice(0, 4)), mo = Number(a.slice(5)); a = mo === 12 ? (y + 1) + '-01' : y + '-' + pad(mo + 1); }
+    return ms;
+  }
+  // cumulative position till date t: trial balance + balance sheet
+  function acPos(t) {
+    var cash = {}, pl = acPL('', t), dr = [], cr = [], A = [], Li = [], E = [];
+    AC.L.forEach(function (x) { if (!t || x.d <= t) { cash[x.m] = (cash[x.m] || 0) + x.i - x.o; } });
+    var rc = 0; AC.rec.forEach(function (r) { if (!t || r.date <= t) { rc += r.amount; } });
+    var ar = pl.ns - rc, vend = acParty('vendor', '', t), loans = acLoans(t), ea = 0, oth = 0, cap = 0, wd = 0, pp = 0, tx = { 'VAT Payable': 0, 'VAT Receivable': 0, TDS: 0, VDS: 0, 'Tax Payment': 0 };
+    AC.EA.forEach(function (x) { if (!t || x.d <= t) { ea += x.a; } });
+    AC.P.forEach(function (x) { if (!t || x.d <= t) { ea -= x.adv; } });
+    AC.L.forEach(function (x) { if (t && x.d > t) { return; } if (x.cat === 'othRcpt') { oth += x.i; } if (x.cat === 'cap') { cap += x.i; } if (x.cat === 'wd') { wd += x.o; } if (x.cat === 'pp') { pp += x.o; } });
+    AC.TX.forEach(function (x) { if ((!t || x.d <= t) && tx[x.kind] !== undefined) { tx[x.kind] += x.a; } });
+    var taxNet = tx['VAT Payable'] - tx['VAT Receivable'] - tx.VDS - tx.TDS - tx['Tax Payment'];
+    function put(list, name, v) { if (Math.abs(v) > 0.004) { list.push([name, v]); } }
+    Object.keys(cash).sort().forEach(function (k) { if (cash[k] >= 0) { put(A, k, cash[k]); put(dr, k, cash[k]); } else { put(Li, k + ' (overdrawn)', -cash[k]); put(cr, k + ' (overdrawn)', -cash[k]); } });
+    if (ar >= 0) { put(A, 'Accounts Receivable (Customers)', ar); put(dr, 'Accounts Receivable (Customers)', ar); } else { put(Li, 'Customer Advance Received', -ar); put(cr, 'Customer Advance Received', -ar); }
+    var ap = 0, va = 0; vend.forEach(function (x) { if (x.cur > 0) { ap += x.cur; } else { va -= x.cur; } });
+    put(A, 'Vendor Advance Paid', va); put(dr, 'Vendor Advance Paid', va); put(Li, 'Accounts Payable (Vendors)', ap); put(cr, 'Accounts Payable (Vendors)', ap);
+    var lr = 0, lp = {}; loans.forEach(function (x) { if (x.net > 0) { lr += x.net; } else if (x.net < 0) { var ty = x.type || DEF_LOAN; lp[ty] = (lp[ty] || 0) - x.net; } });
+    put(A, 'Loans Given (Receivable)', lr); put(dr, 'Loans Given (Receivable)', lr);
+    Object.keys(lp).sort().forEach(function (k) { put(Li, k, lp[k]); put(cr, k, lp[k]); });
+    put(A, 'Employee Advance', ea); put(dr, 'Employee Advance', ea); put(Li, 'Other Receipts (unclassified)', oth); put(cr, 'Other Receipts (unclassified)', oth);
+    if (taxNet >= 0) { put(Li, 'VAT & Tax Payable (net)', taxNet); put(cr, 'VAT & Tax Payable (net)', taxNet); } else { put(A, 'VAT & Tax Receivable (net)', -taxNet); put(dr, 'VAT & Tax Receivable (net)', -taxNet); }
+    put(dr, 'Purchases (net)', pl.np); Object.keys(pl.ex).sort().forEach(function (h) { put(dr, 'Expense: ' + h, pl.ex[h]); });
+    put(cr, 'Sales (net)', pl.ns); put(cr, 'Other Income', pl.inc); put(cr, 'Investor Capital', cap); put(dr, 'Investor Withdrawals', wd); put(dr, 'Profit Paid to Investors', pp);
+    var sd = 0, sc = 0; dr.forEach(function (x) { sd += x[1]; }); cr.forEach(function (x) { sc += x[1]; });
+    var diff = sd - sc;
+    if (diff > 0.004) { cr.push(['Opening Balance Difference', diff]); } else if (diff < -0.004) { dr.push(['Opening Balance Difference', -diff]); }
+    put(E, 'Investor Capital', cap); put(E, 'Less: Withdrawals', -wd); put(E, 'Less: Profit Paid', -pp); put(E, 'Retained Earnings (all-time net profit)', pl.net); put(E, 'Opening Balance Difference', diff);
+    return { dr: dr, cr: cr, td: Math.max(sd, sc), A: A, Li: Li, E: E, ta: sum2(A), tl: sum2(Li), te: sum2(E), cash: cash, pl: pl, ar: ar, ap: ap, va: va, lr: lr, lpTot: Object.keys(lp).reduce(function (s, k) { return s + lp[k]; }, 0), ea: ea, taxNet: taxNet };
+  }
+  function sum2(l) { return l.reduce(function (s, x) { return s + x[1]; }, 0); }
+  // ----- 12 ta Financial Report: screen e dekhano ar Google Sheet e pathano duitar jonno -----
+  function acReports(f, t) {
+    var pl = acPL(f, t), pos = acPos(t), S = [], i, tx;
+    var tb = [['Account', 'Debit', 'Credit']];
+    pos.dr.forEach(function (x) { tb.push([x[0], x[1], '']); }); pos.cr.forEach(function (x) { tb.push([x[0], '', x[1]]); });
+    tb.push(['Total', pos.td, pos.td]);
+    S.push({ title: 'Trial Balance (as at ' + (t ? showDate(t) : 'today') + ')', rows: tb });
+    var p = [['Item', 'Amount (Tk)'], ['Sales', pl.sales], ['Less: Sales Return', pl.sr], ['Less: Sales Discount', pl.sd], ['Net Sales', pl.ns], ['Purchases', pl.pur], ['Less: Purchase Return', pl.pr], ['Less: Purchase Discount', pl.pd], ['Net Purchases', pl.np], ['Gross Profit', pl.gross], ['Other Income', pl.inc]];
+    Object.keys(pl.ex).sort().forEach(function (h) { p.push(['Expense: ' + h, pl.ex[h]]); });
+    p.push(['Total Expenses', pl.et], ['Net Profit / (Loss)', pl.net]);
+    S.push({ title: 'Profit & Loss Statement (' + (f ? showDate(f) : 'start') + ' to ' + (t ? showDate(t) : 'today') + ')', rows: p });
+    var b = [['Item', 'Amount (Tk)'], ['ASSETS', '']];
+    pos.A.forEach(function (x) { b.push(x); }); b.push(['Total Assets', pos.ta], ['LIABILITIES', '']);
+    pos.Li.forEach(function (x) { b.push(x); }); b.push(['Total Liabilities', pos.tl], ['EQUITY', '']);
+    pos.E.forEach(function (x) { b.push(x); }); b.push(['Total Equity', pos.te], ['Total Liabilities + Equity', pos.tl + pos.te]);
+    S.push({ title: 'Balance Sheet (as at ' + (t ? showDate(t) : 'today') + ')', rows: b });
+    var cf = {}, op = 0, cl = 0;
+    AC.L.forEach(function (x) {
+      var v = x.i - x.o;
+      if (f && x.d < f) { op += v; } if (!t || x.d <= t) { cl += v; }
+      if (acIn(x.d, f, t) && x.cat !== 'xfer') { cf[x.cat] = (cf[x.cat] || 0) + v; }
+    });
+    function g(k) { return cf[k] || 0; }
+    var ops = g('cust') + g('inc') + g('othRcpt') + g('vend') + g('exp') + g('tax') + g('empAdv'), fin = g('cap') + g('wd') + g('pp') + g('loanIn') + g('loanPaid'), inv = g('loanGiven') + g('loanBack'), opn = g('open');
+    S.push({ title: 'Cash Flow Statement', rows: [['Item', 'Amount (Tk)'], ['OPERATING ACTIVITIES', ''], ['Received from customers', g('cust')], ['Other income', g('inc')], ['Other receipts', g('othRcpt')], ['Paid to vendors', g('vend')], ['Expenses paid', g('exp')], ['Employee advances', g('empAdv')], ['Tax & VAT paid', g('tax')], ['Net Operating Cash Flow', ops],
+      ['FINANCING ACTIVITIES', ''], ['Investor capital in', g('cap')], ['Investor withdrawals', g('wd')], ['Profit paid to investors', g('pp')], ['Loans received', g('loanIn')], ['Loans repaid', g('loanPaid')], ['Net Financing Cash Flow', fin],
+      ['LOANS GIVEN', ''], ['Loans given', g('loanGiven')], ['Loans received back', g('loanBack')], ['Net Loans Given Cash Flow', inv], ['Opening balance entries', opn],
+      ['Net Change in Cash & Bank', ops + fin + inv + opn], ['Opening Cash & Bank', op], ['Closing Cash & Bank', cl]] });
+    var cu = acParty('customer', '', t).filter(function (x) { return Math.abs(x.cur) > 0.004; }), ar = [['Customer', 'Billed', 'Received', 'Return / Discount', 'Due']], sc = 0;
+    cu.forEach(function (x) { sc += x.cur; ar.push([x.n, x.a + x.prev, x.b, x.c, x.cur]); });
+    ar.push(['Unbilled challans / difference', '', '', '', pos.ar - sc], ['Total Receivable', '', '', '', pos.ar]);
+    S.push({ title: 'Accounts Receivable Report', rows: ar });
+    var ve = acParty('vendor', '', t).filter(function (x) { return Math.abs(x.cur) > 0.004; }), ap = [['Vendor', 'Purchased', 'Paid', 'Return / Discount', 'Payable']], sp = 0;
+    ve.forEach(function (x) { sp += x.cur; ap.push([x.n, x.a + x.prev, x.b, x.c, x.cur]); });
+    ap.push(['Total Payable (negative = advance paid)', '', '', '', sp]);
+    S.push({ title: 'Accounts Payable Report', rows: ap });
+    var it = {}; AC.ent.forEach(function (e) { if (acIn(e.date, f, t)) { var k = e.item || '(none)'; it[k] = it[k] || [0, 0, 0]; it[k][0] += numOf(e.qty); it[k][1] += numOf(e.pAmt); it[k][2] += numOf(e.sAmt); } });
+    var st = [['Item', 'Quantity', 'Purchase', 'Sales', 'Profit']];
+    Object.keys(it).sort().forEach(function (k) { st.push([k, it[k][0], it[k][1], it[k][2], it[k][2] - it[k][1]]); });
+    st.push(['Closing stock', 'Nil: direct supply, purchase qty = delivery qty', '', '', '']);
+    S.push({ title: 'Stock Report', rows: st });
+    var mi = [['Month', 'Net Sales', 'Other Income', 'Total Income', 'Net Purchases', 'Expenses', 'Total Cost', 'Net Profit / (Loss)']];
+    acMonths(f, t).forEach(function (k) { var q = acPL(k + '-01', k + '-31'); mi.push([k, q.ns, q.inc, q.ns + q.inc, q.np, q.et, q.np + q.et, q.net]); });
+    S.push({ title: 'Monthly Income & Expense Report', rows: mi });
+    return S;
+  }
+  function acRows(title, rows) {
+    if (!rows.length) { return ''; }
+    var body = rows.slice(1).map(function (r) {
+      var tot = /^(Total|Net |Gross|Closing|Opening|ASSETS|LIABILITIES|EQUITY|OPERATING|FINANCING|LOANS GIVEN)/.test(String(r[0]));
+      return '<tr' + (tot ? ' class="tot"' : '') + '>' + r.map(function (c, k) { return '<td>' + (typeof c === 'number' ? (c < 0 ? '<span class="neg">' + money(c) + '</span>' : money(c)) : esc(c)) + '</td>'; }).join('') + '</tr>';
+    });
+    return vpTable(title, rows[0], body);
+  }
+  function acRepName(f, t) {
+    if (f && t && f.slice(0, 7) === t.slice(0, 7) && f.slice(8) === '01' && t >= f.slice(0, 7) + '-28') { return MS[Number(f.slice(5, 7)) - 1] + '-' + f.slice(0, 4); }
+    if (f && t && f === f.slice(0, 4) + '-01-01' && t === f.slice(0, 4) + '-12-31') { return 'Year-' + f.slice(0, 4); }
+    return (f || 'Start') + ' to ' + (t || 'Today');
+  }
+  function acPush(f, t, silent) {
+    var name = acRepName(f, t);
+    return vpPost({ mode: 'saveReport', name: name, sections: acReports(f, t).map(function (s) { return { title: s.title, rows: s.rows }; }) }).then(function (j) {
+      acRepUrl = j.url || acRepUrl; acLink();
+      if (!silent) { toast('ok', 'Report saved to Google Sheet', name); }
+    }).catch(function (e) { if (!silent) { toast('err', 'Report save failed', e.message); } });
+  }
+  function acSync(mk, silent) { return acPush(mk + '-01', mk + '-31', silent); }
+  function acLink() { if ($('acRepLink')) { $('acRepLink').innerHTML = acRepUrl ? '<a href="' + esc(acRepUrl) + '" target="_blank" rel="noopener">Open "Financial Reports" Google Sheet</a>' : ''; } }
+  function acRepView(f, t) {
+    $('acV_rp').innerHTML = '<div class="g"><label style="flex:3">Each report below uses the From / To period above. A separate tab is created for every month in the <b>Financial Reports</b> Google Sheet (the current month updates by itself when you open Accounts).</label>' +
+      '<label style="align-self:flex-end"><button type="button" class="bsBtn" id="acGen">Save this period to Google Sheet</button></label>' +
+      '<label style="align-self:flex-end"><button type="button" class="bsBtn s" id="acGenAll">Create / update all months</button></label></div><p id="acRepLink"></p>' +
+      acReports(f, t).map(function (s) { return acRows(s.title, s.rows); }).join('');
+    acLink();
+  }
+  // ----- tab gulo -----
+  function cards(a) { return '<div class="cds">' + a.map(function (c) { return '<div class="' + (c[2] || '') + '">' + c[0] + '<b>' + (typeof c[1] === 'number' ? money(c[1]) + ' Tk' : c[1]) + '</b></div>'; }).join('') + '</div>'; }
+  function T(title, head, rows, tot) { return vpTable(title, head, rows.map(vpRow).concat(tot ? ['<tr class="tot"><td>' + tot.join('</td><td>') + '</td></tr>'] : [])); }
+  function tc(n) { return '<span class="' + (n < -0.005 ? 'neg' : '') + '">' + money(n) + '</span>'; }
+  function nm(n) { return String(n).replace(/\|/g, ''); }
+  function acOverview(f, t, pl) {
+    var bal = acBal(f, t), pos = acPos(t), O = 0, R = 0, P = 0, C = 0;
+    bal.forEach(function (b) { O += b.o; R += b.r; P += b.p; C += b.c; });
+    $('acV_ov').innerHTML = cards([['Opening Balance', O], ['Total Receipts', R], ['Total Payments', P], ['Closing Balance', C, C < 0 ? 'due' : 'adv']]) +
+      cards([['Net Sales', pl.ns], ['Net Purchases', pl.np], ['Gross Profit', pl.gross], ['Expenses', pl.et], [pl.net < 0 ? 'Net Loss' : 'Net Profit', Math.abs(pl.net), pl.net < 0 ? 'due' : 'adv']]) +
+      T('Account-wise Balance', ['Account', 'Opening', 'Receipts', 'Payments', 'Closing'], bal.map(function (b) { return [esc(b.m), money(b.o), money(b.r), money(b.p), tc(b.c)]; }), ['Total', money(O), money(R), money(P), tc(C)]) +
+      T('Financial Position (till ' + (t ? showDate(t) : 'today') + ')', ['Item', 'Amount (Tk)'], [['Total Assets', money(pos.ta)], ['Total Liabilities', money(pos.tl)], ['Total Equity', money(pos.te)], ['Customers owe us (Receivable)', money(pos.ar)], ['We owe vendors (Payable)', money(pos.ap)], ['Loans we owe', money(pos.lpTot)], ['Loans given (Receivable)', money(pos.lr)]]);
+  }
+  function acSales(f, t, pl) {
+    var col = acS(AC.L.filter(function (x) { return x.cat === 'cust'; }), f, t, 'i'), d = {}, cu = {};
+    AC.ent.forEach(function (e) {
+      if (!acIn(e.date, f, t)) { return; }
+      var x = d[e.date] || (d[e.date] = [0, 0, 0, 0]); x[0]++; x[1] += numOf(e.qty); x[2] += numOf(e.sAmt); x[3] += numOf(e.pAmt);
+      var k = vpKey(e.rfl) || '(none)', c = cu[k] || (cu[k] = { n: e.rfl || '(none)', c: 0, q: 0, s: 0 }); c.c++; c.q += numOf(e.qty); c.s += numOf(e.sAmt);
+    });
+    function adj(k) { return AC.SR.concat(AC.SD).filter(function (x) { return acIn(x.d, f, t) && vpKey(x.party) === k; }).reduce(function (s, x) { return s + x.a; }, 0); }
+    var ds = Object.keys(d).sort().reverse(), cs = Object.keys(cu).sort();
+    $('acV_sl').innerHTML = cards([['Total Sales (Challan)', pl.sales], ['Sales Return', pl.sr], ['Sales Discount', pl.sd], ['Net Sales', pl.ns], ['Collected from customers (Cash / Bank)', col], ['Credit Sales (net sales not yet collected)', Math.max(pl.ns - col, 0), 'due']]) +
+      T('Daily Sales', ['Date', 'Challans', 'Quantity', 'Sales', 'Purchase', 'Profit'], ds.map(function (k) { return [esc(showDate(k)), d[k][0], money(d[k][1]), money(d[k][2]), money(d[k][3]), tc(d[k][2] - d[k][3])]; })) +
+      T('Customer-wise Sales (Purchaser on challan)', ['Customer / Purchaser', 'Challans', 'Quantity', 'Sales', 'Return + Discount', 'Net Sales'], cs.map(function (k) { var c = cu[k], a = adj(k); return [esc(c.n), c.c, money(c.q), money(c.s), money(a), money(c.s - a)]; })) +
+      T('Monthly Sales Report', ['Month', 'Sales', 'Return', 'Discount', 'Net Sales', 'Purchase', 'Profit'], acMonths(f, t).map(function (k) { var q = acPL(k + '-01', k + '-31'); return [k, money(q.sales), money(q.sr), money(q.sd), money(q.ns), money(q.pur), tc(q.ns - q.pur)]; })) +
+      T('Sales Return & Discount entries', ['Date', 'Type', 'Customer', 'Amount', 'Note'], AC.SR.map(function (x) { return [x, 'Sales Return']; }).concat(AC.SD.map(function (x) { return [x, 'Sales Discount']; })).filter(function (z) { return acIn(z[0].d, f, t); }).map(function (z) { return [esc(showDate(z[0].d)), z[1], esc(z[0].party), money(z[0].a), esc(z[0].note)]; })) +
+      '<p><small>Return and Discount are entered in Add Entry. "Collected" is the money received through Bill Report in this period.</small></p>';
+  }
+  function acPurchase(f, t, pl) {
+    var paid = acS(AC.L.filter(function (x) { return x.cat === 'vend'; }), f, t, 'o'), d = {};
+    AC.ent.forEach(function (e) { if (acIn(e.date, f, t)) { var x = d[e.date] || (d[e.date] = [0, 0, 0]); x[0]++; x[1] += numOf(e.qty); x[2] += numOf(e.pAmt); } });
+    var ds = Object.keys(d).sort().reverse(), ve = acParty('vendor', f, t), due = acParty('vendor', '', t).filter(function (x) { return x.cur > 0.004; });
+    var cnt = {}; AC.ent.forEach(function (e) { if (acIn(e.date, f, t)) { var k = vpKey(e.vendor); cnt[k] = (cnt[k] || 0) + 1; } });
+    $('acV_pu').innerHTML = cards([['Total Purchase (Challan)', pl.pur], ['Purchase Return', pl.pr], ['Purchase Discount', pl.pd], ['Net Purchase', pl.np], ['Paid to vendors (Cash Purchase)', paid], ['Credit Purchase (not yet paid)', Math.max(pl.np - paid, 0), 'due']]) +
+      T('Daily Purchase', ['Date', 'Challans', 'Quantity', 'Purchase'], ds.map(function (k) { return [esc(showDate(k)), d[k][0], money(d[k][1]), money(d[k][2])]; })) +
+      T('Supplier-wise Purchase', ['Supplier', 'Challans', 'Purchase', 'Return + Discount', 'Paid', 'Due (this period)'], ve.filter(function (x) { return x.a || x.b || x.c; }).map(function (x) { return [esc(x.n), cnt[vpKey(x.n)] || 0, money(x.a), money(x.c), money(x.b), tc(x.a - x.b - x.c)]; })) +
+      T('Purchase Return & Discount entries', ['Date', 'Type', 'Supplier', 'Amount', 'Note'], AC.PR.map(function (x) { return [x, 'Purchase Return']; }).concat(AC.PD.map(function (x) { return [x, 'Purchase Discount']; })).filter(function (z) { return acIn(z[0].d, f, t); }).map(function (z) { return [esc(showDate(z[0].d)), z[1], esc(z[0].party), money(z[0].a), esc(z[0].note)]; })) +
+      T('Purchase Due (all time, till ' + (t ? showDate(t) : 'today') + ')', ['Supplier', 'Total Purchase', 'Paid', 'Return + Discount', 'Payable'], due.map(function (x) { return [esc(x.n), money(x.a + x.prev), money(x.b), money(x.c), '<b class="neg">' + money(x.cur) + '</b>']; }), ['Total', '', '', '', money(due.reduce(function (s, x) { return s + x.cur; }, 0))]);
+  }
+  function acCash(f, t) {
+    var bal = acBal(f, t, isCashM), O = 0, R = 0, P = 0, C = 0, days = {}, run = 0, pet = [], pr = 0;
+    bal.forEach(function (b) { O += b.o; R += b.r; P += b.p; C += b.c; });
+    run = O;
+    AC.L.forEach(function (x) {
+      if (!isCashM(x.m) || !acIn(x.d, f, t)) { return; }
+      var d = days[x.d] || (days[x.d] = [0, 0]); d[0] += x.i; d[1] += x.o;
+    });
+    AC.L.forEach(function (x) { if (x.m === 'Petty Cash') { if (f && x.d < f) { pr += x.i - x.o; } } });
+    AC.L.forEach(function (x) { if (x.m === 'Petty Cash' && acIn(x.d, f, t)) { pr += x.i - x.o; pet.push([esc(showDate(x.d)), esc(x.src), esc(x.desc), x.i ? money(x.i) : '', x.o ? money(x.o) : '', tc(pr)]); } });
+    var dr = Object.keys(days).sort().map(function (k) { var o = run; run += days[k][0] - days[k][1]; return [esc(showDate(k)), money(o), money(days[k][0]), money(days[k][1]), tc(run)]; });
+    $('acV_ca').innerHTML = cards([['Opening Balance', O], ['Cash In', R], ['Cash Out', P], ['Closing Balance', C, C < 0 ? 'due' : 'adv']]) +
+      T('Cash Accounts (Cash and Petty Cash)', ['Account', 'Opening', 'Cash In', 'Cash Out', 'Closing'], bal.map(function (b) { return [esc(b.m), money(b.o), money(b.r), money(b.p), tc(b.c)]; }), ['Total', money(O), money(R), money(P), tc(C)]) +
+      T('Daily Cash Book', ['Date', 'Opening', 'Cash In', 'Cash Out', 'Closing'], dr) +
+      T('Petty Cash Statement', ['Date', 'Source', 'Details', 'Cash In', 'Cash Out', 'Balance'], pet) +
+      '<p><small>To fund petty cash, use Add Entry &gt; Transfer from Cash to Petty Cash. Pay small expenses with the account "Petty Cash". Full list: Cash Book tab.</small></p>';
+  }
+  function acBank(f, t) {
+    var bal = acBal(f, t, isBankM), O = 0, R = 0, P = 0, C = 0, dep = 0, wd = 0, tr = 0, chg = 0, chq = [];
+    bal.forEach(function (b) { O += b.o; R += b.r; P += b.p; C += b.c; });
+    AC.L.forEach(function (x) {
+      if (!acIn(x.d, f, t)) { return; }
+      if (x.cat === 'xfer') {
+        if (x.i && isBankM(x.xt) && isCashM(x.xf)) { dep += x.i; }
+        if (x.o && isBankM(x.xf) && isCashM(x.xt)) { wd += x.o; }
+        if (x.o && isBankM(x.xf) && isBankM(x.xt)) { tr += x.o; }
+      }
+      if (isBankM(x.m) && x.o > 0 && /chq|cheque/i.test(x.desc)) { chq.push([esc(showDate(x.d)), esc(x.m), esc(x.src), esc(x.desc), money(x.o)]); }
+    });
+    AC.X.forEach(function (x) { if (x.head === 'Bank Charge' && isBankM(x.m) && acIn(x.d, f, t)) { chg += x.a; } });
+    var keep = $('acRB') ? $('acRB').value : '';
+    $('acBaMain').innerHTML = cards([['Opening Balance', O], ['Bank Deposit (Cash to Bank)', dep], ['Bank Withdrawal (Bank to Cash)', wd], ['Bank Transfer (Bank to Bank)', tr], ['Bank Charges', chg], ['Closing Balance', C, C < 0 ? 'due' : 'adv']]) +
+      T('Bank & Mobile Banking Accounts', ['Account', 'Opening', 'Total In', 'Total Out', 'Closing'], bal.map(function (b) { return [esc(b.m), money(b.o), money(b.r), money(b.p), tc(b.c)]; }), ['Total', money(O), money(R), money(P), tc(C)]) +
+      T('Cheque Payments', ['Date', 'Bank', 'Source', 'Details', 'Amount'], chq) +
+      '<p><small>Cheque Payments lists bank payments whose note contains "cheque" or "chq" (write e.g. "Cheque 1234" in the note). Bank Charges: Expense Head "Bank Charge" paid from a bank account.</small></p>';
+    $('acRB').innerHTML = bal.map(function (b) { return '<option>' + esc(b.m) + '</option>'; }).join('');
+    if (keep) { $('acRB').value = keep; }
+    if (!$('acRD').value) { $('acRD').value = isoOf(new Date()); }
+  }
+  function acReconcile() {
+    var bk = $('acRB').value, d = $('acRD').value, st = numOf($('acRS').value), book = 0;
+    if (!bk || $('acRS').value === '') { $('acRR').innerHTML = '<p><small>Select the bank, the statement date and type the closing balance from your bank statement.</small></p>'; return; }
+    AC.L.forEach(function (x) { if (x.m === bk && (!d || x.d <= d)) { book += x.i - x.o; } });
+    var df = st - book;
+    $('acRR').innerHTML = T('Reconciliation: ' + esc(bk) + ' on ' + (d ? esc(showDate(d)) : 'today'), ['Item', 'Amount (Tk)'], [['Balance as per our books', money(book)], ['Balance as per bank statement', money(st)], ['Difference (Statement - Books)', '<b class="' + (Math.abs(df) < 0.005 ? 'pos' : 'neg') + '">' + money(df) + '</b>']]) +
+      '<p><small>' + (Math.abs(df) < 0.005 ? 'Matched.' : 'Not matched. Check cheques not yet cleared, deposits in transit, bank charges or missing entries.') + '</small></p>';
+  }
+  function acPartyTab(kind, f, t) {
+    var cu = kind === 'customer', rows = acParty(kind, f, t).filter(function (x) { return x.prev || x.a || x.b || x.c || x.cur; }), s = [0, 0, 0, 0, 0];
+    $('acV_' + (cu ? 'cu' : 'su')).innerHTML = '<p><small>Click a row to open the full ledger. Period: ' + (f ? esc(showDate(f)) : 'start') + ' to ' + (t ? esc(showDate(t)) : 'today') + '</small></p>' +
+      vpTable(cu ? 'Customer Ledger (from Invoices and Bill Report)' : 'Supplier Ledger (from Challans and Vendor Payments)', [cu ? 'Customer Name' : 'Supplier Name', 'Previous Due', cu ? 'Total Sales' : 'Total Purchase', 'Total Payment', 'Return / Discount', cu ? 'Current Due' : 'Current Payable'],
+        rows.map(function (x) { s[0] += x.prev; s[1] += x.a; s[2] += x.b; s[3] += x.c; s[4] += x.cur; return '<tr data-lt="' + kind + '" data-ln="' + esc(x.n) + '" style="cursor:pointer"><td>' + esc(x.n) + '</td><td>' + money(x.prev) + '</td><td>' + money(x.a) + '</td><td>' + money(x.b) + '</td><td>' + money(x.c) + '</td><td class="' + (x.cur > 0.004 ? 'due' : x.cur < -0.004 ? 'adv' : '') + '">' + money(x.cur) + '</td></tr>'; })
+          .concat(['<tr class="tot"><td>Total</td><td>' + money(s[0]) + '</td><td>' + money(s[1]) + '</td><td>' + money(s[2]) + '</td><td>' + money(s[3]) + '</td><td>' + money(s[4]) + '</td></tr>']));
+  }
+  function acExpenses(f, t, pl) {
+    var heads = {}; EXP_HEADS.forEach(function (h) { if (h !== 'Employee Advance') { heads[h] = 1; } }); Object.keys(pl.ex).forEach(function (h) { heads[h] = 1; });
+    var rows = Object.keys(heads).map(function (h) { return [h, pl.ex[h] || 0]; });
+    $('acV_ex').innerHTML = cards([['Total Expenses', pl.et], ['Gross Profit', pl.gross], [pl.net < 0 ? 'Net Loss' : 'Net Profit', Math.abs(pl.net), pl.net < 0 ? 'due' : 'adv']]) +
+      T('Expense by Head (from Diary Office Cost / Others and Add Entry)', ['Expense Head', 'Amount', '% of Expenses'], rows.map(function (r) { return [esc(r[0]), money(r[1]), pl.et ? money(r[1] * 100 / pl.et) + '%' : '0.00%']; }), ['Total', money(pl.et), '100%']) +
+      T('Expense Details', ['Date', 'Head', 'Description', 'Account', 'Amount'], AC.X.filter(function (x) { return acIn(x.d, f, t); }).sort(function (a, b) { return b.d.localeCompare(a.d); }).map(function (x) { return [esc(showDate(x.d)), esc(x.head), esc(x.desc), esc(x.m), money(x.a)]; })) +
+      '<p><small>Add expenses in Diary (Office Cost or Others payment, then choose the Expense Head) or in Add Entry. Salary expense shows basic + allowance + overtime - deduction.</small></p>';
+  }
+  function acPayroll(f, t) {
+    var rows = AC.P.filter(function (x) { return acIn(x.d, f, t); }).sort(function (a, b) { return a.month.localeCompare(b.month) || a.emp.localeCompare(b.emp); }), s = [0, 0, 0, 0, 0, 0], emp = {}, ea = {};
+    var body = rows.map(function (x) { [x.basic, x.allow, x.ot, x.adv, x.ded, x.net].forEach(function (v, k) { s[k] += v; }); var e = emp[vpKey(x.emp)] || (emp[vpKey(x.emp)] = { n: x.emp, net: 0, c: 0 }); e.net += x.net; e.c++; return [esc(x.month), esc(x.emp), money(x.basic), money(x.allow), money(x.ot), money(x.adv), money(x.ded), '<b>' + money(x.net) + '</b>']; });
+    AC.EA.forEach(function (x) { if (!t || x.d <= t) { var e = ea[vpKey(x.emp)] || (ea[vpKey(x.emp)] = { n: x.emp, g: 0, d: 0 }); e.g += x.a; } });
+    AC.P.forEach(function (x) { if ((!t || x.d <= t) && x.adv) { var e = ea[vpKey(x.emp)] || (ea[vpKey(x.emp)] = { n: x.emp, g: 0, d: 0 }); e.d += x.adv; } });
+    $('acV_pr').innerHTML = cards([['Net Salary Paid', s[5]], ['Basic Salary', s[0]], ['Allowance + Overtime', s[1] + s[2]], ['Advance Deducted', s[3]], ['Salary Deduction', s[4]]]) +
+      T('Payroll Sheet', ['Month', 'Employee Name', 'Basic Salary', 'Allowance', 'Overtime', 'Advance Salary', 'Salary Deduction', 'Net Salary'], body, ['Total', '', money(s[0]), money(s[1]), money(s[2]), money(s[3]), money(s[4]), money(s[5])]) +
+      T('Employee Advance Balance (till ' + (t ? showDate(t) : 'today') + ')', ['Employee', 'Advance Given', 'Deducted from Salary', 'Outstanding'], Object.keys(ea).sort().map(function (k) { return [esc(ea[k].n), money(ea[k].g), money(ea[k].d), '<b class="' + (ea[k].g - ea[k].d > 0.004 ? 'neg' : '') + '">' + money(ea[k].g - ea[k].d) + '</b>']; })) +
+      '<p><small>Enter salary in Diary: Payment type "Office Cost", Expense Head "Employee Salary", then fill Basic, Allowance, Overtime, Advance and Deduction (Net Salary is calculated). Give an advance with Expense Head "Employee Advance".</small></p>';
+  }
+  function acTax(f, t) {
+    var s = {}; TAX_K.forEach(function (k) { s[k] = 0; });
+    AC.TX.forEach(function (x) { if (acIn(x.d, f, t) && s[x.kind] !== undefined) { s[x.kind] += x.a; } });
+    $('acV_tx').innerHTML = cards([['VAT Payable', s['VAT Payable']], ['VAT Receivable', s['VAT Receivable']], ['Net VAT (Payable - Receivable - VDS)', s['VAT Payable'] - s['VAT Receivable'] - s.VDS], ['TDS (Tax Deducted at Source)', s.TDS], ['VDS', s.VDS], ['Tax / VAT Paid', s['Tax Payment'], 'adv']]) +
+      T('Tax & VAT Records', ['Date', 'Kind', 'Amount', 'Account', 'Note', ''], AC.TX.filter(function (x) { return acIn(x.d, f, t); }).sort(function (a, b) { return b.d.localeCompare(a.d); }).map(function (x) { return [esc(showDate(x.d)), esc(x.kind), money(x.a), esc(x.kind === 'Tax Payment' ? x.m : ''), esc(x.note), '<button type="button" class="bsBtn s r" data-dacc="' + esc(x.id) + '">Delete</button>']; })) +
+      '<p><small>Add records in Add Entry &gt; Tax &amp; VAT. Only "Tax Payment" moves cash; the other kinds are records.</small></p>';
+  }
+  function acLoanTab(f, t) {
+    var ln = acLoans(t), pay = ln.filter(function (x) { return x.net < -0.004; }), rec = ln.filter(function (x) { return x.net > 0.004; }), due = acParty('vendor', '', t).filter(function (x) { return x.cur > 0.004; }), tp = 0, tr = 0, to = 0;
+    pay.forEach(function (x) { tp += -x.net; }); rec.forEach(function (x) { tr += x.net; }); due.forEach(function (x) { to += x.cur; });
+    var byType = {}; pay.forEach(function (x) { var k = x.type || DEF_LOAN; byType[k] = (byType[k] || 0) + -x.net; });
+    $('acV_ln').innerHTML = cards([['Total Loans We Owe', tp, 'due']].concat(LOAN_TYPES.map(function (k) { return [k, byType[k] || 0]; }), [['Loans Given (receivable)', tr, 'adv'], ['Outstanding Bills (vendor dues)', to]])) +
+      T('Loans We Owe (Liabilities)', ['Loan Type', 'Lender / Name', 'Received', 'Repaid', 'Outstanding'], pay.map(function (x) { return [esc(x.type || DEF_LOAN), esc(x.n), money(x.inn), money(x.out), '<b class="neg">' + money(-x.net) + '</b>']; }), ['Total', '', '', '', money(tp)]) +
+      T('Loans Given (Receivable)', ['Name', 'Loan Type', 'Given', 'Received Back', 'Outstanding'], rec.map(function (x) { return [esc(x.n), esc(x.type || DEF_LOAN), money(x.out), money(x.inn), '<b class="pos">' + money(x.net) + '</b>']; }), ['Total', '', '', '', money(tr)]) +
+      T('Outstanding Bills (unpaid vendor purchases)', ['Supplier', 'Payable'], due.map(function (x) { return [esc(x.n), '<b class="neg">' + money(x.cur) + '</b>']; }), ['Total', money(to)]) +
+      '<p><small>Record loans in Diary: "Loan Given", "Loan Repaid", or Received with "Is this loan money? Yes", then choose the Loan Type (Bank Loan, Owner\'s Loan, Short-term, Long-term).</small></p>';
+  }
+  // ----- party-wise Ledger, Cash Book, Add Entry list, Investors -----
+  var AC_LT = { vendor: ['Vendor / Supplier', -1], customer: ['Customer', 1], investor: ['Investor', -1], loan: ['Loan Party', 1], expense: ['Expense Head', 1], account: ['Cash / Bank Account', 1] };
+  var acLT = 'vendor', acLN = '';
+  function acNames(type) {
+    var o = {};
+    function add(n) { var k = vpKey(n); if (k && !o[k]) { o[k] = String(n).trim(); } }
+    if (type === 'vendor') { AC.ent.forEach(function (e) { add(e.vendor); }); AC.dia.forEach(function (r) { if (r.type === 'vendor' || r.type === 'material') { add(r.detail.split(' - ')[0]); } }); }
+    if (type === 'customer') { AC.inv.forEach(function (b) { add(b.name); }); }
+    if (type === 'investor') { AC.ivs.forEach(function (i) { add(i.name); }); AC.acc.forEach(function (r) { if (r.type === 'capital' || r.type === 'withdraw' || r.type === 'profitPaid') { add(r.party); } }); }
+    if (type === 'loan') { AC.dia.forEach(function (r) { if (r.type.indexOf('loan') === 0) { add(r.detail); } }); }
+    if (type === 'expense') { AC.X.forEach(function (x) { add(x.head); }); }
+    if (type === 'account') { AC.L.forEach(function (x) { add(x.m); }); }
+    return Object.keys(o).sort().map(function (k) { return o[k]; });
+  }
+  function acItems(type, name) {
+    var k = vpKey(name), R = [];
+    if (type === 'vendor') {
+      AC.ent.forEach(function (e) { if (vpKey(e.vendor) === k) { R.push({ d: e.date, p: 'Challan #' + e.challan + ' - ' + e.item + ' (' + e.qty + ')', dr: 0, cr: numOf(e.pAmt) }); } });
+      AC.dia.forEach(function (r) { if ((r.type === 'vendor' || r.type === 'material') && vpKey(r.detail.split(' - ')[0]) === k) { R.push({ d: r.date, p: 'Payment (' + r.method + ')', dr: numOf(r.amount), cr: 0 }); } });
+      AC.PR.concat(AC.PD).forEach(function (x) { if (vpKey(x.party) === k) { R.push({ d: x.d, p: 'Purchase Return / Discount' + (x.note ? ' - ' + x.note : ''), dr: x.a, cr: 0 }); } });
+    }
+    if (type === 'customer') {
+      var mine = {};
+      AC.inv.forEach(function (b) { if (vpKey(b.name) === k) { mine[b.no] = 1; R.push({ d: b.date, p: 'Bill #' + b.no, dr: b.amt, cr: 0 }); } });
+      AC.rec.forEach(function (r) { if (mine[r.bill]) { R.push({ d: r.date, p: 'Received (' + r.method + ') - Bill #' + r.bill, dr: 0, cr: r.amount }); } });
+      AC.SR.concat(AC.SD).forEach(function (x) { if (vpKey(x.party) === k) { R.push({ d: x.d, p: 'Sales Return / Discount' + (x.note ? ' - ' + x.note : ''), dr: 0, cr: x.a }); } });
+    }
+    if (type === 'investor') {
+      AC.acc.forEach(function (r) {
+        if (vpKey(r.party) !== k) { return; }
+        if (r.type === 'capital') { R.push({ d: r.date, p: 'Capital In (' + r.method + ')', dr: 0, cr: r.amount }); }
+        if (r.type === 'withdraw') { R.push({ d: r.date, p: 'Withdrawal (' + r.method + ')', dr: r.amount, cr: 0 }); }
+        if (r.type === 'profitPaid') { R.push({ d: r.date, p: 'Profit Paid (' + r.method + ')', dr: r.amount, cr: 0 }); }
+      });
+    }
+    if (type === 'loan') {
+      AC.dia.forEach(function (r) { if (r.type.indexOf('loan') === 0 && vpKey(r.detail) === k) { R.push({ d: r.date, p: (DI_T[r.type] || r.type) + (r.head ? ' [' + r.head + ']' : '') + ' (' + r.method + ')', dr: DI_IN[r.type] ? 0 : numOf(r.amount), cr: DI_IN[r.type] ? numOf(r.amount) : 0 }); } });
+    }
+    if (type === 'expense') { AC.X.forEach(function (x) { if (vpKey(x.head) === k) { R.push({ d: x.d, p: x.desc || x.head, dr: x.a, cr: 0 }); } }); }
+    if (type === 'account') { AC.L.forEach(function (x) { if (x.m === name) { R.push({ d: x.d, p: x.src + (x.desc ? ' - ' + x.desc : ''), dr: x.i, cr: x.o }); } }); }
+    return R.sort(function (a, b) { return String(a.d).localeCompare(String(b.d)); });
+  }
+  function acBalTxt(type, n) {
+    var sg = AC_LT[type][1], b = sg === 1 ? n : -n, pos = sg === 1 ? 'Dr' : 'Cr';
+    return money(Math.abs(b)) + ' ' + (b >= 0 ? pos : (pos === 'Dr' ? 'Cr' : 'Dr'));
+  }
+  function acLedgerData(f, t) {
+    var open = 0, rows = [], dr = 0, cr = 0, run;
+    acItems(acLT, acLN).forEach(function (x) { if (f && x.d < f) { open += x.dr - x.cr; } else if (!t || x.d <= t) { rows.push(x); } });
+    run = open;
+    return { open: open, rows: rows.map(function (x) { run += x.dr - x.cr; dr += x.dr; cr += x.cr; return { d: x.d, p: x.p, dr: x.dr, cr: x.cr, b: run }; }), dr: dr, cr: cr, close: run };
+  }
+  function acLedgerView(f, t) {
+    var names = acNames(acLT), rows = [], note = '', L = null;
+    if (names.indexOf(acLN) === -1) { acLN = names[0] || ''; }
+    if (acLN) {
+      L = acLedgerData(f, t);
+      rows.push('<tr class="tot"><td colspan="2">Opening Balance</td><td></td><td></td><td>' + acBalTxt(acLT, L.open) + '</td></tr>');
+      L.rows.forEach(function (x) { rows.push(vpRow([esc(showDate(x.d)), esc(x.p), x.dr ? money(x.dr) : '', x.cr ? money(x.cr) : '', acBalTxt(acLT, x.b)])); });
+      rows.push('<tr class="tot"><td colspan="2">Total / Closing</td><td>' + money(L.dr) + '</td><td>' + money(L.cr) + '</td><td>' + acBalTxt(acLT, L.close) + '</td></tr>');
+    }
+    if (acLT === 'investor' && acLN) {
+      var iv = AC.ivs.filter(function (i) { return vpKey(i.name) === vpKey(acLN); })[0];
+      if (iv) { var sh = acPL('', '').net * iv.share / 100, pd = acSum(acLN, 'profitPaid'); note = '<p>Profit share (' + money(iv.share) + '%, all time): <b class="' + (sh < 0 ? 'neg' : 'pos') + '">' + money(sh) + '</b> | Profit paid: <b>' + money(pd) + '</b> | Payable: <b>' + money(sh - pd) + '</b></p>'; }
+    }
+    $('acV_ld').innerHTML = '<div class="g"><label>Ledger Type<select id="acLT">' + Object.keys(AC_LT).map(function (k) { return '<option value="' + k + '"' + (k === acLT ? ' selected' : '') + '>' + AC_LT[k][0] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Name<select id="acLN">' + names.map(function (n) { return '<option value="' + esc(n) + '"' + (n === acLN ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' +
+      '<label style="align-self:flex-end"><button type="button" class="bsBtn s" id="acLCsv">Download CSV</button> <button type="button" class="bsBtn s" id="acLPrint">Print</button></label></div>' + note +
+      (L ? vpTable('Ledger: ' + esc(acLN) + ' (Dr = Debit, Cr = Credit)', ['Date', 'Particulars', 'Debit', 'Credit', 'Balance'], rows) : '<p>No records for this ledger type</p>');
+    AC.lcsv = L ? [['Date', 'Particulars', 'Debit', 'Credit', 'Balance'], ['', 'Opening Balance', '', '', acBalTxt(acLT, L.open)]].concat(L.rows.map(function (x) { return [x.d, x.p, x.dr, x.cr, acBalTxt(acLT, x.b)]; }), [['', 'Total / Closing', L.dr, L.cr, acBalTxt(acLT, L.close)]]) : [];
+    AC.ltitle = AC_LT[acLT][0] + ': ' + acLN;
+  }
+  function acLedger(f, t) {
+    var cur = $('acLA') ? $('acLA').value : '', names = acBal('', '').map(function (b) { return b.m; });
+    var run = 0, rI = 0, rO = 0, rows = [], csv = [['Date', 'Source', 'Details', 'Account', 'Receipt', 'Payment', 'Balance']];
+    AC.L.forEach(function (x) {
+      if (cur && x.m !== cur) { return; }
+      if (f && x.d < f) { run += x.i - x.o; return; }
+      if (t && x.d > t) { return; }
+      run += x.i - x.o; rI += x.i; rO += x.o;
+      rows.push(vpRow([esc(showDate(x.d)), esc(x.src), esc(x.desc), esc(x.m), x.i ? money(x.i) : '', x.o ? money(x.o) : '', tc(run)]));
+      csv.push([x.d, x.src, x.desc, x.m, x.i, x.o, run]);
+    });
+    AC.csv = csv;
+    $('acV_lg').innerHTML = '<div class="g"><label>Account<select id="acLA"><option value="">All accounts</option>' + names.map(function (n) { return '<option value="' + esc(n) + '"' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label><label style="align-self:flex-end"><button type="button" class="bsBtn s" id="acCsv">Download CSV</button></label></div>' +
+      vpTable('Cash Book', ['Date', 'Source', 'Details', 'Account', 'Receipt', 'Payment', 'Balance'], rows.concat(['<tr class="tot"><td colspan="4">Total</td><td>' + money(rI) + '</td><td>' + money(rO) + '</td><td>' + tc(run) + '</td></tr>']));
+  }
+  function acEntries(f, t) {
+    $('acEList').innerHTML = vpTable('Entries', ['Date', 'Type', 'Head / Party', 'Account', 'Amount', 'Note', ''], AC.acc.filter(function (r) { return acIn(r.date, f, t); }).sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (r) {
+      return vpRow([esc(showDate(r.date)), esc(AC_T[r.type] || r.type), esc(r.type === 'transfer' ? r.method + ' > ' + r.head : (r.party || r.head)), esc(r.type === 'transfer' || r.type.indexOf('Return') > 0 || r.type.indexOf('Discount') > 0 ? (r.type === 'transfer' ? '' : '') : r.method), money(r.amount), esc(r.note), '<button type="button" class="bsBtn s r" data-dacc="' + esc(r.id) + '">Delete</button>']);
+    }));
+  }
+  function acInvestors(f, t) {
+    var per = acPL(f, t).net, all = acPL('', '').net, sh = 0;
+    var rows = AC.ivs.map(function (i) {
+      var cin = acSum(i.name, 'capital'), wd = acSum(i.name, 'withdraw'), pp = acSum(i.name, 'profitPaid'), ps = per * i.share / 100, as = all * i.share / 100, due = as - pp;
+      sh += i.share;
+      return vpRow([esc(i.name), money(i.share) + '%', money(cin), money(wd), money(cin - wd), '<span class="' + (ps < 0 ? 'neg' : 'pos') + '">' + money(ps) + '</span>', money(as), money(pp), '<span class="' + (due > 0.005 ? 'neg' : 'pos') + '">' + money(due) + '</span>',
+        '<button type="button" class="bsBtn s" data-eiv="' + esc(i.id) + '">Edit</button> <button type="button" class="bsBtn s r" data-div="' + esc(i.id) + '">Delete</button>']);
+    });
+    $('ivOut').innerHTML = (Math.abs(sh - 100) > 0.005 && AC.ivs.length ? '<p class="neg">Profit share total is ' + money(sh) + '% (should be 100%)</p>' : '') +
+      vpTable('Investor Statement', ['Investor', 'Profit Share', 'Capital In', 'Withdrawn', 'Capital Balance', 'Profit/Loss (this period)', 'Profit/Loss (all time)', 'Profit Paid', 'Payable to Investor', ''], rows) +
+      '<p><small>Payable to Investor = all-time profit share minus profit already paid. Red means the company still owes the investor.</small></p>';
+  }
+  function acRender() {
+    if (!AC) { return; }
+    var f = $('acFr').value, t = $('acTo').value, pl = acPL(f, t);
+    acOverview(f, t, pl); acSales(f, t, pl); acPurchase(f, t, pl); acCash(f, t); acBank(f, t); acPartyTab('customer', f, t); acPartyTab('vendor', f, t);
+    acExpenses(f, t, pl); acPayroll(f, t); acTax(f, t); acLoanTab(f, t); acRepView(f, t); acLedgerView(f, t); acLedger(f, t); acEntries(f, t); acInvestors(f, t); acReconcile();
+    var hs = {}; EXP_HEADS.concat(AC.X.map(function (x) { return x.head; })).forEach(function (h) { hs[h] = 1; });
+    $('acHL').innerHTML = Object.keys(hs).sort().map(function (h) { return '<option value="' + esc(h) + '">'; }).join('');
+    $('acP').innerHTML = '<option value="">-- Select investor --</option>' + AC.ivs.map(function (i) { return '<option value="' + esc(i.name) + '">' + esc(i.name) + '</option>'; }).join('');
+    acType();
+  }
+  function acShow() {
+    ['ov', 'sl', 'pu', 'ca', 'ba', 'cu', 'su', 'ex', 'pr', 'tx', 'ln', 'rp', 'ld', 'lg', 'en', 'iv'].forEach(function (v) { $('acV_' + v).style.display = v === acView ? 'block' : 'none'; });
+    Array.prototype.forEach.call($('acSub').children, function (b) { b.className = 'bsBtn s' + (b.getAttribute('data-v') === acView ? ' on' : ''); });
+  }
+  function acDownload(rows, name) {
+    var txt = '\ufeff' + rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\r\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv' })); a.download = name; a.click();
+  }
+  function acType() {
+    var t = $('acT0').value, ret = t === 'salesReturn' || t === 'salesDiscount' || t === 'purchaseReturn' || t === 'purchaseDiscount', inv = t === 'capital' || t === 'withdraw' || t === 'profitPaid';
+    $('acHB').style.display = (t === 'expense' || t === 'income') ? 'block' : 'none';
+    $('acHB').firstChild.nodeValue = t === 'income' ? 'Income Head' : 'Expense Head';
+    $('acPB').style.display = inv ? 'block' : 'none';
+    $('acQB').style.display = ret ? 'block' : 'none';
+    $('acQB').firstChild.nodeValue = t.indexOf('sales') === 0 ? 'Customer' : 'Supplier';
+    $('acKB').style.display = t === 'tax' ? 'block' : 'none';
+    $('acTB').style.display = t === 'transfer' ? 'block' : 'none';
+    if (AC && ret) {
+      var o = {}; (t.indexOf('sales') === 0 ? AC.inv.map(function (b) { return b.name; }) : AC.ent.map(function (e) { return e.vendor; })).forEach(function (n) { if (n) { o[n] = 1; } });
+      $('acQL').innerHTML = Object.keys(o).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+    }
+  }
+  $('acT0').onchange = acType; acType();
+  $('bsAc').addEventListener('click', onNav);
+  $('bsAc').addEventListener('click', function (e) {
+    var tg = e.target, p = tg.getAttribute('data-p'), v = tg.getAttribute('data-v');
+    if (p) { acPreset(p); acRender(); }
+    if (v) { acView = v; acShow(); }
+    var tr = tg.closest ? tg.closest('tr[data-lt]') : null;
+    if (tr) { acLT = tr.getAttribute('data-lt'); acLN = tr.getAttribute('data-ln'); acView = 'ld'; acRender(); acShow(); }
+    if (tg.id === 'acLCsv' && AC) { acDownload(AC.lcsv, 'ledger.csv'); }
+    if (tg.id === 'acCsv' && AC) { acDownload(AC.csv, 'cash-book.csv'); }
+    if (tg.id === 'acLPrint' && AC) {
+      var h = '<html><head><meta charset="utf-8"><title>' + esc(AC.ltitle) + '</title><style>body{font:13px Arial;margin:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #333;padding:5px 8px;text-align:left}th{background:#eee}</style></head><body><h2>' + esc(AC.ltitle) + '</h2><p>' + esc($('acFr').value || 'Start') + ' to ' + esc($('acTo').value || 'Today') + '</p><table>' + AC.lcsv.map(function (r, i) { return '<tr>' + r.map(function (c) { return (i ? '<td>' : '<th>') + esc(c) + (i ? '</td>' : '</th>'); }).join('') + '</tr>'; }).join('') + '</table><script>window.onload=function(){window.print()}<\/script></body></html>';
+      if (!window.open(URL.createObjectURL(new Blob([h], { type: 'text/html' })), '_blank')) { toast('err', 'Could not open a new tab', 'Turn off the browser popup blocker and try again.'); }
+    }
+    if (tg.id === 'acRC' && AC) { acReconcile(); }
+    if (tg.id === 'acGen' && AC) { tg.disabled = true; acPush($('acFr').value, $('acTo').value, false).then(function () { tg.disabled = false; }); }
+    if (tg.id === 'acGenAll' && AC) {
+      var ms = acMonths('', ''), k = 0; tg.disabled = true;
+      (function next() {
+        if (k >= ms.length) { tg.disabled = false; toast('ok', 'All months saved', ms.length + ' tabs'); return; }
+        acSync(ms[k++], true).then(next);
+      })();
+    }
+    var da = tg.getAttribute('data-dacc'), di = tg.getAttribute('data-div'), ei = tg.getAttribute('data-eiv');
+    if (da && AC && window.confirm('Delete this entry?')) { vpPost({ mode: 'deleteAcc', id: da }).then(function () { toast('ok', 'Deleted', ''); acLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); }); }
+    if (di && AC && window.confirm('Delete this investor? Their old entries stay.')) { vpPost({ mode: 'deleteInvestor', id: di }).then(function () { toast('ok', 'Deleted', ''); acLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); }); }
+    if (ei && AC) { var iv = AC.ivs.filter(function (x) { return x.id === ei; })[0]; $('ivN').value = iv.name; $('ivS').value = iv.share; $('ivN').setAttribute('data-id', iv.id); }
+  });
+  $('bsAc').addEventListener('change', function (e) {
+    if (e.target.id === 'acLT') { acLT = e.target.value; acLN = ''; acRender(); }
+    else if (e.target.id === 'acLN') { acLN = e.target.value; acRender(); }
+    else if (e.target.id === 'acFr' || e.target.id === 'acTo' || e.target.id === 'acLA') { acRender(); }
+    else if (e.target.id === 'acRB' || e.target.id === 'acRD') { acReconcile(); }
+  });
+  $('acRS').addEventListener('input', function () { if (AC) { acReconcile(); } });
+  $('acSave').onclick = function () {
+    if (!AC) { toast('err', 'Save failed', 'Data could not load, reopen this tab'); return; }
+    var t = $('acT0').value, a = numOf($('acA').value), meth = bkMethod('acM'), head = $('acH').value.trim(), party = $('acP').value, to = '';
+    var ret = t === 'salesReturn' || t === 'salesDiscount' || t === 'purchaseReturn' || t === 'purchaseDiscount';
+    if (!$('acD').value || !(a > 0)) { toast('err', 'Save failed', 'Enter date and amount'); return; }
+    if (!meth) { toast('err', 'Save failed', 'Select a bank'); return; }
+    if ((t === 'expense' || t === 'income') && !head) { toast('err', 'Save failed', 'Enter the head'); return; }
+    if (ret) { party = $('acQ').value.trim(); if (!party) { toast('err', 'Save failed', 'Enter the ' + (t.indexOf('sales') === 0 ? 'customer' : 'supplier') + ' name'); return; } }
+    if ((t === 'capital' || t === 'withdraw' || t === 'profitPaid') && !party) { toast('err', 'Save failed', 'Select an investor (add one in the Investors tab first)'); return; }
+    if (t === 'transfer') {
+      to = bkMethod('acT');
+      if (!to) { toast('err', 'Save failed', 'Select a bank'); return; }
+      if (to === meth) { toast('err', 'Save failed', 'Choose two different accounts'); return; }
+    }
+    var btn = $('acSave'); btn.disabled = true;
+    acEntId = acEntId || 'A' + Date.now() + Math.random().toString(36).slice(2, 6);
+    vpPost({ mode: 'saveAcc', id: acEntId, date: $('acD').value, type: t, head: t === 'transfer' ? to : t === 'tax' ? $('acK').value : (t === 'expense' || t === 'income' ? head : ''), party: party, method: meth, amount: a, note: $('acN').value.trim() }).then(function () {
+      acEntId = ''; $('acA').value = ''; $('acN').value = ''; $('acH').value = ''; $('acQ').value = ''; toast('ok', 'Entry saved', money(a) + ' Tk'); acLoad();
+    }).catch(function (x) { toast('err', 'Save failed', x.message); }).then(function () { btn.disabled = false; });
+  };
+  $('ivSave').onclick = function () {
+    var n = $('ivN').value.trim(), sh = numOf($('ivS').value);
+    if (!AC || !n || !(sh >= 0)) { toast('err', 'Save failed', 'Enter investor name and share'); return; }
+    var id = $('ivN').getAttribute('data-id') || ivEntId || 'V' + Date.now() + Math.random().toString(36).slice(2, 5);
+    ivEntId = id;
+    vpPost({ mode: 'saveInvestor', id: id, name: n, share: sh }).then(function () {
+      ivEntId = ''; $('ivN').value = ''; $('ivS').value = ''; $('ivN').removeAttribute('data-id'); toast('ok', 'Investor saved', n); acLoad();
+    }).catch(function (x) { toast('err', 'Save failed', x.message); });
+  };
+
+  
   // ================= BANK LIST =================
   var BK_DEF = ['AB Bank', 'Agrani Bank', 'Al-Arafah Islami Bank', 'Bangladesh Krishi Bank', 'Bank Asia', 'BASIC Bank', 'BRAC Bank', 'City Bank', 'Dhaka Bank', 'Dutch-Bangla Bank', 'Eastern Bank', 'IFIC Bank', 'Islami Bank Bangladesh', 'Jamuna Bank', 'Janata Bank', 'Mercantile Bank', 'Mutual Trust Bank', 'National Bank', 'NCC Bank', 'NRB Bank', 'One Bank', 'Premier Bank', 'Prime Bank', 'Pubali Bank', 'Rupali Bank', 'Sammilito Islami Bank', 'Shahjalal Islami Bank', 'Sonali Bank', 'Southeast Bank', 'Standard Chartered', 'Trust Bank', 'United Commercial Bank (UCB)', 'Uttara Bank'];
   var bkList = BK_DEF.slice(), bkReady = false, BK_IDS = ['vpM', 'diM'];
   function bkFill(sel) {
-    ['vpM', 'diM'].forEach(function (id) {
-      var s = $(id + 'Bank'), cur = sel || s.value;
+    BK_IDS.forEach(function (id) {
+      var s = $(id + 'Bank'); if (!s) { return; }
+      var cur = sel || s.value;
       s.innerHTML = '<option value="">-- Select bank --</option>' + bkList.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
       s.value = bkList.indexOf(cur) === -1 ? '' : cur;
     });
@@ -2614,7 +3313,8 @@
     if (m !== 'Bank') { return m; }
     return $(id + 'Bank').value ? 'Bank - ' + $(id + 'Bank').value : '';
   }
-  BK_IDS.forEach(function (id) {
+  function bkAttach(id) {
+    if (BK_IDS.indexOf(id) === -1) { BK_IDS.push(id); }
     var box = document.createElement('div');
     box.style.cssText = 'display:none;flex:1;min-width:220px;font-size:12px;font-weight:700';
     box.innerHTML = 'Bank name<select id="' + id + 'Bank"></select><div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="bsBtn s">+ Add Bank</button><button type="button" class="bsBtn s r">Delete Bank</button></div>';
@@ -2633,10 +3333,12 @@
       if (!n) { toast('err', 'Delete failed', 'Select a bank first'); return; }
       if (window.confirm(n + ': delete from the list?')) { bkSave(bkList.filter(function (x) { return x !== n; }), '', 'Bank deleted'); }
     };
-  });
+  }
+  ['vpM', 'diM', 'acM', 'acT'].forEach(function (id) { if ($(id)) { bkAttach(id); } });
   bkFill();
 
   // ================= DIARY =================
+  var EXP_HEADS = ["Office Rent", "Employee Salary", "Employee Advance", "Transportation Cost", "Delivery Charge", "Loading & Unloading", "Electricity Bill", "Internet Bill", "Stationery", "Maintenance Cost", "Bank Charge", "Other Expenses"], LOAN_TYPES = ["Bank Loan", "Owner's Loan", "Short-term Loan", "Long-term Loan"];
   var diAll = [], diReady = false, diId = '';
   var DI_T = { recv: 'Received', material: 'Material Purchase', vendor: 'Material / Vendor Payment', office: 'Office Cost', loanGiven: 'Loan Given', loanRecv: 'Received (Loan)', loanBack: 'Received (Loan)', loanTaken: 'Received (Loan)', loanPaid: 'Loan Repaid', other: 'Others' };
   var DI_IN = { recv: 1, loanRecv: 1, loanBack: 1, loanTaken: 1 };
@@ -2679,15 +3381,29 @@
       return '<tr><td>' + esc(p.name) + '</td>' + cell(p.net > 0 ? p.net : 0, 'adv') + cell(p.net < 0 ? -p.net : 0, 'due') + '</tr>';
     });
     $('diOut').innerHTML = vpTable('Entries This Month', ['Date', 'Type', 'Description', 'Method', 'Amount', ''], list.map(function (x) {
-      return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc(x.detail), esc(x.method), money(x.amount),
+      return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc((x.head ? '[' + x.head + '] ' : '') + x.detail), esc(x.method), money(x.amount),
         '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '" data-type="' + esc(x.type) + '">Delete</button>']);
     })) + vpTable('Loan Summary', ['Name', 'Receivable', 'Payable'], loans);
   }
   $('diMon').onchange = function () { if (diReady && $('diMon').value) { diRender(); } };
-  $('diT').onchange = function () {
-    $('diVBox').style.display = $('diT').value === 'material' ? 'block' : 'none';
-    $('diLBox').style.display = $('diT').value === 'recv' ? 'block' : 'none';
-  };
+  function diForm() {
+    var t = $('diT').value, loan = t === 'loanGiven' || t === 'loanPaid' || (t === 'recv' && $('diL').value), pay = (t === 'office' || t === 'other') && $('diH').value === 'Employee Salary';
+    $('diVBox').style.display = t === 'material' ? 'block' : 'none';
+    $('diLBox').style.display = t === 'recv' ? 'block' : 'none';
+    $('diHBox').style.display = (t === 'office' || t === 'other') ? 'block' : 'none';
+    $('diLTBox').style.display = loan ? 'block' : 'none';
+    $('diPay').style.display = pay ? 'flex' : 'none';
+    $('diA').readOnly = pay;
+    if (pay) { diNet(); }
+  }
+  function diNet() {
+    var n = numOf($('diB').value) + numOf($('diAl').value) + numOf($('diOt').value) - numOf($('diAd').value) - numOf($('diDd').value);
+    $('diA').value = n > 0 ? Math.round(n * 100) / 100 : '';
+    if (!$('diPM').value) { $('diPM').value = ($('diD').value || isoOf(new Date())).slice(0, 7); }
+  }
+  $('diT').onchange = diForm; $('diL').onchange = diForm; $('diH').onchange = diForm;
+  ['diB', 'diAl', 'diOt', 'diAd', 'diDd'].forEach(function (id) { $(id).addEventListener('input', diNet); });
+  diForm();
   $('diSave').onclick = function () {
     var a = numOf($('diA').value), n = $('diN').value.trim(), d = $('diD').value, btn = $('diSave');
     if (!diReady) { toast('err', 'Save failed', 'Data could not load. Reopen this tab.'); return; }
@@ -2698,9 +3414,15 @@
     if (!d || !(a > 0) || (isV ? !v : !n)) { toast('err', 'Save failed', isV ? 'Enter vendor, date and amount' : 'Enter date, description and amount'); return; }
     btn.disabled = true;
     diId = diId || 'D' + Date.now() + Math.random().toString(36).slice(2, 6);
+    var head = '', extra = null;
+    if (t === 'office' || t === 'other') { head = $('diH').value; }
+    if (t === 'loanGiven' || t === 'loanPaid' || t === 'loanRecv') { head = $('diLT').value; }
+    if ((t === 'office' || t === 'other') && head === 'Employee Salary') {
+      extra = { month: $('diPM').value, basic: numOf($('diB').value), allow: numOf($('diAl').value), ot: numOf($('diOt').value), adv: numOf($('diAd').value), ded: numOf($('diDd').value) };
+    }
     vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: meth, note: n }
-      : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: meth, amount: a }).then(function () {
-      diId = ''; $('diA').value = ''; $('diN').value = ''; $('diL').value = ''; $('diMon').value = d.slice(0, 7);
+      : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: meth, amount: a, head: head, extra: extra }).then(function () {
+      diId = ''; $('diA').value = ''; $('diN').value = ''; $('diL').value = ''; ['diB', 'diAl', 'diOt', 'diAd', 'diDd'].forEach(function (i) { $(i).value = ''; }); diForm(); $('diMon').value = d.slice(0, 7);
       toast('ok', 'Saved to Diary', (isV ? v : n) + ' - ' + money(a)); diLoad();
     }).catch(function (e) { toast('err', 'Save failed', e.message); }).then(function () { btn.disabled = false; });
   };
@@ -2724,6 +3446,7 @@
     if (g === 'vp') { showView('vp'); vpLoad(); }
     if (g === 'di') { showView('di'); diLoad(); }
     if (g === 'br') { showView('br'); brLoad(); }
+    if (g === 'ac') { showView('ac'); acLoad(); }
   }
   $('bsDash').addEventListener('click', onNav);
   $('bsCh').addEventListener('click', onNav);

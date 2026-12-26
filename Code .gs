@@ -121,8 +121,20 @@ function readChallan_() {
     cRfl: findCol_(headers, ['rfl purchaser', 'rfl purchasor', 'rfl']),
     cRate: findCol_(headers, ['sales rate']),
     cBill: findCol_(headers, ['bill no', 'bill number']),
-    cRe: findCol_(headers, ['re bill', 're-bill', 'rebill'])
+    cRe: findCol_(headers, ['re bill', 're-bill', 'rebill']),
+    cPo: findCol_(headers, ['po no', 'po no.', 'po number', 'po']),
+    cCust: findCol_(headers, ['customer name', 'customer'])
   };
+}
+
+// PO No / Customer Name column sheet e na thakle header row er shesh e nije toiri hoy
+function ensureCol_(c, key, title) {
+  if (c[key] !== -1) return;
+  var sh = c.sh, col = sh.getLastColumn() + 1;
+  if (col > sh.getMaxColumns()) sh.insertColumnsAfter(sh.getMaxColumns(), 1);
+  if (col > 1) sh.getRange(c.hdr + 1, col - 1).copyTo(sh.getRange(c.hdr + 1, col), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  sh.getRange(c.hdr + 1, col).setValue(title);
+  c[key] = col - 1;
 }
 
 function billSheet_() {
@@ -248,7 +260,7 @@ function diaryData_() {
   var sh = ss.getSheetByName('Diary Data');
   if (!sh) {
     sh = ss.insertSheet('Diary Data');
-    sh.appendRow(['ID', 'Date', 'Type', 'Detail', 'Method', 'Amount']);
+    sh.appendRow(['ID', 'Date', 'Type', 'Detail', 'Method', 'Amount', 'Head', 'Extra']);
     sh.setFrozenRows(1);
   }
   return sh;
@@ -257,7 +269,9 @@ function diaryData_() {
 // Diary entry + Vendor Payment tab er sob payment (vendor payment dui bar likhte hoy na)
 function diaryRows_() {
   var rows = diaryData_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
-    return { id: String(r[0]), date: dateIso_(r[1]), type: String(r[2]), detail: String(r[3]), method: String(r[4]), amount: numCell_(r, 5) };
+    var ex = null;
+    try { ex = r[7] ? JSON.parse(String(r[7])) : null; } catch (e) { ex = null; }
+    return { id: String(r[0]), date: dateIso_(r[1]), type: String(r[2]), detail: String(r[3]), method: String(r[4]), amount: numCell_(r, 5), head: String(r[6] || ''), extra: ex };
   });
   getPayments_().payments.forEach(function (p) {
     rows.push({ id: p.id, date: p.date, type: 'vendor', detail: p.vendor + (p.note ? ' - ' + p.note : ''), method: p.method, amount: p.amount });
@@ -276,7 +290,7 @@ function buildMonth_(month) {
     if (x.date.slice(0, 7) !== month) return;
     var k = DIARY_IN_[x.type] !== undefined ? 0 : (x.type === 'vendor' || x.type === 'material') ? 1 : x.type === 'office' ? 2 : 3;
     var prefix = k === 0 ? DIARY_IN_[x.type] : k === 3 ? (DIARY_OUT_[x.type] || '') : '';
-    cols[k].push([x.date.split('-').reverse().join('-'), prefix + x.detail + ' (' + x.method + ')', x.amount]);
+    cols[k].push([x.date.split('-').reverse().join('-'), prefix + (x.head ? '[' + x.head + '] ' : '') + x.detail + ' (' + x.method + ')', x.amount]);
     total[k] += x.amount;
   });
   var out = [['Rcvd Date', 'Received From Bank/Others', 'Amount', 'Date', 'Material Purchase/Vendor Payment', 'Amount', 'Date', 'Office Cost', 'Amount', 'Date', 'Others/Loan', 'Amount']];
@@ -307,8 +321,8 @@ function saveDiary_(d, remove) {
   var amount = Number(d.amount);
   if (!(amount > 0) || !d.date) return { ok: false, error: 'Enter date and amount' };
   if (at < 0) {
-    sh.getRange(sh.getLastRow() + 1, 1, 1, 6).setNumberFormats([['@', '@', '@', '@', '@', '#,##0.00']])
-      .setValues([[id, String(d.date), String(d.type), String(d.detail || ''), String(d.method || ''), amount]]);
+    sh.getRange(sh.getLastRow() + 1, 1, 1, 8).setNumberFormats([['@', '@', '@', '@', '@', '#,##0.00', '@', '@']])
+      .setValues([[id, String(d.date), String(d.type), String(d.detail || ''), String(d.method || ''), amount, String(d.head || ''), d.extra ? JSON.stringify(d.extra) : '']]);
   }
   buildMonth_(String(d.date).slice(0, 7));
   return { ok: true };
@@ -330,6 +344,137 @@ function saveBanks_(d) {
   return { ok: true };
 }
 
+// ================= BILL REPORT ("Bill Receipts" tab, nijei toiri hoy) =================
+function receiptSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Bill Receipts');
+  if (!sh) {
+    sh = ss.insertSheet('Bill Receipts');
+    sh.appendRow(['Group ID', 'Received Date', 'Bill No', 'Amount', 'Method']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function getReceipts_() {
+  var rows = receiptSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { group: String(r[0]), date: dateIso_(r[1]), bill: String(r[2]).trim(), amount: numCell_(r, 3), method: String(r[4] || 'Cash') };
+  });
+  return { ok: true, receipts: rows };
+}
+
+// ekta payment (group) e onek bill: items = [{bill, amount}]
+function saveReceipt_(d) {
+  var group = String(d.group || ''), items = d.items || [];
+  if (!group || !d.date || !items.length) return { ok: false, error: 'Enter date and bill amounts' };
+  var sh = receiptSheet_();
+  var dup = sh.getDataRange().getValues().some(function (r) { return String(r[0]) === group; });
+  if (!dup) {
+    var rows = items.map(function (x) { return [group, String(d.date), String(x.bill), Number(x.amount) || 0, String(d.method || 'Cash')]; });
+    sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setNumberFormats(rows.map(function () { return ['@', '@', '@', '#,##0.00', '@']; })).setValues(rows);
+  }
+  return { ok: true };
+}
+
+function deleteReceipt_(d) {
+  var sh = receiptSheet_(), data = sh.getDataRange().getValues();
+  for (var i = data.length - 1; i >= 1; i--) {
+    if (String(data[i][0]) === String(d.group)) sh.deleteRow(i + 1);
+  }
+  return { ok: true };
+}
+
+// ================= ACCOUNTS ("Accounts Data" ar "Investors" tab, nijei toiri hoy) =================
+function accSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Accounts Data');
+  if (!sh) {
+    sh = ss.insertSheet('Accounts Data');
+    sh.appendRow(['ID', 'Date', 'Type', 'Head', 'Party', 'Method', 'Amount', 'Note']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function invSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Investors');
+  if (!sh) {
+    sh = ss.insertSheet('Investors');
+    sh.appendRow(['ID', 'Investor Name', 'Profit Share %']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function getAccounts_() {
+  var acc = accSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), date: dateIso_(r[1]), type: String(r[2]), head: String(r[3]), party: String(r[4]), method: String(r[5] || 'Cash'), amount: numCell_(r, 6), note: String(r[7]) };
+  });
+  var inv = invSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), name: String(r[1]).trim(), share: numCell_(r, 2) };
+  });
+  return { ok: true, acc: acc, investors: inv };
+}
+
+function saveAcc_(d) {
+  var amount = Number(d.amount), id = String(d.id || '');
+  if (!id || !d.date || !d.type || !(amount > 0)) return { ok: false, error: 'Enter date, type and amount' };
+  var sh = accSheet_();
+  if (!sh.getDataRange().getValues().some(function (r) { return String(r[0]) === id; })) {
+    sh.getRange(sh.getLastRow() + 1, 1, 1, 8).setNumberFormats([['@', '@', '@', '@', '@', '@', '#,##0.00', '@']])
+      .setValues([[id, String(d.date), String(d.type), String(d.head || ''), String(d.party || ''), String(d.method || 'Cash'), amount, String(d.note || '')]]);
+  }
+  return { ok: true };
+}
+
+function deleteRowById_(sh, id) {
+  var data = sh.getDataRange().getValues();
+  for (var i = data.length - 1; i >= 1; i--) if (String(data[i][0]) === String(id)) sh.deleteRow(i + 1);
+  return { ok: true };
+}
+
+function saveInvestor_(d) {
+  var name = String(d.name || '').trim(), id = String(d.id || '');
+  if (!id || !name) return { ok: false, error: 'Enter investor name' };
+  var sh = invSheet_(), data = sh.getDataRange().getValues(), at = -1;
+  data.forEach(function (r, i) { if (i > 0 && String(r[0]) === id) at = i + 1; });
+  var row = at > 0 ? at : sh.getLastRow() + 1;
+  sh.getRange(row, 1, 1, 3).setNumberFormats([['@', '@', '0.00']]).setValues([[id, name, Number(d.share) || 0]]);
+  return { ok: true };
+}
+
+// ================= FINANCIAL REPORTS (alada "Financial Reports" spreadsheet, proti mase alada tab) =================
+function saveReport_(d) {
+  var name = String(d.name || '').trim().slice(0, 90), secs = d.sections || [];
+  if (!name || !secs.length) return { ok: false, error: 'Nothing to save' };
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('FRID'), ss = null;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (!ss) { ss = SpreadsheetApp.create('Financial Reports'); p.setProperty('FRID', ss.getId()); }
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  sh.clear();
+  var r = 1;
+  secs.forEach(function (sec) {
+    sh.getRange(r, 1).setValue(String(sec.title)).setFontWeight('bold').setFontSize(12).setFontColor('#ffffff').setBackground('#56286B');
+    r++;
+    var rows = sec.rows || [];
+    if (rows.length) {
+      var w = 1;
+      rows.forEach(function (x) { if (x.length > w) w = x.length; });
+      rows = rows.map(function (x) { var y = x.slice(); while (y.length < w) y.push(''); return y; });
+      sh.getRange(r, 1, rows.length, w).setValues(rows).setNumberFormat('#,##0.00');
+      sh.getRange(r, 1, 1, w).setFontWeight('bold').setBackground('#ece6f0');
+      r += rows.length;
+    }
+    r++;
+  });
+  sh.setColumnWidth(1, 280);
+  sh.setFrozenRows(0);
+  var blank = ss.getSheetByName('Sheet1');
+  if (blank && ss.getSheets().length > 1) ss.deleteSheet(blank);
+  return { ok: true, url: ss.getUrl() };
+}
+
 function doGet(e) {
   if (!licenseOk_()) return out_(LICENSE_BLOCKED);
   var action = (e && e.parameter && e.parameter.action) || '';
@@ -339,6 +484,8 @@ function doGet(e) {
   if (action === 'lists') return out_(getLists_());
   if (action === 'payments') return out_(getPayments_());
   if (action === 'quotes') return out_(getQuotes_());
+  if (action === 'accounts') return out_(getAccounts_());
+  if (action === 'receipts') return out_(getReceipts_());
   if (action === 'banks') return out_(getBanks_());
   if (action === 'diary') return out_({ ok: true, diary: diaryRows_() });
 
@@ -364,7 +511,9 @@ function doGet(e) {
         rate: isNaN(rate) ? '' : rate,
         billed: bill !== '',
         billNo: bill,
-        reBill: re
+        reBill: re,
+        po: c.cPo === -1 ? '' : String(r[c.cPo]).trim(),
+        cust: c.cCust === -1 ? '' : String(r[c.cCust]).trim()
       });
     });
     return out_({ ok: true, challans: list });
@@ -572,7 +721,9 @@ function getEntries_() {
       area: strCell_(r, c.cArea),
       bill: strCell_(r, c.cBill),
       reBill: strCell_(r, c.cRe),
-      rfl: strCell_(r, c.cRfl)
+      rfl: strCell_(r, c.cRfl),
+      po: strCell_(r, c.cPo),
+      cust: strCell_(r, c.cCust)
     });
   });
   return { ok: true, rows: rows };
@@ -580,8 +731,8 @@ function getEntries_() {
 
 // ================= DROPDOWN LISTS (Item / Vendor / Area / RFL Purchaser) =================
 // "Lists" tab e 4 ta column: Particulars | Vendor Name | Area Name | RFL Purchaser
-var LIST_HEADERS_ = ['Particulars', 'Vendor Name', 'Area Name', 'RFL Purchaser'];
-var LIST_KEYS_ = ['item', 'vendor', 'area', 'rfl'];
+var LIST_HEADERS_ = ['Particulars', 'Vendor Name', 'Area Name', 'RFL Purchaser', 'Customer Name'];
+var LIST_KEYS_ = ['item', 'vendor', 'area', 'rfl', 'cust'];
 
 function uniqSorted_(arr) {
   var seen = {}, out = [];
@@ -607,13 +758,13 @@ function writeLists_(lists) {
   for (var i = 0; i !== n; i++) {
     out.push(LIST_KEYS_.map(function (k) { return lists[k][i] === undefined ? '' : lists[k][i]; }));
   }
-  sh.getRange(1, 1, out.length, 4).setValues(out);
+  sh.getRange(1, 1, out.length, LIST_KEYS_.length).setValues(out);
   sh.setFrozenRows(1);
 }
 
 function getLists_() {
   var sh = ss_().getSheetByName(LISTS_SHEET);
-  var lists = { item: [], vendor: [], area: [], rfl: [] };
+  var lists = { item: [], vendor: [], area: [], rfl: [], cust: [] };
   if (!sh) {
     // prothombar: challan sheet er ager entry theke list baniye nei
     var e = getEntries_();
@@ -629,6 +780,12 @@ function getLists_() {
     LIST_KEYS_.forEach(function (k, ci) { lists[k].push(r[ci]); });
   });
   LIST_KEYS_.forEach(function (k) { lists[k] = uniqSorted_(lists[k]); });
+  // purono Lists tab e Customer Name column nai: ager challan e lekha customer gulo diye shuru kori
+  if (sh.getLastColumn() < LIST_KEYS_.length) {
+    var e2 = getEntries_();
+    if (e2.ok) { lists.cust = uniqSorted_(e2.rows.map(function (x) { return x.cust; })); }
+    if (lists.cust.length) { writeLists_(lists); }
+  }
   return { ok: true, lists: lists };
 }
 
@@ -647,6 +804,8 @@ function saveChallan_(d, isUpdate) {
   var need = [['cNo', 'Challan'], ['cDate', 'DATE'], ['cPart', 'Particulars'], ['cQty', 'Delivery Qty'], ['cPAmt', 'Purchase Amount'], ['cRate', 'Sales Rate']];
   var miss = need.filter(function (x) { return c[x[0]] === -1; }).map(function (x) { return x[1]; });
   if (miss.length !== 0) return { ok: false, error: 'Column not found in Sheet: ' + miss.join(', ') };
+  ensureCol_(c, 'cPo', 'PO No');
+  ensureCol_(c, 'cCust', 'Customer Name');
 
   var challan = String(d.challan || '').trim();
   var orig = String(d.origChallan || '').trim();
@@ -728,6 +887,8 @@ function saveChallan_(d, isUpdate) {
   put(c.cRate, sRate, false);
   put(c.cArea, String(d.area || '').trim(), false);
   put(c.cRfl, String(d.rfl || '').trim(), false);
+  put(c.cPo, String(d.po || '').trim(), false);
+  put(c.cCust, String(d.cust || '').trim(), false);
   put(c.cPRate, pRate, true);      // Purchase Rate  = Purchase Amount / Delivery Qty
   put(c.cSAmt, sAmt, true);        // Sales Amount   = Delivery Qty x Sales Rate
   put(c.cPL, pl, true);            // Profit / Loss  = Sales Amount - Purchase Amount
@@ -775,6 +936,13 @@ function doPost(e) {
     if (d.mode === 'saveDiary') { return out_(saveDiary_(d, false)); }
     if (d.mode === 'deleteDiary') { return out_(saveDiary_(d, true)); }
     if (d.mode === 'saveBanks') { return out_(saveBanks_(d)); }
+    if (d.mode === 'saveReceipt') { return out_(saveReceipt_(d)); }
+    if (d.mode === 'deleteReceipt') { return out_(deleteReceipt_(d)); }
+    if (d.mode === 'saveAcc') { return out_(saveAcc_(d)); }
+    if (d.mode === 'deleteAcc') { return out_(deleteRowById_(accSheet_(), d.id)); }
+    if (d.mode === 'saveInvestor') { return out_(saveInvestor_(d)); }
+    if (d.mode === 'deleteInvestor') { return out_(deleteRowById_(invSheet_(), d.id)); }
+    if (d.mode === 'saveReport') { return out_(saveReport_(d)); }
     var billNo = nextBill_();
     billSheet_().appendRow([
       billNo, d.date || '', d.name || '', d.address || '', d.po || '',

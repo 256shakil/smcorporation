@@ -214,7 +214,7 @@ function deletePayment_(d) {
   var sh = paySheet_();
   var data = sh.getDataRange().getValues();
   for (var i = data.length - 1; i >= 1; i--) {
-    if (String(data[i][0]) === String(d.id)) { var month = dateIso_(data[i][1]).slice(0, 7); sh.deleteRow(i + 1); buildMonth_(month); }
+    if (String(data[i][0]) === String(d.id)) { var month = dateIso_(data[i][1]).slice(0, 7); softDelete_(sh, [i + 1], 'Vendor Payment'); buildMonth_(month); }
   }
   return { ok: true };
 }
@@ -244,7 +244,7 @@ function saveQuote_(d, remove) {
   var sh = quoteSheet_(), id = String(d.id || '');
   if (!id) return { ok: false, error: 'Missing ID' };
   var at = sh.getDataRange().getDisplayValues().map(function (r) { return r[0]; }).indexOf(id);
-  if (remove) { if (at > 0) sh.deleteRow(at + 1); return { ok: true }; }
+  if (remove) { if (at > 0) softDelete_(sh, [at + 1], 'Quotation'); return { ok: true }; }
   var row = at > 0 ? at + 1 : sh.getLastRow() + 1;
   var vals = [id, d.date, d.to, d.subject, Number(d.total) || 0, d.data, Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')];
   sh.getRange(row, 1, 1, 7).setNumberFormat('@').setValues([vals.map(function (v) { return String(v === undefined ? '' : v); })]);
@@ -280,13 +280,47 @@ function diaryRows_() {
   return rows;
 }
 
-function buildMonth_(month) {
+// Proti bochhorer jonno alada "Diary 2026", "Diary 2027" spreadsheet; tar bhitore proti masher alada tab
+function diaryBook_(year) {
+  var p = PropertiesService.getScriptProperties(), id = p.getProperty('DIARYSS_' + year), ss = null, fresh = false;
+  if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
+  if (!ss) {
+    ss = SpreadsheetApp.create('Diary ' + year);
+    p.setProperty('DIARYSS_' + year, ss.getId());
+    p.setProperty('DIARYURL_' + year, ss.getUrl());
+    fresh = true;
+  }
+  return { ss: ss, fresh: fresh };
+}
+
+function diaryLinks_() {
+  var props = PropertiesService.getScriptProperties().getProperties(), out = {};
+  Object.keys(props).forEach(function (k) { if (k.indexOf('DIARYURL_') === 0) out[k.slice(9)] = props[k]; });
+  return out;
+}
+
+// Ekbar chalan: ager sob diary entry nutun "Diary YYYY" file e chole jabe
+function rebuildAllDiary() {
+  var rows = diaryRows_(), seen = {};
+  rows.forEach(function (x) { var m = x.date.slice(0, 7); if (/^\d{4}-\d{2}$/.test(m) && !seen[m]) { seen[m] = 1; buildMonth_(m, rows, true); } });
+}
+
+function buildMonth_(month, rowsOpt, noBackfill) {
   if (!/^\d{4}-\d{2}$/.test(month)) return;
-  var name = 'Diary ' + MONTHS_[Number(month.slice(5)) - 1].toUpperCase() + '-' + month.slice(0, 4);
-  var ss = ss_();
-  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  var year = month.slice(0, 4), mi = Number(month.slice(5)) - 1, book = diaryBook_(year), ss = book.ss;
+  var name = MONTHS_[mi].toUpperCase() + '-' + year;
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    var pos = 0;
+    ss.getSheets().forEach(function (t) {
+      var m = t.getName().match(/^([A-Z]{3})-\d{4}$/);
+      if (m && MONTHS_.indexOf(m[1].toLowerCase()) < mi) pos++;
+    });
+    sh = ss.insertSheet(name, Math.min(pos, ss.getSheets().length));
+  }
+  var all = rowsOpt || diaryRows_();
   var cols = [[], [], [], []], total = [0, 0, 0, 0];
-  diaryRows_().forEach(function (x) {
+  all.forEach(function (x) {
     if (x.date.slice(0, 7) !== month) return;
     var k = DIARY_IN_[x.type] !== undefined ? 0 : (x.type === 'vendor' || x.type === 'material') ? 1 : x.type === 'office' ? 2 : 3;
     var prefix = k === 0 ? DIARY_IN_[x.type] : k === 3 ? (DIARY_OUT_[x.type] || '') : '';
@@ -307,6 +341,13 @@ function buildMonth_(month) {
   sh.setFrozenRows(1);
   sh.setColumnWidths(1, 12, 110);
   [2, 5, 8, 11].forEach(function (c) { sh.setColumnWidth(c, 220); });
+  var blank = ss.getSheetByName('Sheet1');
+  if (blank && ss.getSheets().length > 1) ss.deleteSheet(blank);
+  // notun bochhorer file prothom bar toiri hole, oi bochhorer ager entry gulor mas-o tulte dei
+  if (book.fresh && !noBackfill) {
+    var seen = {}; seen[month] = 1;
+    all.forEach(function (x) { var m = x.date.slice(0, 7); if (m.slice(0, 4) === year && /^\d{4}-\d{2}$/.test(m) && !seen[m]) { seen[m] = 1; buildMonth_(m, all, true); } });
+  }
 }
 
 function saveDiary_(d, remove) {
@@ -315,7 +356,7 @@ function saveDiary_(d, remove) {
   var data = sh.getDataRange().getValues();
   var at = data.map(function (r) { return String(r[0]); }).indexOf(id);
   if (remove) {
-    if (at > 0) { var month = dateIso_(data[at][1]).slice(0, 7); sh.deleteRow(at + 1); buildMonth_(month); }
+    if (at > 0) { var month = dateIso_(data[at][1]).slice(0, 7); softDelete_(sh, [at + 1], 'Diary'); buildMonth_(month); }
     return { ok: true };
   }
   var amount = Number(d.amount);
@@ -377,10 +418,11 @@ function saveReceipt_(d) {
 }
 
 function deleteReceipt_(d) {
-  var sh = receiptSheet_(), data = sh.getDataRange().getValues();
-  for (var i = data.length - 1; i >= 1; i--) {
-    if (String(data[i][0]) === String(d.group)) sh.deleteRow(i + 1);
+  var sh = receiptSheet_(), data = sh.getDataRange().getValues(), rows = [], bills = [], total = 0;
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === String(d.group)) { rows.push(i + 1); bills.push(data[i][2]); total += Number(data[i][3]) || 0; }
   }
+  if (rows.length) softDelete_(sh, rows, 'Bill Payment', 'Bills ' + bills.join(', ') + ' - ' + total.toFixed(2));
   return { ok: true };
 }
 
@@ -429,8 +471,10 @@ function saveAcc_(d) {
 }
 
 function deleteRowById_(sh, id) {
-  var data = sh.getDataRange().getValues();
-  for (var i = data.length - 1; i >= 1; i--) if (String(data[i][0]) === String(id)) sh.deleteRow(i + 1);
+  var data = sh.getDataRange().getValues(), rows = [];
+  for (var i = 1; i < data.length; i++) if (String(data[i][0]) === String(id)) rows.push(i + 1);
+  var type = { 'Accounts Data': 'Accounts Entry', 'Investors': 'Investor', 'PO Orders': 'PO Order' }[sh.getName()] || sh.getName();
+  if (rows.length) softDelete_(sh, rows, type);
   return { ok: true };
 }
 
@@ -475,6 +519,174 @@ function saveReport_(d) {
   return { ok: true, url: ss.getUrl() };
 }
 
+// ================= PO ORDERS ("PO Orders" tab, nijei toiri hoy) =================
+function poSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('PO Orders');
+  if (!sh) {
+    sh = ss.insertSheet('PO Orders');
+    sh.appendRow(['ID', 'PO No', 'Customer', 'Item', 'Ordered Qty', 'PO Date', 'Note']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function getPOs_() {
+  var rows = poSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), po: String(r[1]).trim(), cust: String(r[2]).trim(), item: String(r[3]).trim(), qty: numCell_(r, 4), date: dateIso_(r[5]), note: String(r[6]) };
+  });
+  return { ok: true, pos: rows };
+}
+
+function savePO_(d) {
+  var id = String(d.id || ''), po = String(d.po || '').trim(), item = String(d.item || '').trim(), qty = Number(d.qty);
+  if (!id || !po || !item || !(qty > 0)) return { ok: false, error: 'Enter PO No, item and ordered quantity' };
+  var sh = poSheet_(), data = sh.getDataRange().getValues(), at = -1;
+  data.forEach(function (r, i) { if (i > 0 && String(r[0]) === id) at = i + 1; });
+  var row = at > 0 ? at : sh.getLastRow() + 1;
+  sh.getRange(row, 1, 1, 7).setNumberFormats([['@', '@', '@', '@', '#,##0.##', '@', '@']])
+    .setValues([[id, po, String(d.cust || '').trim(), item, qty, String(d.date || ''), String(d.note || '')]]);
+  return { ok: true };
+}
+
+// ================= TRASH (delete korle 48 ghonta "Trash" tab e thake, tarpor nije muchhe jay) =================
+var TRASH_HOURS = 48;
+
+function trashSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Trash');
+  if (!sh) {
+    sh = ss.insertSheet('Trash');
+    sh.appendRow(['ID', 'Type', 'Item', 'Deleted At', 'Expires At', 'Data']);
+    sh.setFrozenRows(1);
+    sh.getRange('A:F').setNumberFormat('@');
+  }
+  return sh;
+}
+
+function trashPut_(type, label, payload) {
+  var sh = trashSheet_(), now = new Date(), id = 'T' + now.getTime() + Math.floor(Math.random() * 1000);
+  sh.appendRow([id, type, label, now.toISOString(), new Date(now.getTime() + TRASH_HOURS * 3600000).toISOString(), JSON.stringify(payload)]);
+  return id;
+}
+
+// meyad shesh howa trash entry gulo chirotore muchhe dey
+function purgeExpired_() {
+  var sh = trashSheet_(), data = sh.getDataRange().getValues(), now = Date.now();
+  for (var i = data.length - 1; i >= 1; i--) {
+    if (Date.parse(String(data[i][4])) < now) sh.deleteRow(i + 1);
+  }
+}
+
+// ekbar chalan: hourly auto-clean chalu hoye jabe (na chalale-o system kholle purono gulo muchhe jay)
+function setupTrashTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'purgeExpired_') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('purgeExpired_').timeBased().everyHours(1).create();
+}
+
+function getTrash_() {
+  purgeExpired_();
+  var rows = trashSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), type: String(r[1]), label: String(r[2]), deletedAt: String(r[3]), expiresAt: String(r[4]) };
+  });
+  rows.sort(function (a, b) { return b.deletedAt.localeCompare(a.deletedAt); });
+  return { ok: true, trash: rows };
+}
+
+function labelFor_(type, v) {
+  function s(i) { return String(v[i] === undefined ? '' : v[i]).trim(); }
+  if (type === 'Vendor Payment') return s(2) + ' - ' + s(3) + ' (' + dateIso_(v[1]) + ')';
+  if (type === 'Diary') return s(2) + ': ' + s(3) + ' - ' + s(5);
+  if (type === 'Quotation') return s(2) + ' - ' + s(3) + ' (' + s(4) + ')';
+  if (type === 'Accounts Entry') return s(2) + ' ' + (s(3) || s(4)) + ' - ' + s(6);
+  if (type === 'Investor') return s(1) + ' (' + s(2) + '%)';
+  if (type === 'PO Order') return 'PO ' + s(1) + ' - ' + s(3) + ' (' + s(4) + ')';
+  return type;
+}
+
+function captureRow_(sh, r) {
+  var rg = sh.getRange(r, 1, 1, sh.getLastColumn());
+  return {
+    r: r,
+    v: rg.getValues()[0].map(function (x) { return x instanceof Date ? { __d: x.getTime() } : x; }),
+    f: rg.getFormulasR1C1()[0],
+    fm: rg.getNumberFormats()[0]
+  };
+}
+
+function restoreRow_(sh, rec) {
+  var last = sh.getLastRow(), at = rec.r <= last ? rec.r : last + 1;
+  if (at <= last) sh.insertRowBefore(at);
+  var rg = sh.getRange(at, 1, 1, rec.v.length);
+  rg.setNumberFormats([rec.fm]);
+  rg.setValues([rec.v.map(function (x) { return x && x.__d !== undefined ? new Date(x.__d) : x; })]);
+  rec.f.forEach(function (fx, i) { if (fx) sh.getRange(at, i + 1).setFormulaR1C1(fx); });
+}
+
+// row gulo age Trash e rakhe tarpor sheet theke muchhe (rowNums = 1-based row number)
+function softDelete_(sh, rowNums, type, label) {
+  rowNums = rowNums.slice().sort(function (a, b) { return a - b; });
+  var recs = rowNums.map(function (r) { return captureRow_(sh, r); });
+  trashPut_(type, label || labelFor_(type, recs[0].v), { sheet: sh.getName(), rows: recs });
+  rowNums.slice().reverse().forEach(function (r) { sh.deleteRow(r); });
+}
+
+function trashAdd_(d) {
+  if (!d.type || !d.label) return { ok: false, error: 'Missing trash data' };
+  return { ok: true, id: trashPut_(String(d.type), String(d.label), d.payload) };
+}
+
+function findTrash_(id) {
+  var sh = trashSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === String(id)) return { sh: sh, row: i + 1, type: String(data[i][1]), payload: JSON.parse(String(data[i][5])) };
+  }
+  return null;
+}
+
+function billUsed_(billNo) {
+  var d = billSheet_().getDataRange().getValues();
+  for (var i = 1; i < d.length; i++) if (String(d[i][0]).trim() === String(billNo)) return true;
+  return false;
+}
+
+function restoreTrash_(d) {
+  var t = findTrash_(d.id);
+  if (!t) return { ok: false, error: 'This item is no longer in Trash (it may have expired)' };
+  if (t.type === 'Invoice') return { ok: true, type: 'Invoice', invoice: t.payload, used: billUsed_(t.payload.billNo) };
+  var sh = ss_().getSheetByName(t.payload.sheet);
+  if (!sh) return { ok: false, error: 'Sheet "' + t.payload.sheet + '" not found' };
+  t.payload.rows.forEach(function (rec) { restoreRow_(sh, rec); });
+  var nm = t.payload.sheet;
+  if (nm === 'Diary Data' || nm === 'Vendor Payment') {
+    t.payload.rows.forEach(function (rec) { var m = dateIso_(rec.v[1] && rec.v[1].__d !== undefined ? new Date(rec.v[1].__d) : rec.v[1]).slice(0, 7); buildMonth_(m); });
+  }
+  t.sh.deleteRow(t.row);
+  return { ok: true, type: t.type };
+}
+
+// Invoice restore: Firebase e doc firiye dewar por Sheet er Bill tab + challan er Bill No bosay
+function finishRestoreBill_(d) {
+  var t = findTrash_(d.id);
+  if (!t || t.type !== 'Invoice') return { ok: false, error: 'This item is no longer in Trash' };
+  var p = t.payload, billNo = String(p.billNo);
+  if (billUsed_(billNo)) return { ok: false, error: 'Bill No ' + billNo + ' is already used by another invoice' };
+  var challans = (p.challans || []).map(function (x) { return String(x).trim(); });
+  billSheet_().appendRow([billNo, p.date || '', p.name || '', p.address || '', p.po || '', challans.join(', '), p.total || 0, JSON.stringify(p.items || [])]);
+  var r = syncChallans_(billNo, challans);
+  if (r.error) return { ok: false, error: r.error };
+  t.sh.deleteRow(t.row);
+  return { ok: true, added: r.added };
+}
+
+function purgeTrash_(d) {
+  var sh = trashSheet_();
+  if (d.all) { if (sh.getLastRow() > 1) sh.deleteRows(2, sh.getLastRow() - 1); return { ok: true }; }
+  var t = findTrash_(d.id);
+  if (t) t.sh.deleteRow(t.row);
+  return { ok: true };
+}
+
 function doGet(e) {
   if (!licenseOk_()) return out_(LICENSE_BLOCKED);
   var action = (e && e.parameter && e.parameter.action) || '';
@@ -484,10 +696,12 @@ function doGet(e) {
   if (action === 'lists') return out_(getLists_());
   if (action === 'payments') return out_(getPayments_());
   if (action === 'quotes') return out_(getQuotes_());
+  if (action === 'trash') return out_(getTrash_());
+  if (action === 'pos') return out_(getPOs_());
   if (action === 'accounts') return out_(getAccounts_());
   if (action === 'receipts') return out_(getReceipts_());
   if (action === 'banks') return out_(getBanks_());
-  if (action === 'diary') return out_({ ok: true, diary: diaryRows_() });
+  if (action === 'diary') return out_({ ok: true, diary: diaryRows_(), links: diaryLinks_() });
 
   if (action === 'challans') {
     var c = readChallan_();
@@ -911,9 +1125,10 @@ function deleteChallan_(d) {
   if (rowsFound.length === 0) return { ok: false, error: 'Challan ' + challan + ' not found in Sheet' };
   var blocked = rowsFound.filter(function (x) { return x.billed; });
   if (blocked.length !== 0) {
-    return { ok: false, error: 'Challan ' + challan + ' is already billed (Bill #' + blocked[0].bill + '). Remove the challan from the invoice first, then delete.' };
+    return { ok: false, error: 'Challan ' + challan + ' is already billed (Bill ' + blocked[0].bill + '). Remove the challan from the invoice first, then delete.' };
   }
-  rowsFound.map(function (x) { return x.row; }).sort(function (a, b) { return b - a; }).forEach(function (rw) { c.sh.deleteRow(rw); });
+  var rws = rowsFound.map(function (x) { return x.row; }), first = c.data[rws[0] - 1];
+  softDelete_(c.sh, rws, 'Challan', 'Challan #' + challan + ' - ' + strCell_(first, c.cPart) + ' (' + strCell_(first, c.cQty) + ')');
   return { ok: true, challan: challan };
 }
 
@@ -943,6 +1158,12 @@ function doPost(e) {
     if (d.mode === 'saveInvestor') { return out_(saveInvestor_(d)); }
     if (d.mode === 'deleteInvestor') { return out_(deleteRowById_(invSheet_(), d.id)); }
     if (d.mode === 'saveReport') { return out_(saveReport_(d)); }
+    if (d.mode === 'savePO') { return out_(savePO_(d)); }
+    if (d.mode === 'deletePO') { return out_(deleteRowById_(poSheet_(), d.id)); }
+    if (d.mode === 'trashAdd') { return out_(trashAdd_(d)); }
+    if (d.mode === 'restoreTrash') { return out_(restoreTrash_(d)); }
+    if (d.mode === 'finishRestoreBill') { return out_(finishRestoreBill_(d)); }
+    if (d.mode === 'purgeTrash') { return out_(purgeTrash_(d)); }
     var billNo = nextBill_();
     billSheet_().appendRow([
       billNo, d.date || '', d.name || '', d.address || '', d.po || '',

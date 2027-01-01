@@ -672,7 +672,7 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
       <label id="acTB" style="display:none">Transfer To<select id="acT"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option><option>Petty Cash</option></select></label>
       <label>Amount (Tk)<input type="number" id="acA" min="0" step="any"></label>
       <label>Note<input id="acN"></label>
-      <label style="align-self:flex-end"><button type="button" class="bsBtn" id="acSave">Save</button></label>
+      <label style="align-self:flex-end;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="bsBtn" id="acSave">Save</button><button type="button" class="bsBtn r" id="acCancel" style="display:none">Cancel Edit</button></label>
     </div>
     <div id="acEList"></div>
   </div>
@@ -718,6 +718,11 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
   <div class="g">
     <label>Entry Type<select id="diT"><option value="recv">Received (Bank / Others)</option><option value="material">Material Purchase / Vendor Payment</option><option value="office">Office Cost</option><option value="loanGiven">Loan Given</option><option value="loanPaid">Loan Repaid</option><option value="other">Others payment</option></select></label>
     <label id="diVBox" style="display:none">Vendor / Supplier<select id="diV"></select></label>
+    <div id="diVA" style="display:none;flex:1 1 100%;gap:8px;flex-wrap:wrap;align-items:flex-end;border:1px dashed #1F6FC0;padding:8px"><b style="flex:1 1 100%;font-size:12px">Vendor bank account (optional): where the vendor receives the payment</b>
+      <label>Vendor Bank<select id="diVB"></select></label><label>Vendor Account No<select id="diVN"></select></label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end"><button type="button" class="bsBtn s g" id="diVAdd">+ Add vendor account</button><button type="button" class="bsBtn s r" id="diVDel">Delete account</button></div>
+      <div id="diVForm" style="display:none;flex:1 1 100%;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>Bank<select id="diVFB"></select></label><label>Account No<input id="diVFN" autocomplete="off"></label><button type="button" class="bsBtn s" id="diVSv">Save account</button><button type="button" class="bsBtn s r" id="diVCn">Cancel</button></div>
+    </div>
     <label id="diLBox">Is this loan money?<select id="diL"><option value="">No</option><option value="1">Yes, loan</option></select></label>
     <label>Date<input type="date" id="diD"></label>
     <label id="diHBox" style="display:none">Expense Head<select id="diH"><option>Office Rent</option><option>Employee Salary</option><option>Employee Advance</option><option>Transportation Cost</option><option>Delivery Charge</option><option>Loading &amp; Unloading</option><option>Electricity Bill</option><option>Internet Bill</option><option>Stationery</option><option>Maintenance Cost</option><option>Bank Charge</option><option>Other Expenses</option></select></label>
@@ -741,6 +746,11 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
   <div class="cds" id="vpDash"></div>
   <div class="g">
     <label>Vendor / Supplier<select id="vpV"></select></label>
+    <div id="vpVA" style="display:flex;flex:1 1 100%;gap:8px;flex-wrap:wrap;align-items:flex-end;border:1px dashed #1F6FC0;padding:8px"><b style="flex:1 1 100%;font-size:12px">Vendor bank account (optional): where the vendor receives the payment</b>
+      <label>Vendor Bank<select id="vpVB"></select></label><label>Vendor Account No<select id="vpVN"></select></label>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-self:flex-end"><button type="button" class="bsBtn s g" id="vpVAdd">+ Add vendor account</button><button type="button" class="bsBtn s r" id="vpVDel">Delete account</button></div>
+      <div id="vpVForm" style="display:none;flex:1 1 100%;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>Bank<select id="vpVFB"></select></label><label>Account No<input id="vpVFN" autocomplete="off"></label><button type="button" class="bsBtn s" id="vpVSv">Save account</button><button type="button" class="bsBtn s r" id="vpVCn">Cancel</button></div>
+    </div>
     <label>Date<input type="date" id="vpD"></label>
     <label>Amount (Tk)<input type="number" id="vpA" min="0" step="any"></label>
     <label>Payment Method<select id="vpM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>
@@ -763,6 +773,7 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
   </div>
   <div class="sum">
     <div class="chip">Purchaser: <b id="ubWho">All</b> &nbsp;|&nbsp; Location: <b id="ubWhere">All</b> &nbsp;|&nbsp; Challan: <b id="ubCount">0</b></div>
+    <div class="chip" style="border:2px solid #dc2626;background:#fdecec;color:#000">Total Challan Due: <b id="ubAmt" style="color:#dc2626;font-size:17px">0.00</b> Tk &nbsp;|&nbsp; Total Qty: <b id="ubQty">0</b></div>
     <div class="acts">
       <button type="button" class="bsBtn" id="ubPdf">Download PDF</button>
       <button type="button" class="bsBtn" id="ubXls">Download Excel</button>
@@ -796,10 +807,10 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
         <b>Address:</b><input type="text" id="cAddr" placeholder="Enter address">
       </div>
       <div>
-        <b>A/c Name:</b> SM CORPORATION <br>
-        <b>A/c No:</b> 2198 1720 13711<br>
-        Prime Bank Ltd. Bashabo Branch<br>
-        <b>Routing No:</b> 170270973<br>
+        <b>A/C Name:</b> S.M CORPORATION <br>
+        <b>A/C No:</b> 3108136053557<br>
+        IBB DILKUSHA Branch<br>
+        <b>Routing No:</b> 170272892<br>
         <b>PO Number:</b> <input type="text" id="cPO" class="inl" placeholder="Enter PO Number">
       </div>
     </div>
@@ -820,6 +831,7 @@ try { if (localStorage.getItem('smcTheme') === 'dark') { document.documentElemen
     <button class="bsBtn" id="saveBill" type="button">Save Invoice</button>
     <button class="bsBtn" id="prn" type="button">Print</button>
     <button class="bsBtn" id="pdf" type="button">Download PDF</button>
+    <button class="bsBtn g" id="sigTog" type="button">Hide Signature</button>
   </div>
 
   <div class="ft"><div><div class="ln"></div>Received by</div><div class="sg"><img id="sigImg" class="sigimg" alt="Signature" width="100"><div>Authorized Signature</div></div></div>
@@ -972,6 +984,9 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   var cache = [];
   var lastAutoName = '', lastAutoPo = '';
   var lastAutoAddr = '';   // Address box e auto boshano last value (hater lekha bujhte)
+  // Signature dekhabo na lukabo: lukale jaygata faka thake (hate sign korar jonno), print ar PDF-eo
+  var sigOn = true;
+  function sigApply() { $('sigImg').style.visibility = sigOn ? 'visible' : 'hidden'; $('sigTog').textContent = sigOn ? 'Hide Signature' : 'Show Signature'; }
 
   // ---------- Popup (toast): shobuj tick = hoyeche, lal = হয়নি ----------
   var toastTimer = null;
@@ -1130,7 +1145,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   }
   function resetForm() {
     currentId = null;
-    $('cName').value = ''; $('cAddr').value = ''; $('cPO').value = ''; $('challan').value = ''; lastAutoAddr = ''; lastAutoName = ''; lastAutoPo = ''; autosize();
+    $('cName').value = ''; $('cAddr').value = ''; $('cPO').value = ''; $('challan').value = ''; lastAutoAddr = ''; lastAutoName = ''; lastAutoPo = ''; sigOn = true; sigApply(); autosize();
     $('rows').innerHTML = ''; addRow(); calc();
     $('bDate').textContent = today();
     $('mode').textContent = 'New invoice';
@@ -1144,6 +1159,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     $('bDate').textContent = d.date || today();
     $('cName').value = d.name || ''; $('cAddr').value = d.address || ''; $('cPO').value = d.po || '';
     lastAutoAddr = d.addrAuto ? (d.address || '') : '';
+    sigOn = d.sig !== false; sigApply();
     $('challan').value = (d.challans || []).join(', ');
     $('rows').innerHTML = '';
     var items = d.items || [];
@@ -1179,7 +1195,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     return {
       date: $('bDate').textContent, name: $('cName').value, address: $('cAddr').value, po: $('cPO').value,
       challans: $('challan').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
-      total: calc(), items: items, addrAuto: aa
+      total: calc(), items: items, addrAuto: aa, sig: sigOn
     };
   }
 
@@ -1320,8 +1336,8 @@ html.bsDark #bsFoot a{color:#c9c9d3}
           '<td style="' + base + 'width:50%;border-right:1px solid #333;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
             '<b style="color:#000;">Name:</b><br>' + esc(d.name) + '<br><b style="color:#000;">Address:</b><br>' + esc(d.address) + '</td>' +
           '<td style="' + base + 'width:50%;padding:12px 14px;vertical-align:top;font-size:14px;line-height:1.7;color:#000;">' +
-            '<b style="color:#000;">A/c Name:</b> SM CORPORATION.<br><b style="color:#000;">A/c No:</b> 2198 1720 13711<br>' +
-            'Prime Bank Ltd. Bashabo Branch<br><b style="color:#000;">Routing No:</b> 170270973<br>' +
+            '<b style="color:#000;">A/C Name:</b> S.M CORPORATION<br><b style="color:#000;">A/C No:</b> 3108136053557<br>' +
+            'IBB DILKUSHA Branch<br><b style="color:#000;">Routing No:</b> 170272892<br>' +
             '<b style="color:#000;">PO Number:</b> ' + esc(d.po) + '</td>' +
         '</tr></table>' +
         '<table style="width:100%;border-collapse:collapse;table-layout:fixed;border:1px solid #333;border-top:0;">' +
@@ -1336,7 +1352,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
           '<div style="margin-top:6px;white-space:pre-wrap;word-break:break-word;">' + esc(d.challans.join(', ')) + '</div></div>' +
         '<table style="width:100%;border-collapse:collapse;border:0;margin-top:50px;"><tr>' +
           '<td style="' + nb + 'color:#000;font-size:14px;vertical-align:bottom;"><div style="border-top:1px solid #555;width:70px;margin-bottom:6px;"></div>Received by</td>' +
-          '<td style="' + nb + 'color:#000;font-size:14px;text-align:right;vertical-align:bottom;"><img src="' + SIG + '" alt="" width="100" style="display:block;margin:0 0 3px auto;width:100px;height:auto;border:0;padding:0;">Authorized Signature</td>' +
+          '<td style="' + nb + 'color:#000;font-size:14px;text-align:right;vertical-align:bottom;">' + (d.sig === false ? '<div style="height:32px;"></div>' : '<img src="' + SIG + '" alt="" width="100" style="display:block;margin:0 0 3px auto;width:100px;height:auto;border:0;padding:0;">') + 'Authorized Signature</td>' +
         '</tr></table>' +
       '</div>';
   }
@@ -1836,7 +1852,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   function loadEntries() {
     $('chRows').innerHTML = '<tr><td colspan="14" class="em"><span class="ld">Loading...</span></td></tr>';
     fetch(API + '?action=entries&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) { throw new Error(j.error || 'Sheet porte parini'); }
+      if (!j.ok) { throw new Error(j.error || 'Could not read the Sheet'); }
       if (j.rows === undefined) { throw new Error('The new Code.gs is not deployed in Apps Script (Deploy \u2192 Manage deployments \u2192 New version).'); }
       ents = j.rows;
       poFetch();
@@ -2338,7 +2354,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     var per = (f === '' && t === '') ? 'All dates' : ((f !== '' ? showDate(f) : 'Start') + ' to ' + (t !== '' ? showDate(t) : 'Today'));
     return { who: who, loc: loc, locAll: lv === '__all__', period: per, printed: showDate(isoOf(new Date())) };
   }
-  // Dropdown: "Shob ..." + protyek naam er bill-hoyni challan sonkhya. Sonkhya onno filter onujayi (cascade) hoy.
+  // Dropdown: "All ..." + protyek naam er bill-hoyni challan sonkhya. Sonkhya onno filter onujayi (cascade) hoy.
   function ubFillOne(sel, list, field, allLabel, noneLabel) {
     var cur = sel.value || '__all__';
     var counts = {}, names = {}, order = [], none = 0;
@@ -2365,13 +2381,16 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     if (sel.value !== cur) { sel.value = '__all__'; }
   }
   function ubFillFilters() {
-    ubFillOne($('ubPur'), ubFilter(false, true), 'rfl', 'Shob Purchaser', '(No purchaser)');
-    ubFillOne($('ubLoc'), ubFilter(true, false), 'area', 'Shob Location', '(No location)');
+    ubFillOne($('ubPur'), ubFilter(false, true), 'rfl', 'All Purchasers', '(No purchaser)');
+    ubFillOne($('ubLoc'), ubFilter(true, false), 'area', 'All Locations', '(No location)');
   }
   function ubApply() { ubFillFilters(); ubRender(); }
   function ubRender() {
     var list = ubRows();
     var meta = ubMeta();
+    var tAmt = 0, tQty = 0;
+    list.forEach(function (x) { tAmt += numOf(x.sAmt); tQty += numOf(x.qty); });
+    $('ubAmt').textContent = money(tAmt); $('ubQty').textContent = money(tQty).replace(/\.00$/, '');
     $('ubCount').textContent = list.length;
     $('ubWho').textContent = meta.who;
     $('ubWhere').textContent = meta.loc;
@@ -2385,7 +2404,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   function ubLoad() {
     $('ubRows').innerHTML = '<tr><td colspan="6" class="em"><span class="ld">Loading...</span></td></tr>';
     fetch(API + '?action=entries&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) { throw new Error(j.error || 'Sheet porte parini'); }
+      if (!j.ok) { throw new Error(j.error || 'Could not read the Sheet'); }
       if (j.rows === undefined) { throw new Error('The new Code.gs is not deployed in Apps Script (Deploy \u2192 Manage deployments \u2192 New version).'); }
       ents = j.rows;
       ubFillFilters();
@@ -2398,7 +2417,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   // ----- report html (PDF + Print duto-i ei theke) -----
   function ubTitleHtml(meta, n) {
     return '<div class="ttl"><div class="co">SM CORPORATION\u2019S</div><div class="nm">Unbilled Challan List</div></div>' +
-      '<div class="meta"><span>Purchaser: <b>' + esc(meta.who) + '</b></span><span>Location: <b>' + esc(meta.loc) + '</b></span><span>Period: <b>' + esc(meta.period) + '</b></span><span>Printed: ' + esc(meta.printed) + '</span></div>';
+      '<div class="meta"><span>Purchaser: <b>' + esc(meta.who) + '</b></span><span>Location: <b>' + esc(meta.loc) + '</b></span><span>Period: <b>' + esc(meta.period) + '</b></span><span>Total Challan Due: <b>' + money(ubRows().reduce(function (a, x) { return a + numOf(x.sAmt); }, 0)) + ' Tk</b></span><span>Printed: ' + esc(meta.printed) + '</span></div>';
   }
   function ubRowHtml(r) {
     return '<tr><td>' + esc(r.date) + '</td><td>' + esc(r.item) + '</td><td>' + esc(r.challan) + '</td><td class="r">' + esc(r.rate) + '</td><td>' + esc(r.area) + '</td><td>' + esc(r.pur) + '</td></tr>';
@@ -2584,7 +2603,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
       .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) { throw new Error(j.error || 'Save failed'); } return j; });
   }
   function vpLoad() {
-    bkLoad();
+    bkLoad(); vaLoad();
     vpReady = false; vpMsg(''); $('vpDet').innerHTML = ''; $('vpDash').innerHTML = '';
     $('vpSum').innerHTML = '<tr><td colspan="4"><span class="ld">Loading...</span></td></tr>';
     if (!$('vpD').value) { $('vpD').value = isoOf(new Date()); }
@@ -2631,12 +2650,13 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   }
   function vpRow(a) { return '<tr><td>' + a.join('</td><td>') + '</td></tr>'; }
   function vpDetail() {
+    vaFill('vp');
     if (!vpSel) { $('vpDet').innerHTML = ''; return; }
     function mine(x) { return vpKey(x.vendor) === vpSel; }
     $('vpDet').innerHTML = vpTable('Purchased items: ' + esc(vpSel.toUpperCase()), ['Date', 'Challan', 'Item', 'Qty', 'Taka'], vpBuy.filter(mine).map(function (x) {
       return vpRow([esc(showDate(x.date)), esc(x.challan), esc(x.item), esc(x.qty), money(x.pAmt)]);
-    })) + vpTable('Payment history', ['Date', 'Method', 'Bank / Note', 'Taka', ''], vpPay.filter(mine).map(function (x) {
-      return vpRow([esc(showDate(x.date)), esc(x.method), esc(x.note), money(x.amount), '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '">Delete</button>']);
+    })) + vpTable('Payment history', ['Date', 'Method', 'Bank / Note', 'Vendor A/C', 'Taka', ''], vpPay.filter(mine).map(function (x) {
+      return vpRow([esc(showDate(x.date)), esc(x.method), esc(x.note), esc(x.vacc ? x.vbank + ' - ' + x.vacc : ''), money(x.amount), '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '">Delete</button>']);
     }));
   }
   $('vpSum').onclick = function (e) {
@@ -2657,7 +2677,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     if (!bkMethod('vpM')) { toast('err', 'Save failed', 'Select a bank'); return; }
     var btn = $('vpSave'); btn.disabled = true;
     vpId = vpId || String(Date.now()) + Math.random().toString(36).slice(2, 7);
-    vpPost({ mode: 'addPayment', id: vpId, vendor: v, date: $('vpD').value, amount: a, method: bkMethod('vpM'), note: note }).then(function () {
+    vpPost({ mode: 'addPayment', id: vpId, vendor: v, date: $('vpD').value, amount: a, method: bkMethod('vpM'), note: note, vbank: $('vpVB').value, vacc: $('vpVN').value }).then(function () {
       vpId = ''; vpSel = vpKey(v); $('vpA').value = ''; $('vpN').value = '';
       toast('ok', 'Payment saved', v + ' - ' + money(a)); vpLoad();
     }).catch(function (x) { toast('err', 'Save failed', x.message); }).then(function () { btn.disabled = false; });
@@ -2681,7 +2701,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   });
 
     // ================= LANGUAGE (English / Bangla) =================
-  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "প্রারম্ভিক জের", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "আইটেম", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill ": "বিল হয়ে গেছে (Bill ", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল", "Creating PDF...": "PDF তৈরি হচ্ছে...", "Creating Excel...": "Excel তৈরি হচ্ছে...", "Updating challan...": "চালান আপডেট হচ্ছে...", "Saving challan...": "চালান সেভ হচ্ছে...", "Editing challan": "চালান সম্পাদনা চলছে", "Bill Report": "বিল রিপোর্ট", "Bill Submit Date": "বিল জমার তারিখ", "Location": "স্থান", "Bill Amount": "বিলের টাকা", "Received Amount": "প্রাপ্ত টাকা", "Received Date": "প্রাপ্তির তারিখ", "Due": "বকেয়া", "Paid": "পরিশোধিত", "Receive Payment": "পেমেন্ট গ্রহণ", "Total Received (Tk)": "মোট প্রাপ্ত (টাকা)", "Total Bills": "মোট বিল", "Bills with due": "বকেয়া বিল", "All bills": "সব বিল", "Due only": "শুধু বকেয়া", "Fully paid": "সম্পূর্ণ পরিশোধিত", "Show": "দেখান", "Search": "খুঁজুন", "Bills": "বিল", "No bills found": "কোনো বিল পাওয়া যায়নি", "Bill / Name / Location": "বিল / নাম / স্থান", "Allocated": "বণ্টিত", "Selected bills": "নির্বাচিত বিল", "Total Bill Amount": "মোট বিলের টাকা", "Fill total due": "মোট বকেয়া বসান", "Accounts": "হিসাব", "Overview": "সারসংক্ষেপ", "Profit & Loss": "লাভ-ক্ষতি", "Cash Book": "ক্যাশ বুক", "Add Entry": "এন্ট্রি যোগ", "Investors": "বিনিয়োগকারী", "From": "শুরু", "To": "শেষ", "This Month": "এই মাস", "Last Month": "গত মাস", "This Year": "এই বছর", "All Time": "সব সময়", "Total Receipts": "মোট প্রাপ্তি", "Total Payments": "মোট পেমেন্ট", "Closing Balance": "সমাপনী জের", "Sales": "বিক্রয়", "Purchase Cost": "ক্রয় খরচ", "Gross Profit": "মোট লাভ", "Expenses": "খরচ", "Net Profit": "নিট লাভ", "Net Loss": "নিট ক্ষতি", "Account-wise Balance": "অ্যাকাউন্ট অনুযায়ী ব্যালেন্স", "Account": "অ্যাকাউন্ট", "Opening": "শুরু", "Receipts": "প্রাপ্তি", "Payments": "পেমেন্ট", "Closing": "শেষ", "Financial Position (till date)": "আর্থিক অবস্থা (আজ পর্যন্ত)", "Total Assets": "মোট সম্পদ", "Total Liabilities": "মোট দায়", "Net Worth (Assets - Liabilities)": "নিট সম্পদ (সম্পদ - দায়)", "Profit & Loss Statement": "লাভ-ক্ষতির বিবরণী", "Month-wise Summary": "মাস অনুযায়ী সারসংক্ষেপ", "Total Expenses": "মোট খরচ", "Expense Head": "খরচের খাত", "Income Head": "আয়ের খাত", "Expense": "খরচ", "Other Income": "অন্যান্য আয়", "Investor Capital In": "বিনিয়োগ জমা", "Investor Withdrawal": "বিনিয়োগ উত্তোলন", "Profit Paid to Investor": "বিনিয়োগকারীকে লাভ প্রদান", "Transfer Between Accounts": "অ্যাকাউন্টের মধ্যে স্থানান্তর", "Transfer To": "যে অ্যাকাউন্টে", "Investor": "বিনিয়োগকারী", "Investor Name": "বিনিয়োগকারীর নাম", "Profit Share %": "লাভের অংশ %", "Save Investor": "বিনিয়োগকারী সেভ", "Investor Statement": "বিনিয়োগকারীর বিবরণী", "Capital In": "জমা মূলধন", "Withdrawn": "উত্তোলন", "Capital Balance": "মূলধন ব্যালেন্স", "Profit Paid": "প্রদত্ত লাভ", "Payable to Investor": "বিনিয়োগকারীকে দেয়", "Download CSV": "CSV ডাউনলোড", "All accounts": "সব অ্যাকাউন্ট", "Entries": "এন্ট্রি", "Note": "নোট", "Source": "উৎস", "Details": "বিবরণ", "Receipt": "প্রাপ্তি", "Payment": "পেমেন্ট", "Balance": "ব্যালেন্স", "Account / Method": "অ্যাকাউন্ট / মাধ্যম", "Entry saved": "এন্ট্রি সেভ হয়েছে", "Investor saved": "বিনিয়োগকারী সেভ হয়েছে", "Customer Receipt": "গ্রাহকের পেমেন্ট", "Head / Investor": "খাত / বিনিয়োগকারী", "of which Investor capital (net)": "এর মধ্যে বিনিয়োগকারীর মূলধন (নিট)", "Earnings above capital": "মূলধনের অতিরিক্ত আয়", "Purchase Rate (Tk)": "ক্রয় দর (টাকা)", "Ledger": "লেজার", "Receivable / Payable": "পাওনা / দেনা", "Ledger Type": "লেজারের ধরন", "Loan Party": "ঋণের পক্ষ", "Cash / Bank Account": "নগদ / ব্যাংক অ্যাকাউন্ট", "Debit": "ডেবিট", "Credit": "ক্রেডিট", "Customers (Bills)": "গ্রাহক (বিল)", "Vendors / Suppliers": "ভেন্ডর / সরবরাহকারী", "Loan Parties": "ঋণের পক্ষ", "Billed": "বিল", "Purchased": "ক্রয়", "Given / Repaid": "দেওয়া / পরিশোধ", "Total / Closing": "মোট / শেষ জের", "Click a row to open that party's ledger.": "লেজার দেখতে সারিতে ক্লিক করুন।", "No records for this ledger type": "এই লেজারে কোনো তথ্য নেই", "Purchase": "ক্রয়", "Customers": "গ্রাহক", "Suppliers": "সরবরাহকারী", "Payroll": "বেতন", "Tax & VAT": "ট্যাক্স ও ভ্যাট", "Loans & Liabilities": "ঋণ ও দায়", "Financial Reports": "আর্থিক প্রতিবেদন", "Petty Cash": "পেটি ক্যাশ", "Daily Sales": "দৈনিক বিক্রয়", "Daily Purchase": "দৈনিক ক্রয়", "Daily Cash Book": "দৈনিক ক্যাশ বুক", "Monthly Sales Report": "মাসিক বিক্রয় প্রতিবেদন", "Supplier-wise Purchase": "সরবরাহকারী অনুযায়ী ক্রয়", "Purchase Due": "ক্রয়ের বকেয়া", "Net Sales": "নিট বিক্রয়", "Net Purchase": "নিট ক্রয়", "Sales Return": "বিক্রয় ফেরত", "Sales Discount": "বিক্রয় ছাড়", "Purchase Return": "ক্রয় ফেরত", "Purchase Discount": "ক্রয় ছাড়", "Cash In": "নগদ প্রাপ্তি", "Cash Out": "নগদ প্রদান", "Bank Deposit (Cash to Bank)": "ব্যাংক জমা (নগদ থেকে)", "Bank Withdrawal (Bank to Cash)": "ব্যাংক উত্তোলন (নগদে)", "Bank Transfer (Bank to Bank)": "ব্যাংক ট্রান্সফার", "Bank Charges": "ব্যাংক চার্জ", "Cheque Payments": "চেক পেমেন্ট", "Bank Reconciliation": "ব্যাংক রিকনসিলিয়েশন", "Reconcile": "মিলিয়ে দেখুন", "Customer Name": "গ্রাহকের নাম", "Supplier Name": "সরবরাহকারীর নাম", "Previous Due": "আগের বকেয়া", "Total Sales": "মোট বিক্রয়", "Current Due": "বর্তমান বকেয়া", "Current Payable": "বর্তমান দেনা", "Employee Name": "কর্মচারীর নাম", "Basic Salary": "মূল বেতন", "Allowance": "ভাতা", "Overtime": "ওভারটাইম", "Advance Salary": "অগ্রিম বেতন", "Salary Deduction": "বেতন কর্তন", "Net Salary": "নিট বেতন", "Payroll Sheet": "বেতন শীট", "VAT Payable": "ভ্যাট দেনা", "VAT Receivable": "ভ্যাট পাওনা", "TDS": "উৎসে কর (TDS)", "VDS": "উৎসে ভ্যাট (VDS)", "Tax Payment": "ট্যাক্স পরিশোধ", "Total Loans We Owe": "মোট ঋণ (আমরা দেনাদার)", "Trial Balance": "ট্রায়াল ব্যালেন্স", "Balance Sheet": "ব্যালেন্স শিট", "Cash Flow Statement": "ক্যাশ ফ্লো স্টেটমেন্ট", "Accounts Receivable Report": "পাওনা প্রতিবেদন", "Accounts Payable Report": "দেনা প্রতিবেদন", "Stock Report": "স্টক প্রতিবেদন", "Monthly Income & Expense Report": "মাসিক আয়-ব্যয় প্রতিবেদন", "Save this period to Google Sheet": "এই সময় Google Sheet-এ সেভ করুন", "Create / update all months": "সব মাস তৈরি / আপডেট", "Salary Month": "বেতনের মাস", "Loan Type": "ঋণের ধরন", "Kind": "ধরন", "Customer / Purchaser": "গ্রাহক / ক্রেতা", "PO No": "পিও নং", "PO Orders": "পিও অর্ডার", "PO Report": "পিও রিপোর্ট", "Ordered Qty": "অর্ডারের পরিমাণ", "Ordered": "অর্ডার", "Delivered": "ডেলিভারি", "Remaining": "বাকি", "Status": "অবস্থা", "Open": "চালু", "Full": "পূর্ণ", "Over delivered": "বেশি ডেলিভারি", "PO lines": "পিও লাইন", "Total Ordered": "মোট অর্ডার", "Total Delivered": "মোট ডেলিভারি", "PO Date": "পিও তারিখ", "Save PO": "পিও সেভ করুন", "PO saved": "পিও সেভ হয়েছে", "Delete this PO line?": "এই পিও লাইন মুছবেন?", "Save anyway?": "তবুও সেভ করবেন?", "Trash": "ট্র্যাশ", "Restore": "ফিরিয়ে আনুন", "Delete Forever": "চিরতরে মুছুন", "Empty Trash": "ট্র্যাশ খালি করুন", "Deleted Items": "মোছা আইটেম", "Deleted At": "মোছার সময়", "Time left": "বাকি সময়", "Cancel": "বাতিল", "Yes, Delete": "হ্যাঁ, মুছুন", "Yes, Delete Forever": "হ্যাঁ, চিরতরে মুছুন", "Delete?": "মুছবেন?", "Delete Forever?": "চিরতরে মুছবেন?", "Empty Trash?": "ট্র্যাশ খালি করবেন?", "Moved to Trash": "ট্র্যাশে সরানো হয়েছে", "Restored": "ফিরিয়ে আনা হয়েছে", "Restore failed": "ফিরিয়ে আনা যায়নি", "Deleted forever": "চিরতরে মোছা হয়েছে", "Trash emptied": "ট্র্যাশ খালি হয়েছে", "Search deleted items": "মোছা আইটেম খুঁজুন", "It will be moved to Trash. You can restore it within 48 hours; after that it is deleted permanently.": "এটি ট্র্যাশে যাবে। ৪৮ ঘণ্টার মধ্যে ফিরিয়ে আনতে পারবেন, এরপর স্থায়ীভাবে মুছে যাবে।", "Deleted items stay here for 48 hours. Restore them within that time, otherwise they are deleted permanently.": "মোছা আইটেম এখানে ৪৮ ঘণ্টা থাকবে। এর মধ্যে ফিরিয়ে আনুন, নাহলে স্থায়ীভাবে মুছে যাবে।", "Expiring": "মেয়াদ শেষ হচ্ছে", "-- Select --": "-- নির্বাচন করুন --", "Settings": "সেটিংস", "Theme": "থিম", "Light Mode": "লাইট মোড", "Dark Mode": "ডার্ক মোড", "Language": "ভাষা", "Choose how the system looks.": "সিস্টেম কেমন দেখাবে তা বেছে নিন।", "Switch the whole system between English and Bangla.": "পুরো সিস্টেম ইংরেজি বা বাংলায় বদলান।", "Bill Submit Date: From": "বিল জমার তারিখ: শুরু", "Bills Submitted": "জমা দেওয়া বিল", "Submitted Amount": "জমা দেওয়া টাকা", "Received in this period": "এই সময়ে প্রাপ্ত", "Due on these bills": "এই বিলগুলোর বকেয়া", "All time: Total Bills": "সব সময়: মোট বিল", "All time: Bill Amount": "সব সময়: বিলের টাকা", "All time: Received": "সব সময়: প্রাপ্ত", "All time: Total Due": "সব সময়: মোট বকেয়া", "Month-wise Summary (click a month to filter)": "মাস অনুযায়ী সারসংক্ষেপ (ফিল্টার করতে মাসে ক্লিক করুন)", "Submitted (Tk)": "জমা (টাকা)", "Received (Tk)": "প্রাপ্ত (টাকা)", "Difference": "পার্থক্য", "Selected period": "নির্বাচিত সময়", "Selected period: All Time": "নির্বাচিত সময়: সব সময়", "Google Sheet files": "Google Sheet ফাইল"}, lg = 'en';
+  var LG = {"Unbilled challans": "বিল না হওয়া চালান", "New Challan Entry": "নতুন চালান এন্ট্রি", "Open in new tab (for printing)": "নতুন ট্যাবে খুলুন (প্রিন্টের জন্য)", "+ New Pad": "+ নতুন প্যাড", "New pad": "নতুন প্যাড", "Editing": "সম্পাদনা চলছে", "Search: name / subject / date": "খুঁজুন: নাম / বিষয় / তারিখ", "Type": "ধরন", "Loan Given": "ঋণ প্রদান", "Loan Repaid": "ঋণ পরিশোধ", "Is this loan money?": "এটা কি ঋণের টাকা?", "Yes, loan": "হ্যাঁ, ঋণ", "Description / Name": "বিবরণ / নাম", "Description": "বিবরণ", "Method": "মাধ্যম", "Vendor payments entered here are also added to the Vendor Payment tab.": "এখানে দেওয়া ভেন্ডর পেমেন্ট ভেন্ডর পেমেন্ট ট্যাবেও যোগ হয়।", "(click a row for details)": "(বিস্তারিত দেখতে সারিতে ক্লিক করুন)", "Vendor Summary": "ভেন্ডর হিসাব", "Purchase (Tk)": "ক্রয় (টাকা)", "Total Purchase": "মোট ক্রয়", "Unbilled Challans": "বিল না হওয়া চালান", "Get challan from Sheet": "শিট থেকে চালান নিন", "Manage list": "তালিকা পরিচালনা করুন", "Enter a new name": "নতুন নাম লিখুন", "Select challans": "চালান নির্বাচন করুন", "Opening Balance": "প্রারম্ভিক জের", "Collection This Month": "এই মাসের আদায়", "Payment This Month": "এই মাসের পেমেন্ট", "Cash in Hand": "হাতে থাকা টাকা", "Entries This Month": "এই মাসের এন্ট্রি", "Receivable": "আমি পাব", "Payable": "আমাকে দিতে হবে", "Loan Summary": "ঋণের হিসাব", "This month:": "এই মাসে", "No quotations found": "কোনো কোটেশন নেই", "No challans found": "কোনো চালান পাওয়া যায়নি", "No invoices found": "কোনো ইনভয়েস পাওয়া যায়নি", "No records": "কিছু নেই", "Settled (0.00)": "পরিশোধিত (0.00)", "-- Select vendor --": "-- ভেন্ডর নির্বাচন করুন --", "-- Select bank --": "-- ব্যাংক নির্বাচন করুন --", "Bank name": "ব্যাংকের নাম", "Vendors with due": "বকেয়া আছে (ভেন্ডর)", "Vendors with advance": "অগ্রিম আছে (ভেন্ডর)", "Purchased items:": "ক্রয়কৃত পণ্য:", "Enter date, description and amount": "তারিখ, বিবরণ ও টাকার পরিমাণ দিন", "Enter vendor, date and amount": "ভেন্ডর, তারিখ ও টাকার পরিমাণ দিন", "Select a bank": "ব্যাংক নির্বাচন করুন", "Select a bank first": "আগে ব্যাংক নির্বাচন করুন", "Enter the new bank name": "নতুন ব্যাংকের নাম লিখুন", "This bank is already in the list": "এই ব্যাংক তালিকায় আছে", "Bank list could not load": "ব্যাংক তালিকা লোড হয়নি", "Bank added": "ব্যাংক যোগ হয়েছে", "Bank deleted": "ব্যাংক মুছে ফেলা হয়েছে", ": delete from the list?": ": তালিকা থেকে মুছবেন?", "Payment saved": "পেমেন্ট সেভ হয়েছে", "Delete this payment?": "এই পেমেন্ট মুছবেন?", "Saved to Diary": "ডায়েরিতে সেভ হয়েছে", "Delete this entry?": "এই এন্ট্রি মুছবেন?", "Quotation saved": "কোটেশন সেভ হয়েছে", "Delete this quotation?": "এই কোটেশন মুছবেন?", "Unsaved text will be lost. Continue?": "সেভ না করা লেখা মুছে যাবে। চালিয়ে যাবেন?", "Deleted": "মুছে ফেলা হয়েছে", "Delete failed": "মোছা যায়নি", "Save failed": "সেভ হয়নি", "Failed": "হয়নি", "PDF failed": "PDF হয়নি", "Print failed": "প্রিন্ট হয়নি", "Excel failed": "Excel হয়নি", "PDF downloaded": "PDF ডাউনলোড হয়েছে", "Excel downloaded": "Excel ডাউনলোড হয়েছে", "CSV downloaded": "CSV ডাউনলোড হয়েছে", "Data could not load. Reopen this tab.": "তথ্য লোড হয়নি। ট্যাবটি আবার খুলুন।", "List could not load. Reopen this tab.": "তালিকা লোড হয়নি। ট্যাবটি আবার খুলুন।", "Could not load data:": "তথ্য লোড হয়নি:", "Sheet could not load. Check the API URL.": "শিট লোড হয়নি। API URL যাচাই করুন।", "Sheet could not load": "শিট লোড হয়নি", "Could not load:": "লোড হয়নি:", "List could not load": "তালিকা লোড হয়নি", "List saved": "তালিকা সেভ হয়েছে", "List save failed": "তালিকা সেভ হয়নি", "Add failed": "যোগ হয়নি", "Sheet update failed": "শিট আপডেট হয়নি", "Enter the date": "তারিখ দিন", "Enter the challan number": "চালান নম্বর লিখুন", "Enter the delivery quantity": "ডেলিভারির পরিমাণ লিখুন", "Select Particulars (item)": "পণ্য নির্বাচন করুন", "(No purchaser)": "(ক্রেতা নেই)", "(No location)": "(স্থান নেই)", "No challans": "কোনো চালান নেই", "System is disabled": "সিস্টেম বন্ধ আছে", "The new Code.gs is not deployed yet": "নতুন Code.gs এখনো ডিপ্লয় হয়নি", "Invoices": "ইনভয়েস", "Challan Entry": "চালান এন্ট্রি", "Pad / Quotation": "প্যাড / কোটেশন", "Unbilled Challan": "বিল বাকি চালান", "Vendor Payment": "ভেন্ডর পেমেন্ট", "Diary": "ডায়েরি", "Invoice Dashboard": "ইনভয়েস ড্যাশবোর্ড", "+ New Invoice": "+ নতুন ইনভয়েস", "← Dashboard": "← ড্যাশবোর্ড", "Total Invoices": "মোট ইনভয়েস", "Total Amount": "মোট টাকা", "This Month Invoices": "এই মাসের ইনভয়েস", "This Month Amount": "এই মাসের টাকা", "Add Item": "পণ্য যোগ করুন", "Save Invoice": "ইনভয়েস সেভ করুন", "Print": "প্রিন্ট", "Download PDF": "PDF ডাউনলোড", "Save": "সেভ করুন", "Edit": "সম্পাদনা", "Delete": "মুছুন", "Date": "তারিখ", "Amount": "টাকা", "Amount (Tk)": "টাকার পরিমাণ", "Total (Tk)": "মোট (টাকা)", "Action": "অ্যাকশন", "Bill No": "বিল নং", "Customer": "গ্রাহক", "Challan": "চালান", "Subject": "বিষয়", "Prapok": "প্রাপক", "Vendor": "ভেন্ডর", "Vendor / Supplier": "ভেন্ডর / সরবরাহকারী", "Item": "আইটেম", "Qty": "পরিমাণ", "Payment Method": "পেমেন্টের মাধ্যম", "Number / Note": "নম্বর / নোট", "Save Payment": "পেমেন্ট সেভ করুন", "Payment (Tk)": "পেমেন্ট (টাকা)", "Due / Advance": "বকেয়া / অগ্রিম", "Total Due": "মোট বকেয়া", "Total Advance": "মোট অগ্রিম", "Total Payment": "মোট পেমেন্ট", "Total Vendor": "মোট ভেন্ডর", "Total": "মোট", "Payment history": "পেমেন্টের ইতিহাস", "Received (Bank / Others)": "প্রাপ্তি (ব্যাংক / অন্যান্য)", "Material Purchase / Vendor Payment": "মালামাল ক্রয় / ভেন্ডর পেমেন্ট", "Material / Vendor Payment": "মালামাল / ভেন্ডর পেমেন্ট", "Office Cost": "অফিস খরচ", "Others payment": "অন্যান্য পেমেন্ট", "Others": "অন্যান্য", "Received": "প্রাপ্তি", "Cash": "নগদ", "Bkash": "বিকাশ", "Nagad": "নগদ (Nagad)", "Bank": "ব্যাংক", "+ Add Bank": "+ ব্যাংক যোগ করুন", "Delete Bank": "ব্যাংক মুছুন", "Add item": "পণ্য যোগ করুন", "Print on printed pad": "ছাপানো প্যাডে প্রিন্ট", "Print on": "ছাপানো", "printed pad": "প্যাডে প্রিন্ট", "Remove terms": "শর্তাবলী বাদ দিন", "Terms & Conditions": "শর্তাবলী", "Rate": "দর", "Signature": "স্বাক্ষর", "Print / Save PDF": "প্রিন্ট / PDF সেভ", "Type on the pad below and press": "নিচের প্যাডে লিখে চাপুন", ". To print on a phone or see a larger view, use the button above to open the pad in a": "। ফোনে প্রিন্ট বা বড় করে দেখতে উপরের বোতাম দিয়ে প্যাডটি খুলুন", "new tab": "নতুন ট্যাবে", "Renaming or deleting only changes the dropdown list. Names in old challan entries stay as they are.": "নাম বদলালে বা মুছলে শুধু তালিকায় বদলায়, পুরনো চালানে আগের নাম থাকে।", "Select all challans shown": "দেখানো সব চালান নির্বাচন করুন", "Also show billed challans (if billed again, the number goes to": "বিল হওয়া চালানও দেখান (আবার বিল হলে নম্বর বসবে", "Cannot connect to the internet or Apps Script. Check your connection, and check that Apps Script has": "ইন্টারনেট বা Apps Script সংযোগ হচ্ছে না। যাচাই করুন", "set.": "সেট আছে কি না।", "The new Code.gs is not deployed in Apps Script": "Apps Script-এ নতুন Code.gs ডিপ্লয় করা হয়নি", "Bill No removed from Sheet:": "শিট থেকে বিল নং মুছেছে:", "Bill No written to Sheet:": "শিটে বিল নং বসেছে:", "Sales Rate updated in Sheet:": "শিটে বিক্রয় দর আপডেট হয়েছে:", "updated": "আপডেট হয়েছে", "Written to Re Bill:": "Re Bill-এ বসেছে:", "saved": "সেভ হয়েছে", "delete?\nIts Bill No / Re Bill number will also be removed from Google Sheet. This cannot be undone.": "মুছবেন?\nশিট থেকে বিল নম্বরও মুছে যাবে। এটি ফেরানো যাবে না।", "deleted": "মুছে ফেলা হয়েছে", "already, a new bill goes to Re Bill)": "হয়েছে, নতুন বিল Re Bill-এ বসবে)", "(Particulars / Delivery Qty are missing).": "(পণ্য / পরিমাণ আসছে না)।", "In Apps Script go to": "Apps Script-এ যান", ", then reload this page with": ", তারপর পেজ রিলোড করুন", "challan(s) selected": "টি চালান নির্বাচিত", "No challans in this period": "এই সময়ে কোনো চালান নেই", "(already billed, so the challan number cannot be changed)": "(বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না)", "added as a new row": "নতুন সারি হিসেবে যোগ হয়েছে", "Delete from Google Sheet? This cannot be undone.": "Google Sheet থেকে মুছবেন? এটি ফেরানো যাবে না।", "In Google Sheet": "Google Sheet-এ", "+ Add new / edit list...": "+ নতুন যোগ / তালিকা সম্পাদনা...", "The list cannot be edited: deploy the new Code.gs in Apps Script": "তালিকা সম্পাদনা যাচ্ছে না: নতুন Code.gs ডিপ্লয় করুন", "Showing the list from old challan entries for now.": "আপাতত পুরনো চালান থেকে তালিকা দেখানো হচ্ছে।", "The list cannot be edited": "তালিকা সম্পাদনা করা যাবে না", "The list is empty. Type a new name below and press Add.": "তালিকা ফাঁকা। নিচে নাম লিখে Add চাপুন।", "\" is already in the list": "\" আগেই তালিকায় আছে", "Name cannot be empty": "নাম ফাঁকা রাখা যাবে না", "(Old challan entries will not change.)": "(পুরনো চালান বদলাবে না।)", "Could not open a new tab": "নতুন ট্যাব খোলা যায়নি", "Turn off the browser popup blocker and try again.": "পপ-আপ ব্লকার বন্ধ করে আবার চেষ্টা করুন।", "No unbilled challans": "বিল বাকি কোনো চালান নেই", "Could not open the print window": "প্রিন্ট উইন্ডো খোলা যায়নি", "xlsx could not load": "xlsx লোড হয়নি", "The Excel library could not load, so a CSV file was saved (opens in Excel).": "Excel লাইব্রেরি লোড হয়নি, তাই CSV ফাইল দেওয়া হলো।", "challan(s)": "টি চালান", "The system license is disabled. Contact your provider.": "সিস্টেম লাইসেন্স বন্ধ। প্রোভাইডারের সাথে যোগাযোগ করুন।", "\" tab not found. Set the correct tab name in CHALLAN_SHEET in Code.gs.": "\" ট্যাব পাওয়া যায়নি।", "Column not found in Sheet:": "শিটে কলাম পাওয়া যায়নি:", "already exists in Sheet (row": "শিটে আগেই আছে (সারি", "not found in Sheet": "শিটে পাওয়া যায়নি", "This challan is billed, so its number cannot be changed": "বিল হয়ে গেছে, চালান নম্বর বদলানো যাবে না", "is already billed (Bill ": "বিল হয়ে গেছে (Bill ", "). Remove the challan from the invoice first, then delete.": ")। আগে ইনভয়েস থেকে চালান বাদ দিন, তারপর মুছুন।", "Month": "মাস", "Entry Type": "এন্ট্রির ধরন", "No": "না", "Name": "নাম", "Address:": "ঠিকানা:", "Name:": "নাম:", "Close": "বন্ধ করুন", "Add": "যোগ করুন", "Refresh": "রিফ্রেশ", "Purchaser": "ক্রেতা", "Particulars": "বিবরণ", "Delivery Qty": "ডেলিভারি পরিমাণ", "Purchase Rate": "ক্রয় দর", "Sales Rate": "বিক্রয় দর", "Purchase Amount": "ক্রয় মূল্য", "Sales Amount": "বিক্রয় মূল্য", "Vendor Name": "ভেন্ডরের নাম", "Challan No": "চালান নং", "New Invoice": "নতুন ইনভয়েস", "Loading...": "লোড হচ্ছে...", "Made by": "তৈরি করেছে", "Incomplete Challans": "অসম্পূর্ণ চালান", "Show All Challans": "সব চালান দেখান", "Missing": "নেই", "All challans": "সব চালান", "Incomplete challans (all dates)": "অসম্পূর্ণ চালান (সব তারিখ)", "Not billed": "বিল হয়নি", "Period": "সময়কাল", "Creating PDF...": "PDF তৈরি হচ্ছে...", "Creating Excel...": "Excel তৈরি হচ্ছে...", "Updating challan...": "চালান আপডেট হচ্ছে...", "Saving challan...": "চালান সেভ হচ্ছে...", "Editing challan": "চালান সম্পাদনা চলছে", "Bill Report": "বিল রিপোর্ট", "Bill Submit Date": "বিল জমার তারিখ", "Location": "স্থান", "Bill Amount": "বিলের টাকা", "Received Amount": "প্রাপ্ত টাকা", "Received Date": "প্রাপ্তির তারিখ", "Due": "বকেয়া", "Paid": "পরিশোধিত", "Receive Payment": "পেমেন্ট গ্রহণ", "Total Received (Tk)": "মোট প্রাপ্ত (টাকা)", "Total Bills": "মোট বিল", "Bills with due": "বকেয়া বিল", "All bills": "সব বিল", "Due only": "শুধু বকেয়া", "Fully paid": "সম্পূর্ণ পরিশোধিত", "Show": "দেখান", "Search": "খুঁজুন", "Bills": "বিল", "No bills found": "কোনো বিল পাওয়া যায়নি", "Bill / Name / Location": "বিল / নাম / স্থান", "Allocated": "বণ্টিত", "Selected bills": "নির্বাচিত বিল", "Total Bill Amount": "মোট বিলের টাকা", "Fill total due": "মোট বকেয়া বসান", "Accounts": "হিসাব", "Overview": "সারসংক্ষেপ", "Profit & Loss": "লাভ-ক্ষতি", "Cash Book": "ক্যাশ বুক", "Add Entry": "এন্ট্রি যোগ", "Investors": "বিনিয়োগকারী", "From": "শুরু", "To": "শেষ", "This Month": "এই মাস", "Last Month": "গত মাস", "This Year": "এই বছর", "All Time": "সব সময়", "Total Receipts": "মোট প্রাপ্তি", "Total Payments": "মোট পেমেন্ট", "Closing Balance": "সমাপনী জের", "Sales": "বিক্রয়", "Purchase Cost": "ক্রয় খরচ", "Gross Profit": "মোট লাভ", "Expenses": "খরচ", "Net Profit": "নিট লাভ", "Net Loss": "নিট ক্ষতি", "Account-wise Balance": "অ্যাকাউন্ট অনুযায়ী ব্যালেন্স", "Account": "অ্যাকাউন্ট", "Opening": "শুরু", "Receipts": "প্রাপ্তি", "Payments": "পেমেন্ট", "Closing": "শেষ", "Financial Position (till date)": "আর্থিক অবস্থা (আজ পর্যন্ত)", "Total Assets": "মোট সম্পদ", "Total Liabilities": "মোট দায়", "Net Worth (Assets - Liabilities)": "নিট সম্পদ (সম্পদ - দায়)", "Profit & Loss Statement": "লাভ-ক্ষতির বিবরণী", "Month-wise Summary": "মাস অনুযায়ী সারসংক্ষেপ", "Total Expenses": "মোট খরচ", "Expense Head": "খরচের খাত", "Income Head": "আয়ের খাত", "Expense": "খরচ", "Other Income": "অন্যান্য আয়", "Investor Capital In": "বিনিয়োগ জমা", "Investor Withdrawal": "বিনিয়োগ উত্তোলন", "Profit Paid to Investor": "বিনিয়োগকারীকে লাভ প্রদান", "Transfer Between Accounts": "অ্যাকাউন্টের মধ্যে স্থানান্তর", "Transfer To": "যে অ্যাকাউন্টে", "Investor": "বিনিয়োগকারী", "Investor Name": "বিনিয়োগকারীর নাম", "Profit Share %": "লাভের অংশ %", "Save Investor": "বিনিয়োগকারী সেভ", "Investor Statement": "বিনিয়োগকারীর বিবরণী", "Capital In": "জমা মূলধন", "Withdrawn": "উত্তোলন", "Capital Balance": "মূলধন ব্যালেন্স", "Profit Paid": "প্রদত্ত লাভ", "Payable to Investor": "বিনিয়োগকারীকে দেয়", "Download CSV": "CSV ডাউনলোড", "All accounts": "সব অ্যাকাউন্ট", "Entries": "এন্ট্রি", "Note": "নোট", "Source": "উৎস", "Details": "বিবরণ", "Receipt": "প্রাপ্তি", "Payment": "পেমেন্ট", "Balance": "ব্যালেন্স", "Account / Method": "অ্যাকাউন্ট / মাধ্যম", "Entry saved": "এন্ট্রি সেভ হয়েছে", "Investor saved": "বিনিয়োগকারী সেভ হয়েছে", "Customer Receipt": "গ্রাহকের পেমেন্ট", "Head / Investor": "খাত / বিনিয়োগকারী", "of which Investor capital (net)": "এর মধ্যে বিনিয়োগকারীর মূলধন (নিট)", "Earnings above capital": "মূলধনের অতিরিক্ত আয়", "Purchase Rate (Tk)": "ক্রয় দর (টাকা)", "Ledger": "লেজার", "Receivable / Payable": "পাওনা / দেনা", "Ledger Type": "লেজারের ধরন", "Loan Party": "ঋণের পক্ষ", "Cash / Bank Account": "নগদ / ব্যাংক অ্যাকাউন্ট", "Debit": "ডেবিট", "Credit": "ক্রেডিট", "Customers (Bills)": "গ্রাহক (বিল)", "Vendors / Suppliers": "ভেন্ডর / সরবরাহকারী", "Loan Parties": "ঋণের পক্ষ", "Billed": "বিল", "Purchased": "ক্রয়", "Given / Repaid": "দেওয়া / পরিশোধ", "Total / Closing": "মোট / শেষ জের", "Click a row to open that party's ledger.": "লেজার দেখতে সারিতে ক্লিক করুন।", "No records for this ledger type": "এই লেজারে কোনো তথ্য নেই", "Purchase": "ক্রয়", "Customers": "গ্রাহক", "Suppliers": "সরবরাহকারী", "Payroll": "বেতন", "Tax & VAT": "ট্যাক্স ও ভ্যাট", "Loans & Liabilities": "ঋণ ও দায়", "Financial Reports": "আর্থিক প্রতিবেদন", "Petty Cash": "পেটি ক্যাশ", "Daily Sales": "দৈনিক বিক্রয়", "Daily Purchase": "দৈনিক ক্রয়", "Daily Cash Book": "দৈনিক ক্যাশ বুক", "Monthly Sales Report": "মাসিক বিক্রয় প্রতিবেদন", "Supplier-wise Purchase": "সরবরাহকারী অনুযায়ী ক্রয়", "Purchase Due": "ক্রয়ের বকেয়া", "Net Sales": "নিট বিক্রয়", "Net Purchase": "নিট ক্রয়", "Sales Return": "বিক্রয় ফেরত", "Sales Discount": "বিক্রয় ছাড়", "Purchase Return": "ক্রয় ফেরত", "Purchase Discount": "ক্রয় ছাড়", "Cash In": "নগদ প্রাপ্তি", "Cash Out": "নগদ প্রদান", "Bank Deposit (Cash to Bank)": "ব্যাংক জমা (নগদ থেকে)", "Bank Withdrawal (Bank to Cash)": "ব্যাংক উত্তোলন (নগদে)", "Bank Transfer (Bank to Bank)": "ব্যাংক ট্রান্সফার", "Bank Charges": "ব্যাংক চার্জ", "Cheque Payments": "চেক পেমেন্ট", "Bank Reconciliation": "ব্যাংক রিকনসিলিয়েশন", "Reconcile": "মিলিয়ে দেখুন", "Customer Name": "গ্রাহকের নাম", "Supplier Name": "সরবরাহকারীর নাম", "Previous Due": "আগের বকেয়া", "Total Sales": "মোট বিক্রয়", "Current Due": "বর্তমান বকেয়া", "Current Payable": "বর্তমান দেনা", "Employee Name": "কর্মচারীর নাম", "Basic Salary": "মূল বেতন", "Allowance": "ভাতা", "Overtime": "ওভারটাইম", "Advance Salary": "অগ্রিম বেতন", "Salary Deduction": "বেতন কর্তন", "Net Salary": "নিট বেতন", "Payroll Sheet": "বেতন শীট", "VAT Payable": "ভ্যাট দেনা", "VAT Receivable": "ভ্যাট পাওনা", "TDS": "উৎসে কর (TDS)", "VDS": "উৎসে ভ্যাট (VDS)", "Tax Payment": "ট্যাক্স পরিশোধ", "Total Loans We Owe": "মোট ঋণ (আমরা দেনাদার)", "Trial Balance": "ট্রায়াল ব্যালেন্স", "Balance Sheet": "ব্যালেন্স শিট", "Cash Flow Statement": "ক্যাশ ফ্লো স্টেটমেন্ট", "Accounts Receivable Report": "পাওনা প্রতিবেদন", "Accounts Payable Report": "দেনা প্রতিবেদন", "Stock Report": "স্টক প্রতিবেদন", "Monthly Income & Expense Report": "মাসিক আয়-ব্যয় প্রতিবেদন", "Save this period to Google Sheet": "এই সময় Google Sheet-এ সেভ করুন", "Create / update all months": "সব মাস তৈরি / আপডেট", "Salary Month": "বেতনের মাস", "Loan Type": "ঋণের ধরন", "Kind": "ধরন", "Customer / Purchaser": "গ্রাহক / ক্রেতা", "PO No": "পিও নং", "PO Orders": "পিও অর্ডার", "PO Report": "পিও রিপোর্ট", "Ordered Qty": "অর্ডারের পরিমাণ", "Ordered": "অর্ডার", "Delivered": "ডেলিভারি", "Remaining": "বাকি", "Status": "অবস্থা", "Open": "চালু", "Full": "পূর্ণ", "Over delivered": "বেশি ডেলিভারি", "PO lines": "পিও লাইন", "Total Ordered": "মোট অর্ডার", "Total Delivered": "মোট ডেলিভারি", "PO Date": "পিও তারিখ", "Save PO": "পিও সেভ করুন", "PO saved": "পিও সেভ হয়েছে", "Delete this PO line?": "এই পিও লাইন মুছবেন?", "Save anyway?": "তবুও সেভ করবেন?", "Trash": "ট্র্যাশ", "Restore": "ফিরিয়ে আনুন", "Delete Forever": "চিরতরে মুছুন", "Empty Trash": "ট্র্যাশ খালি করুন", "Deleted Items": "মোছা আইটেম", "Deleted At": "মোছার সময়", "Time left": "বাকি সময়", "Cancel": "বাতিল", "Yes, Delete": "হ্যাঁ, মুছুন", "Yes, Delete Forever": "হ্যাঁ, চিরতরে মুছুন", "Delete?": "মুছবেন?", "Delete Forever?": "চিরতরে মুছবেন?", "Empty Trash?": "ট্র্যাশ খালি করবেন?", "Moved to Trash": "ট্র্যাশে সরানো হয়েছে", "Restored": "ফিরিয়ে আনা হয়েছে", "Restore failed": "ফিরিয়ে আনা যায়নি", "Deleted forever": "চিরতরে মোছা হয়েছে", "Trash emptied": "ট্র্যাশ খালি হয়েছে", "Search deleted items": "মোছা আইটেম খুঁজুন", "It will be moved to Trash. You can restore it within 48 hours; after that it is deleted permanently.": "এটি ট্র্যাশে যাবে। ৪৮ ঘণ্টার মধ্যে ফিরিয়ে আনতে পারবেন, এরপর স্থায়ীভাবে মুছে যাবে।", "Deleted items stay here for 48 hours. Restore them within that time, otherwise they are deleted permanently.": "মোছা আইটেম এখানে ৪৮ ঘণ্টা থাকবে। এর মধ্যে ফিরিয়ে আনুন, নাহলে স্থায়ীভাবে মুছে যাবে।", "Expiring": "মেয়াদ শেষ হচ্ছে", "-- Select --": "-- নির্বাচন করুন --", "Settings": "সেটিংস", "Theme": "থিম", "Light Mode": "লাইট মোড", "Dark Mode": "ডার্ক মোড", "Language": "ভাষা", "Choose how the system looks.": "সিস্টেম কেমন দেখাবে তা বেছে নিন।", "Switch the whole system between English and Bangla.": "পুরো সিস্টেম ইংরেজি বা বাংলায় বদলান।", "Bill Submit Date: From": "বিল জমার তারিখ: শুরু", "Bills Submitted": "জমা দেওয়া বিল", "Submitted Amount": "জমা দেওয়া টাকা", "Received in this period": "এই সময়ে প্রাপ্ত", "Due on these bills": "এই বিলগুলোর বকেয়া", "All time: Total Bills": "সব সময়: মোট বিল", "All time: Bill Amount": "সব সময়: বিলের টাকা", "All time: Received": "সব সময়: প্রাপ্ত", "All time: Total Due": "সব সময়: মোট বকেয়া", "Month-wise Summary (click a month to filter)": "মাস অনুযায়ী সারসংক্ষেপ (ফিল্টার করতে মাসে ক্লিক করুন)", "Submitted (Tk)": "জমা (টাকা)", "Received (Tk)": "প্রাপ্ত (টাকা)", "Difference": "পার্থক্য", "Selected period": "নির্বাচিত সময়", "Selected period: All Time": "নির্বাচিত সময়: সব সময়", "Google Sheet files": "Google Sheet ফাইল", "Hide Signature": "স্বাক্ষর লুকান", "Show Signature": "স্বাক্ষর দেখান", "Total Challan Due": "মোট চালান বকেয়া", "Total Qty": "মোট পরিমাণ", "All Purchasers": "সব ক্রেতা", "All Locations": "সব স্থান", "Vendor Bank": "ভেন্ডরের ব্যাংক", "Vendor Account No": "ভেন্ডরের অ্যাকাউন্ট নং", "+ Add vendor account": "+ ভেন্ডর অ্যাকাউন্ট যোগ", "Delete account": "অ্যাকাউন্ট মুছুন", "Save account": "অ্যাকাউন্ট সেভ", "Vendor A/C": "ভেন্ডর অ্যাকাউন্ট", "Vendor bank account (optional): where the vendor receives the payment": "ভেন্ডরের ব্যাংক অ্যাকাউন্ট (ঐচ্ছিক): যেখানে ভেন্ডর পেমেন্ট পাবেন", "Edit Payment": "পেমেন্ট সম্পাদনা", "Update Payment": "পেমেন্ট আপডেট", "Cancel Edit": "সম্পাদনা বাতিল", "Payment updated": "পেমেন্ট আপডেট হয়েছে", "Vendor account saved": "ভেন্ডর অ্যাকাউন্ট সেভ হয়েছে", "Update Entry": "এন্ট্রি আপডেট", "Delete Selected": "নির্বাচিতগুলো মুছুন", "Entry updated": "এন্ট্রি আপডেট হয়েছে"}, lg = 'en';
   try { lg = localStorage.getItem('smcLang') || 'en'; } catch (e) {}
   var lgKeys = Object.keys(LG).filter(function (k) { return k.length > 11; }).sort(function (a, b) { return b.length - a.length; });
   function lgText(t) {
@@ -2747,9 +2767,9 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   lgApply();
 
 // ================= BILL REPORT =================
-  var brBills = [], brRecv = [], brSel = {}, brReady = false, brGroup = '', brTot = 0;
+  var brBills = [], brRecv = [], brSel = {}, brReady = false, brGroup = '', brTot = 0, brEditGroup = '', brPrefill = null, brEditMeta = null;
   function brLoad() {
-    brReady = false; brSel = {}; $('brMsg').style.display = 'none'; $('brDash').innerHTML = ''; $('brPay').innerHTML = '';
+    brReady = false; brSel = {}; brEditGroup = ''; brPrefill = null; brEditMeta = null; $('brMsg').style.display = 'none'; $('brDash').innerHTML = ''; $('brPay').innerHTML = '';
     $('brOut').innerHTML = '<span class="ld">Loading...</span>';
     Promise.all([db.collection(COL).get(), vpGet('receipts')]).then(function (a) {
       if (!a[1].receipts) { throw new Error('The new Code.gs is not deployed yet'); }
@@ -2762,9 +2782,10 @@ html.bsDark #bsFoot a{color:#c9c9d3}
       brRecv = a[1].receipts; brReady = true; brRender();
     }).catch(function (e) { $('brOut').innerHTML = ''; $('brMsg').textContent = 'Could not load: ' + e.message; $('brMsg').style.display = 'block'; });
   }
-  function brInfo() {
+  function brInfo(skip) {
     var m = {};
     brRecv.forEach(function (r) {
+      if (skip && r.group === skip) { return; }
       var x = m[r.bill] || (m[r.bill] = { sum: 0, last: '' });
       x.sum += r.amount; if (r.date > x.last) { x.last = r.date; }
     });
@@ -2778,6 +2799,8 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     $('brFr').value = a ? isoOf(a) : ''; $('brTo').value = b ? isoOf(b) : ''; $('brMo').value = '';
   }
   function brRender() {
+    var brGrp = {};
+    if (brEditGroup) { brRecv.forEach(function (r) { if (r.group === brEditGroup) { brGrp[r.bill] = 1; } }); }
     var info = brInfo(), q = $('brQ').value.trim().toLowerCase(), f = $('brF').value, pf = $('brFr').value, pt = $('brTo').value;
     var tot = 0, got = 0, nDue = 0, pn = 0, pa = 0, pdue = 0, mon = {};
     var rows = brBills.filter(function (b) {
@@ -2805,7 +2828,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     $('brOut').innerHTML = '<div class="sc"><table><thead><tr><th></th><th>Bill Submit Date</th><th>Bill No</th><th>Location</th><th>Bill Amount</th><th>Name</th><th>Received Amount</th><th>Received Date</th><th>Due</th></tr></thead><tbody>' +
       (rows.map(function (b) {
         var x = info[b.no] || { sum: 0, last: '' }, due = b.amt - x.sum;
-        return '<tr class="' + (brSel[b.no] ? 'sel' : '') + '"><td>' + (due > 0.005 ? '<input type="checkbox" data-b="' + esc(b.no) + '"' + (brSel[b.no] ? ' checked' : '') + ' style="width:auto">' : '') + '</td><td>' + esc(b.date) + '</td><td><b>' + esc(b.no) + '</b></td><td>' + esc(b.loc) +
+        return '<tr class="' + (brSel[b.no] ? 'sel' : '') + '"><td>' + (due > 0.005 || brGrp[b.no] ? '<input type="checkbox" data-b="' + esc(b.no) + '"' + (brSel[b.no] ? ' checked' : '') + ' style="width:auto">' : '') + '</td><td>' + esc(b.date) + '</td><td><b>' + esc(b.no) + '</b></td><td>' + esc(b.loc) +
           '</td><td>' + money(b.amt) + '</td><td>' + esc(b.name) + '</td><td>' + money(x.sum) + '</td><td>' + (x.last ? esc(showDate(x.last)) : '') + '</td>' +
           (due > 0.005 ? '<td class="due">' + money(due) + '</td>' : '<td class="adv">Paid</td>') + '</tr>';
       }).join('') || '<tr><td colspan="9">No bills found</td></tr>') + '</tbody></table></div>' + brHistory();
@@ -2816,27 +2839,28 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     brRecv.forEach(function (r) { if (!acIn(r.date, $('brFr').value, $('brTo').value)) { return; } if (!g[r.group]) { g[r.group] = { id: r.group, date: r.date, items: [], sum: 0 }; order.push(r.group); } g[r.group].items.push(r.bill + ': ' + money(r.amount)); g[r.group].sum += r.amount; });
     order.sort(function (a, b) { return g[b].date.localeCompare(g[a].date); });
     return vpTable('Payment history', ['Received Date', 'Bills', 'Total (Tk)', ''], order.map(function (k) {
-      return vpRow([esc(showDate(g[k].date)), esc(g[k].items.join(' | ')), money(g[k].sum), '<button type="button" class="bsBtn s r" data-delr="' + esc(k) + '">Delete</button>']);
+      return vpRow([esc(showDate(g[k].date)), esc(g[k].items.join(' | ')), money(g[k].sum), '<button type="button" class="bsBtn s" data-edr="' + esc(k) + '">Edit</button> <button type="button" class="bsBtn s r" data-delr="' + esc(k) + '">Delete</button>']);
     }));
   }
   function brDue(no) {
-    var b = brBills.filter(function (x) { return x.no === no; })[0], x = brInfo()[no] || { sum: 0 };
+    var b = brBills.filter(function (x) { return x.no === no; })[0], x = brInfo(brEditGroup)[no] || { sum: 0 };
     return b ? Math.max(Math.round((b.amt - x.sum) * 100) / 100, 0) : 0;
   }
   function brNos() { return Object.keys(brSel).filter(function (k) { return brSel[k]; }).sort(function (a, b) { return Number(a) - Number(b); }); }
   function brPanel() {
-    var keep = $('brM') ? [$('brM').value, $('brMBank').value] : null;
+    var keep = $('brM') ? [$('brM').value, $('brMBank').value] : (brEditMeta ? brEditMeta.meth : null);
+    var keepD = $('brD') ? $('brD').value : (brEditMeta ? brEditMeta.date : isoOf(new Date()));
     var nos = brNos().filter(function (n) { return brDue(n) > 0; });
-    if (!nos.length) { $('brPay').innerHTML = ''; return; }
+    if (!nos.length) { $('brPay').innerHTML = brEditGroup ? '<h3>Edit Payment</h3><p>Select the bills for this payment in the table below. <button type="button" class="bsBtn s r" id="brEditCancel">Cancel Edit</button></p>' : ''; return; }
     var sumAmt = 0, sumDue = 0;
     nos.forEach(function (n) {
       sumAmt += brBills.filter(function (x) { return x.no === n; })[0].amt; sumDue += brDue(n);
     });
-    $('brPay').innerHTML = '<h3>Receive Payment</h3><div class="g"><label>Received Date<input type="date" id="brD" value="' + isoOf(new Date()) + '"></label>' +
+    $('brPay').innerHTML = '<h3>' + (brEditGroup ? 'Edit Payment <button type="button" class="bsBtn s r" id="brEditCancel">Cancel Edit</button>' : 'Receive Payment') + '</h3><div class="g"><label>Received Date<input type="date" id="brD" value="' + keepD + '"></label>' +
       '<label>Total Received (Tk)<input type="number" id="brT" min="0" step="any" value="' + (brTot || '') + '"></label>' +
       '<label>Method<select id="brM"><option>Cash</option><option>Bkash</option><option>Nagad</option><option>Bank</option><option>Others</option></select></label>' +
       nos.map(function (n) { return '<label>Bill ' + esc(n) + ' (Due ' + money(brDue(n)) + ')<input type="number" class="brA" data-n="' + esc(n) + '" min="0" step="any"></label>'; }).join('') +
-      '<label style="align-self:flex-end"><button type="button" class="bsBtn" id="brSave">Save Payment</button></label></div>' +
+      '<label style="align-self:flex-end"><button type="button" class="bsBtn" id="brSave">' + (brEditGroup ? 'Update Payment' : 'Save Payment') + '</button></label></div>' +
       '<div id="brTot" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:10px 0;padding:10px 14px;background:#eef5fc;border:2px solid #1F6FC0;font-size:14px;color:#000">' +
       '<span>Selected bills: <b>' + nos.length + '</b></span><span>Total Bill Amount: <b style="font-size:18px;color:#56286B">' + money(sumAmt) + ' Tk</b></span>' +
       '<span>Total Due: <b style="font-size:18px;color:#dc2626">' + money(sumDue) + ' Tk</b></span>' +
@@ -2844,6 +2868,11 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     bkAttach('brM'); bkFill();
     if (keep) { $('brM').value = keep[0]; $('brM').dispatchEvent(new Event('change')); $('brMBank').value = keep[1]; }
     brAlloc();
+    if (brPrefill) {
+      Array.prototype.forEach.call(document.querySelectorAll('#brPay .brA'), function (i) { var v = brPrefill[i.getAttribute('data-n')]; if (v !== undefined) { i.value = v; } });
+      brPrefill = null; brSum();
+    }
+    brEditMeta = null;
   }
   // total taka bill gulor moddhe krom onujayi bhag hoy; pore pratita box nijer moto bodlano jay
   function brAlloc() {
@@ -2900,8 +2929,9 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     if (!meth) { toast('err', 'Save failed', 'Select a bank'); return; }
     var btn = e.target; btn.disabled = true;
     brGroup = brGroup || 'R' + Date.now() + Math.random().toString(36).slice(2, 6);
-    vpPost({ mode: 'saveReceipt', group: brGroup, date: $('brD').value, method: meth, items: items }).then(function () {
-      brGroup = ''; brTot = 0; toast('ok', 'Payment saved', money(t) + ' Tk'); brLoad();
+    var wasEdit = brEditGroup;
+    vpPost({ mode: wasEdit ? 'updateReceipt' : 'saveReceipt', group: wasEdit || brGroup, date: $('brD').value, method: meth, items: items }).then(function () {
+      brGroup = ''; brTot = 0; brEditGroup = ''; brPrefill = null; toast('ok', wasEdit ? 'Payment updated' : 'Payment saved', money(t) + ' Tk'); brLoad();
     }).catch(function (x) { toast('err', 'Save failed', x.message); btn.disabled = false; });
   });
   $('brOut').addEventListener('click', function (e) {
@@ -2910,6 +2940,19 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     askDel('Delete this payment?').then(function (ok) {
       if (ok) { vpPost({ mode: 'deleteReceipt', group: g }).then(function () { toast('ok', 'Moved to Trash', ''); brLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); }); }
     });
+  });
+  $('bsBr').addEventListener('click', function (e) {
+    var ed = e.target.getAttribute('data-edr');
+    if (ed && brReady) {
+      var rows = brRecv.filter(function (r) { return r.group === ed; });
+      if (!rows.length) { return; }
+      brEditGroup = ed; brSel = {}; brPrefill = {}; brTot = 0;
+      rows.forEach(function (r) { brSel[r.bill] = true; brPrefill[r.bill] = (brPrefill[r.bill] || 0) + r.amount; brTot += r.amount; });
+      var m = rows[0].method || 'Cash';
+      brEditMeta = { date: rows[0].date, meth: m.indexOf('Bank - ') === 0 ? ['Bank', m.slice(7)] : [m, ''] };
+      $('brPay').innerHTML = ''; brRender(); window.scrollTo(0, 0);
+    }
+    if (e.target.id === 'brEditCancel') { brEditGroup = ''; brPrefill = null; brEditMeta = null; brSel = {}; brTot = 0; $('brPay').innerHTML = ''; brRender(); }
   });
   $('bsBr').addEventListener('click', onNav);
 
@@ -3368,10 +3411,53 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     $('acV_lg').innerHTML = '<div class="g"><label>Account<select id="acLA"><option value="">All accounts</option>' + names.map(function (n) { return '<option value="' + esc(n) + '"' + (n === cur ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label><label style="align-self:flex-end"><button type="button" class="bsBtn s" id="acCsv">Download CSV</button></label></div>' +
       vpTable('Cash Book', ['Date', 'Source', 'Details', 'Account', 'Receipt', 'Payment', 'Balance'], rows.concat(['<tr class="tot"><td colspan="4">Total</td><td>' + money(rI) + '</td><td>' + money(rO) + '</td><td>' + tc(run) + '</td></tr>']));
   }
+  var acEditId = '', acSel = {};
+  function acSelUpdate() {
+    var n = 0, b = $('acDelSel');
+    AC.acc.forEach(function (r) { if (acSel[r.id]) { n++; } });
+    if (b) { b.textContent = 'Delete Selected (' + n + ')'; b.disabled = n === 0; }
+    return n;
+  }
   function acEntries(f, t) {
-    $('acEList').innerHTML = vpTable('Entries', ['Date', 'Type', 'Head / Party', 'Account', 'Amount', 'Note', ''], AC.acc.filter(function (r) { return acIn(r.date, f, t); }).sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (r) {
-      return vpRow([esc(showDate(r.date)), esc(AC_T[r.type] || r.type), esc(r.type === 'transfer' ? r.method + ' > ' + r.head : (r.party || r.head)), esc(r.type === 'transfer' || r.type.indexOf('Return') > 0 || r.type.indexOf('Discount') > 0 ? (r.type === 'transfer' ? '' : '') : r.method), money(r.amount), esc(r.note), '<button type="button" class="bsBtn s r" data-dacc="' + esc(r.id) + '">Delete</button>']);
-    }));
+    var rows = AC.acc.filter(function (r) { return acIn(r.date, f, t); }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+    var allOn = rows.length > 0 && rows.every(function (r) { return acSel[r.id]; });
+    $('acEList').innerHTML = '<div style="margin:10px 0"><button type="button" class="bsBtn r" id="acDelSel" disabled>Delete Selected (0)</button></div>' +
+      vpTable('Entries', ['<input type="checkbox" id="acSelAll"' + (allOn ? ' checked' : '') + ' style="width:auto">', 'Date', 'Type', 'Head / Party', 'Account', 'Amount', 'Note', ''], rows.map(function (r) {
+        var noAcct = r.type === 'transfer' || /Return|Discount/.test(r.type);
+        return vpRow(['<input type="checkbox" data-acs="' + esc(r.id) + '"' + (acSel[r.id] ? ' checked' : '') + ' style="width:auto">', esc(showDate(r.date)), esc(AC_T[r.type] || r.type), esc(r.type === 'transfer' ? r.method + ' > ' + r.head : (r.party || r.head)), esc(noAcct ? '' : r.method), money(r.amount), esc(r.note),
+          '<button type="button" class="bsBtn s" data-eac="' + esc(r.id) + '">Edit</button> <button type="button" class="bsBtn s r" data-dacc="' + esc(r.id) + '">Delete</button>']);
+      }));
+    acSelUpdate();
+  }
+  // bank dropdown soho method select kora ("Bank - Prime Bank" hole Bank + bank er naam)
+  function bkSetMethod(id, m) {
+    var sel = $(id); m = String(m || 'Cash');
+    var bank = m.indexOf('Bank - ') === 0 ? m.slice(7) : '';
+    sel.value = bank ? 'Bank' : m; sel.dispatchEvent(new Event('change'));
+    if (bank) { $(id + 'Bank').value = bank; }
+  }
+  function acEditReset() {
+    acEditId = '';
+    ['acA', 'acN', 'acH', 'acQ'].forEach(function (i) { $(i).value = ''; });
+    $('acSave').textContent = 'Save'; $('acCancel').style.display = 'none';
+  }
+  function acEditStart(id) {
+    var r = AC.acc.filter(function (x) { return x.id === id; })[0];
+    if (!r) { return; }
+    var inv = r.type === 'capital' || r.type === 'withdraw' || r.type === 'profitPaid';
+    acEditId = id; acEntId = '';
+    $('acT0').value = r.type; acType();
+    $('acD').value = r.date; $('acA').value = r.amount; $('acN').value = r.note;
+    $('acH').value = (r.type === 'expense' || r.type === 'income') ? r.head : '';
+    if (r.type === 'tax') { $('acK').value = r.head; }
+    if (inv) {
+      if (!Array.prototype.some.call($('acP').options, function (o) { return o.value === r.party; })) { $('acP').insertAdjacentHTML('beforeend', '<option value="' + esc(r.party) + '">' + esc(r.party) + '</option>'); }
+      $('acP').value = r.party;
+    } else { $('acQ').value = r.party || ''; }
+    bkSetMethod('acM', r.method);
+    if (r.type === 'transfer') { bkSetMethod('acT', r.head); }
+    $('acSave').textContent = 'Update Entry'; $('acCancel').style.display = '';
+    acView = 'en'; acShow(); $('acT0').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function acInvestors(f, t) {
     var per = acPL(f, t).net, all = acPL('', '').net, sh = 0;
@@ -3440,12 +3526,34 @@ html.bsDark #bsFoot a{color:#c9c9d3}
         acSync(ms[k++], true).then(next);
       })();
     }
+    var ea = tg.getAttribute('data-eac');
+    if (ea && AC) { acEditStart(ea); }
+    if (tg.id === 'acCancel') { acEditReset(); }
+    if (tg.id === 'acDelSel' && AC) {
+      var ids = AC.acc.filter(function (r) { return acSel[r.id]; }).map(function (r) { return r.id; });
+      if (ids.length) {
+        askDel('Delete ' + ids.length + ' selected ' + (ids.length === 1 ? 'entry' : 'entries') + '?').then(function (ok) {
+          if (!ok) { return; }
+          var k = 0;
+          (function next() {
+            if (k >= ids.length) { acSel = {}; toast('ok', 'Moved to Trash', ids.length + (ids.length === 1 ? ' entry' : ' entries')); acLoad(); return; }
+            vpPost({ mode: 'deleteAcc', id: ids[k++] }).then(next).catch(function (x) { toast('err', 'Delete failed', x.message); acLoad(); });
+          })();
+        });
+      }
+    }
     var da = tg.getAttribute('data-dacc'), di = tg.getAttribute('data-div'), ei = tg.getAttribute('data-eiv');
     if (da && AC) { askDel('Delete this entry?').then(function (ok) { if (ok) { vpPost({ mode: 'deleteAcc', id: da }).then(function () { toast('ok', 'Moved to Trash', ''); acLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); }); } }); }
     if (di && AC) { askDel('Delete this investor? Their old entries stay.').then(function (ok) { if (ok) { vpPost({ mode: 'deleteInvestor', id: di }).then(function () { toast('ok', 'Moved to Trash', ''); acLoad(); }).catch(function (x) { toast('err', 'Delete failed', x.message); }); } }); }
     if (ei && AC) { var iv = AC.ivs.filter(function (x) { return x.id === ei; })[0]; $('ivN').value = iv.name; $('ivS').value = iv.share; $('ivN').setAttribute('data-id', iv.id); }
   });
   $('bsAc').addEventListener('change', function (e) {
+    if (e.target.getAttribute('data-acs')) { acSel[e.target.getAttribute('data-acs')] = e.target.checked; acSelUpdate(); return; }
+    if (e.target.id === 'acSelAll') {
+      var f0 = $('acFr').value, t0 = $('acTo').value;
+      AC.acc.forEach(function (r) { if (acIn(r.date, f0, t0)) { acSel[r.id] = e.target.checked; } });
+      acEntries(f0, t0); return;
+    }
     if (e.target.id === 'acLT') { acLT = e.target.value; acLN = ''; acRender(); }
     else if (e.target.id === 'acLN') { acLN = e.target.value; acRender(); }
     else if (e.target.id === 'acFr' || e.target.id === 'acTo' || e.target.id === 'acLA') { acRender(); }
@@ -3468,8 +3576,8 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     }
     var btn = $('acSave'); btn.disabled = true;
     acEntId = acEntId || 'A' + Date.now() + Math.random().toString(36).slice(2, 6);
-    vpPost({ mode: 'saveAcc', id: acEntId, date: $('acD').value, type: t, head: t === 'transfer' ? to : t === 'tax' ? $('acK').value : (t === 'expense' || t === 'income' ? head : ''), party: party, method: meth, amount: a, note: $('acN').value.trim() }).then(function () {
-      acEntId = ''; $('acA').value = ''; $('acN').value = ''; $('acH').value = ''; $('acQ').value = ''; toast('ok', 'Entry saved', money(a) + ' Tk'); acLoad();
+    vpPost({ mode: acEditId ? 'updateAcc' : 'saveAcc', id: acEditId || acEntId, date: $('acD').value, type: t, head: t === 'transfer' ? to : t === 'tax' ? $('acK').value : (t === 'expense' || t === 'income' ? head : ''), party: party, method: meth, amount: a, note: $('acN').value.trim() }).then(function () {
+      acEntId = ''; $('acA').value = ''; $('acN').value = ''; $('acH').value = ''; $('acQ').value = ''; toast('ok', acEditId ? 'Entry updated' : 'Entry saved', money(a) + ' Tk'); acEditReset(); acLoad();
     }).catch(function (x) { toast('err', 'Save failed', x.message); }).then(function () { btn.disabled = false; });
   };
   $('ivSave').onclick = function () {
@@ -3685,6 +3793,56 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   };
   $('bsTr').addEventListener('click', onNav);
 
+  // ================= VENDOR BANK ACCOUNTS (vendor er bank + account number dropdown) =================
+  var VACC = [];
+  function vaV(p) { return $(p === 'vp' ? 'vpV' : 'diV').value.trim(); }
+  function vaOpts(sel, list, keep) {
+    sel.innerHTML = '<option value="">-- Select --</option>' + list.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    sel.value = list.indexOf(keep) === -1 ? '' : keep;
+  }
+  function vaFill(p, kb, ka) {
+    var v = vpKey(vaV(p)), banks = [];
+    VACC.forEach(function (x) { if (vpKey(x.vendor) === v && banks.indexOf(x.bank) === -1) { banks.push(x.bank); } });
+    vaOpts($(p + 'VB'), banks.sort(), kb !== undefined ? kb : $(p + 'VB').value);
+    vaAcc(p, ka);
+  }
+  function vaAcc(p, ka) {
+    var v = vpKey(vaV(p)), b = $(p + 'VB').value, a = [];
+    VACC.forEach(function (x) { if (vpKey(x.vendor) === v && x.bank === b) { a.push(x.acc); } });
+    var sel = $(p + 'VN');
+    vaOpts(sel, a, ka !== undefined ? ka : sel.value);
+    if (a.length === 1 && !sel.value) { sel.value = a[0]; }
+  }
+  function vaLoad() {
+    return vpGet('vaccs').then(function (j) { if (j.vaccs) { VACC = j.vaccs; vaFill('vp'); vaFill('di'); } }).catch(function () {});
+  }
+  ['vp', 'di'].forEach(function (p) {
+    $(p === 'vp' ? 'vpV' : 'diV').addEventListener('change', function () { vaFill(p); });
+    $(p + 'VB').addEventListener('change', function () { vaAcc(p); });
+    $(p + 'VAdd').onclick = function () {
+      if (!vaV(p)) { toast('err', 'Select the vendor first', ''); return; }
+      $(p + 'VFB').innerHTML = '<option value="">-- Select bank --</option>' + bkList.map(function (b) { return '<option value="' + esc(b) + '">' + esc(b) + '</option>'; }).join('');
+      $(p + 'VFB').value = $(p + 'VB').value; $(p + 'VForm').style.display = 'flex'; $(p + 'VFN').focus();
+    };
+    $(p + 'VCn').onclick = function () { $(p + 'VForm').style.display = 'none'; };
+    $(p + 'VSv').onclick = function () {
+      var v = vaV(p), b = $(p + 'VFB').value, a = $(p + 'VFN').value.trim();
+      if (!b || !a) { toast('err', 'Save failed', 'Select the bank and type the account number'); return; }
+      vpPost({ mode: 'saveVAcc', id: 'VA' + Date.now() + Math.random().toString(36).slice(2, 5), vendor: v, bank: b, acc: a }).then(function () {
+        $(p + 'VFN').value = ''; $(p + 'VForm').style.display = 'none'; toast('ok', 'Vendor account saved', v + ' - ' + b);
+        vpGet('vaccs').then(function (j) { VACC = j.vaccs || []; vaFill(p, b, a); });
+      }).catch(function (e) { toast('err', 'Save failed', e.message); });
+    };
+    $(p + 'VDel').onclick = function () {
+      var v = vpKey(vaV(p)), b = $(p + 'VB').value, a = $(p + 'VN').value;
+      var x = VACC.filter(function (r) { return vpKey(r.vendor) === v && r.bank === b && r.acc === a; })[0];
+      if (!x) { toast('err', 'Select the bank and account first', ''); return; }
+      askDel('Delete the saved account ' + x.bank + ' - ' + x.acc + ' of ' + x.vendor + '?').then(function (ok) {
+        if (ok) { vpPost({ mode: 'deleteVAcc', id: x.id }).then(function () { toast('ok', 'Moved to Trash', ''); vpGet('vaccs').then(function (j) { VACC = j.vaccs || []; vaFill(p); }); }).catch(function (e) { toast('err', 'Delete failed', e.message); }); }
+      });
+    };
+  });
+
     // ================= BANK LIST =================
   var BK_DEF = ['AB Bank', 'Agrani Bank', 'Al-Arafah Islami Bank', 'Bangladesh Krishi Bank', 'Bank Asia', 'BASIC Bank', 'BRAC Bank', 'City Bank', 'Dhaka Bank', 'Dutch-Bangla Bank', 'Eastern Bank', 'IFIC Bank', 'Islami Bank Bangladesh', 'Jamuna Bank', 'Janata Bank', 'Mercantile Bank', 'Mutual Trust Bank', 'National Bank', 'NCC Bank', 'NRB Bank', 'One Bank', 'Premier Bank', 'Prime Bank', 'Pubali Bank', 'Rupali Bank', 'Sammilito Islami Bank', 'Shahjalal Islami Bank', 'Sonali Bank', 'Southeast Bank', 'Standard Chartered', 'Trust Bank', 'United Commercial Bank (UCB)', 'Uttara Bank'];
   var bkList = BK_DEF.slice(), bkReady = false, BK_IDS = ['vpM', 'diM'];
@@ -3745,7 +3903,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   var DI_T = { recv: 'Received', material: 'Material Purchase', vendor: 'Material / Vendor Payment', office: 'Office Cost', loanGiven: 'Loan Given', loanRecv: 'Received (Loan)', loanBack: 'Received (Loan)', loanTaken: 'Received (Loan)', loanPaid: 'Loan Repaid', other: 'Others' };
   var DI_IN = { recv: 1, loanRecv: 1, loanBack: 1, loanTaken: 1 };
   function diLoad() {
-    bkLoad();
+    bkLoad(); vaLoad();
     diReady = false; $('diMsg').style.display = 'none'; $('diDash').innerHTML = ''; $('diOut').innerHTML = '<span class="ld">Loading...</span>';
     if (!$('diMon').value) { $('diMon').value = isoOf(new Date()).slice(0, 7); }
     if (!$('diD').value) { $('diD').value = isoOf(new Date()); }
@@ -3785,7 +3943,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
       return '<tr><td>' + esc(p.name) + '</td>' + cell(p.net > 0 ? p.net : 0, 'adv') + cell(p.net < 0 ? -p.net : 0, 'due') + '</tr>';
     });
     $('diOut').innerHTML = vpTable('Entries This Month', ['Date', 'Type', 'Description', 'Method', 'Amount', ''], list.map(function (x) {
-      return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc((x.head ? '[' + x.head + '] ' : '') + x.detail), esc(x.method), money(x.amount),
+      return vpRow([esc(showDate(x.date)), DI_T[x.type] || esc(x.type), esc((x.head ? '[' + x.head + '] ' : '') + x.detail + (x.vacc ? ' [Vendor A/C: ' + x.vbank + ' ' + x.vacc + ']' : '')), esc(x.method), money(x.amount),
         '<button type="button" class="bsBtn s r" data-del="' + esc(x.id) + '" data-type="' + esc(x.type) + '">Delete</button>']);
     })) + vpTable('Loan Summary', ['Name', 'Receivable', 'Payable'], loans);
   }
@@ -3793,6 +3951,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
   function diForm() {
     var t = $('diT').value, loan = t === 'loanGiven' || t === 'loanPaid' || (t === 'recv' && $('diL').value), pay = (t === 'office' || t === 'other') && $('diH').value === 'Employee Salary';
     $('diVBox').style.display = t === 'material' ? 'block' : 'none';
+    $('diVA').style.display = t === 'material' ? 'flex' : 'none';
     $('diLBox').style.display = t === 'recv' ? 'block' : 'none';
     $('diHBox').style.display = (t === 'office' || t === 'other') ? 'block' : 'none';
     $('diLTBox').style.display = loan ? 'block' : 'none';
@@ -3824,7 +3983,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
     if ((t === 'office' || t === 'other') && head === 'Employee Salary') {
       extra = { month: $('diPM').value, basic: numOf($('diB').value), allow: numOf($('diAl').value), ot: numOf($('diOt').value), adv: numOf($('diAd').value), ded: numOf($('diDd').value) };
     }
-    vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: meth, note: n }
+    vpPost(isV ? { mode: 'addPayment', id: diId, vendor: v, date: d, amount: a, method: meth, note: n, vbank: $('diVB').value, vacc: $('diVN').value }
       : { mode: 'saveDiary', id: diId, date: d, type: t, detail: n, method: meth, amount: a, head: head, extra: extra }).then(function () {
       diId = ''; $('diA').value = ''; $('diN').value = ''; $('diL').value = ''; ['diB', 'diAl', 'diOt', 'diAd', 'diDd'].forEach(function (i) { $(i).value = ''; }); diForm(); $('diMon').value = d.slice(0, 7);
       toast('ok', 'Saved to Diary', (isV ? v : n) + ' - ' + money(a)); diLoad();
@@ -3971,6 +4130,7 @@ html.bsDark #bsFoot a{color:#c9c9d3}
 
   // ---------- init: prothome Dashboard ----------
   $('sigImg').src = SIG;
+  $('sigTog').onclick = function () { sigOn = !sigOn; sigApply(); };
   licInit();
   $('chDate').value = isoOf(new Date());
   fillSelects();

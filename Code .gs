@@ -24,6 +24,7 @@ const SHEET_ID = '';
 const BILL_SHEET = 'Bill';   // bill log tab, nijei toiri hoy
 const LISTS_SHEET = 'Lists'; // Item / Vendor / Area / RFL Purchaser er dropdown list, nijei toiri hoy
 const BILL_PREFIX = '';      // prefix chaile (jemon 'BS-') likhun, na hole faka rakhun
+const BILL_FIRST = 101;   // notun invoice number ei number theke shuru hoy (101, 102, 103...). Age 101 er beshi number thakle tar por theke cholbe
 const TZ = 'Asia/Dhaka';
 
 // ===== LICENSE (optional) =====
@@ -160,7 +161,7 @@ function maxNum_(v) {
 
 // Notun bill number = (Bill tab + "Bill No" column + "Re Bill" column) er sob theke boro number + 1
 function nextBill_() {
-  var max = 0;
+  var max = BILL_FIRST - 1;
   var bs = billSheet_().getDataRange().getValues();
   bs.slice(1).forEach(function (r) { var n = maxNum_(r[0]); if (n > max) max = n; });
   var c = readChallan_();
@@ -175,7 +176,7 @@ function nextBill_() {
 
 // ================= VENDOR PAYMENT ("Vendor Payment" tab, nijei toiri hoy) =================
 const PAY_SHEET = 'Vendor Payment';
-var PAY_HEAD_ = ['ID', 'Date', 'Vendor Name', 'Amount', 'Method', 'Bank / Note'];
+var PAY_HEAD_ = ['ID', 'Date', 'Vendor Name', 'Amount', 'Method', 'Bank / Note', 'Vendor Bank', 'Vendor A/C No', 'Paid From A/C'];
 
 function paySheet_() {
   var ss = ss_();
@@ -190,7 +191,7 @@ function paySheet_() {
 
 function getPayments_() {
   var rows = paySheet_().getDataRange().getValues().slice(1).map(function (r) {
-    return { id: String(r[0]), date: dateIso_(r[1]), vendor: String(r[2]).trim(), amount: numCell_(r, 3), method: String(r[4]), note: String(r[5]) };
+    return { id: String(r[0]), date: dateIso_(r[1]), vendor: String(r[2]).trim(), amount: numCell_(r, 3), method: String(r[4]), note: String(r[5]), vbank: String(r[6] || ''), vacc: String(r[7] || ''), acno: String(r[8] || '') };
   }).filter(function (x) { return x.vendor !== ''; });
   rows.sort(function (a, b) { return b.date.localeCompare(a.date); });
   return { ok: true, payments: rows };
@@ -203,8 +204,9 @@ function addPayment_(d) {
   var dup = sh.getDataRange().getValues().some(function (r) { return String(r[0]) === id; });
   if (!dup) {
     var row = sh.getLastRow() + 1;
-    sh.getRange(row, 1, 1, 6).setNumberFormats([['@', '@', '@', '#,##0.00', '@', '@']])
-      .setValues([[id, String(d.date || ''), vendor, amount, String(d.method || ''), String(d.note || '')]]);
+    if (sh.getRange(1, 9).getValue() === '') sh.getRange(1, 7, 1, 3).setValues([['Vendor Bank', 'Vendor A/C No', 'Paid From A/C']]);
+    sh.getRange(row, 1, 1, 9).setNumberFormats([['@', '@', '@', '#,##0.00', '@', '@', '@', '@', '@']])
+      .setValues([[id, String(d.date || ''), vendor, amount, String(d.method || ''), String(d.note || ''), String(d.vbank || ''), String(d.vacc || ''), String(d.acno || '')]]);
   }
   buildMonth_(String(d.date || '').slice(0, 7));
   return { ok: true };
@@ -274,7 +276,7 @@ function diaryRows_() {
     return { id: String(r[0]), date: dateIso_(r[1]), type: String(r[2]), detail: String(r[3]), method: String(r[4]), amount: numCell_(r, 5), head: String(r[6] || ''), extra: ex };
   });
   getPayments_().payments.forEach(function (p) {
-    rows.push({ id: p.id, date: p.date, type: 'vendor', detail: p.vendor + (p.note ? ' - ' + p.note : ''), method: p.method, amount: p.amount });
+    rows.push({ id: p.id, date: p.date, type: 'vendor', detail: p.vendor + (p.note ? ' - ' + p.note : ''), method: p.method, amount: p.amount, vbank: p.vbank, vacc: p.vacc, acno: p.acno });
   });
   rows.sort(function (a, b) { return a.date.localeCompare(b.date); });
   return rows;
@@ -324,7 +326,7 @@ function buildMonth_(month, rowsOpt, noBackfill) {
     if (x.date.slice(0, 7) !== month) return;
     var k = DIARY_IN_[x.type] !== undefined ? 0 : (x.type === 'vendor' || x.type === 'material') ? 1 : x.type === 'office' ? 2 : 3;
     var prefix = k === 0 ? DIARY_IN_[x.type] : k === 3 ? (DIARY_OUT_[x.type] || '') : '';
-    cols[k].push([x.date.split('-').reverse().join('-'), prefix + (x.head ? '[' + x.head + '] ' : '') + x.detail + ' (' + x.method + ')', x.amount]);
+    cols[k].push([x.date.split('-').reverse().join('-'), prefix + (x.head ? '[' + x.head + '] ' : '') + x.detail + ' (' + x.method + ')' + (x.vacc ? ' [Vendor A/C: ' + x.vbank + ' ' + x.vacc + ']' : '') + (x.acno ? ' [Paid from A/C ' + x.acno + ']' : ''), x.amount]);
     total[k] += x.amount;
   });
   var out = [['Rcvd Date', 'Received From Bank/Others', 'Amount', 'Date', 'Material Purchase/Vendor Payment', 'Amount', 'Date', 'Office Cost', 'Amount', 'Date', 'Others/Loan', 'Amount']];
@@ -470,10 +472,24 @@ function saveAcc_(d) {
   return { ok: true };
 }
 
+function updateAcc_(d) {
+  var amount = Number(d.amount), id = String(d.id || '');
+  if (!id || !d.date || !d.type || !(amount > 0)) return { ok: false, error: 'Enter date, type and amount' };
+  var sh = accSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === id) {
+      sh.getRange(i + 1, 1, 1, 8).setNumberFormats([['@', '@', '@', '@', '@', '@', '#,##0.00', '@']])
+        .setValues([[id, String(d.date), String(d.type), String(d.head || ''), String(d.party || ''), String(d.method || 'Cash'), amount, String(d.note || '')]]);
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'This entry was not found (it may have been deleted)' };
+}
+
 function deleteRowById_(sh, id) {
   var data = sh.getDataRange().getValues(), rows = [];
   for (var i = 1; i < data.length; i++) if (String(data[i][0]) === String(id)) rows.push(i + 1);
-  var type = { 'Accounts Data': 'Accounts Entry', 'Investors': 'Investor', 'PO Orders': 'PO Order' }[sh.getName()] || sh.getName();
+  var type = { 'Accounts Data': 'Accounts Entry', 'Investors': 'Investor', 'PO Orders': 'PO Order', 'Vendor Accounts': 'Vendor Account', 'Bank Accounts': 'Bank Account' }[sh.getName()] || sh.getName();
   if (rows.length) softDelete_(sh, rows, type);
   return { ok: true };
 }
@@ -601,6 +617,8 @@ function labelFor_(type, v) {
   if (type === 'Accounts Entry') return s(2) + ' ' + (s(3) || s(4)) + ' - ' + s(6);
   if (type === 'Investor') return s(1) + ' (' + s(2) + '%)';
   if (type === 'PO Order') return 'PO ' + s(1) + ' - ' + s(3) + ' (' + s(4) + ')';
+  if (type === 'Vendor Account') return s(1) + ' - ' + s(2) + ' ' + s(3);
+  if (type === 'Bank Account') return s(1) + ' - ' + s(2);
   return type;
 }
 
@@ -687,6 +705,110 @@ function purgeTrash_(d) {
   return { ok: true };
 }
 
+// ================= VENDOR BANK ACCOUNTS ("Vendor Accounts" tab, nijei toiri hoy) =================
+function vaSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Vendor Accounts');
+  if (!sh) {
+    sh = ss.insertSheet('Vendor Accounts');
+    sh.appendRow(['ID', 'Vendor', 'Bank', 'Account No', 'Note']);
+    sh.setFrozenRows(1);
+    sh.getRange('A:E').setNumberFormat('@');
+  }
+  return sh;
+}
+
+function getVAccs_() {
+  var rows = vaSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), vendor: String(r[1]).trim(), bank: String(r[2]).trim(), acc: String(r[3]).trim(), note: String(r[4]) };
+  });
+  return { ok: true, vaccs: rows };
+}
+
+function saveVAcc_(d) {
+  var id = String(d.id || ''), v = String(d.vendor || '').trim(), b = String(d.bank || '').trim(), a = String(d.acc || '').trim();
+  if (!id || !v || !b || !a) return { ok: false, error: 'Enter vendor, bank and account number' };
+  var sh = vaSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === id) return { ok: true };
+    if (String(data[i][1]).trim().toLowerCase() === v.toLowerCase() && String(data[i][2]).trim().toLowerCase() === b.toLowerCase() && String(data[i][3]).trim() === a) return { ok: false, error: 'This account is already saved for this vendor' };
+  }
+  sh.getRange(sh.getLastRow() + 1, 1, 1, 5).setNumberFormat('@').setValues([[id, v, b, a, String(d.note || '')]]);
+  return { ok: true };
+}
+
+function updateVAcc_(d) {
+  var id = String(d.id || ''), b = String(d.bank || '').trim(), a = String(d.acc || '').trim();
+  if (!id || !b || !a) return { ok: false, error: 'Enter bank and account number' };
+  var sh = vaSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === id) {
+      sh.getRange(i + 1, 3, 1, 2).setNumberFormat('@').setValues([[b, a]]);
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'Account not found (it may have been deleted)' };
+}
+
+function updateBankAcc_(d) {
+  var id = String(d.id || ''), a = String(d.acc || '').trim();
+  if (!id || !a) return { ok: false, error: 'Enter the account number' };
+  var sh = baSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === id) {
+      sh.getRange(i + 1, 3, 1, 1).setNumberFormat('@').setValues([[a]]);
+      return { ok: true };
+    }
+  }
+  return { ok: false, error: 'Account not found (it may have been deleted)' };
+}
+
+// ================= COMPANY BANK ACCOUNTS ("Bank Accounts" tab: kon bank er kon A/C number theke payment hoy) =================
+function baSheet_() {
+  var ss = ss_();
+  var sh = ss.getSheetByName('Bank Accounts');
+  if (!sh) {
+    sh = ss.insertSheet('Bank Accounts');
+    sh.appendRow(['ID', 'Bank', 'Account No']);
+    sh.setFrozenRows(1);
+    sh.getRange('A:C').setNumberFormat('@');
+  }
+  return sh;
+}
+
+function getBankAccs_() {
+  var rows = baSheet_().getDataRange().getValues().slice(1).filter(function (r) { return r[0] !== ''; }).map(function (r) {
+    return { id: String(r[0]), bank: String(r[1]).trim(), acc: String(r[2]).trim() };
+  });
+  return { ok: true, bankaccs: rows };
+}
+
+function saveBankAcc_(d) {
+  var id = String(d.id || ''), b = String(d.bank || '').trim(), a = String(d.acc || '').trim();
+  if (!id || !b || !a) return { ok: false, error: 'Enter the bank and account number' };
+  var sh = baSheet_(), data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === id) return { ok: true };
+    if (String(data[i][1]).trim().toLowerCase() === b.toLowerCase() && String(data[i][2]).trim() === a) return { ok: false, error: 'This account number is already saved for this bank' };
+  }
+  sh.getRange(sh.getLastRow() + 1, 1, 1, 3).setNumberFormat('@').setValues([[id, b, a]]);
+  return { ok: true };
+}
+
+// ================= BILL REPORT: payment edit =================
+function updateReceipt_(d) {
+  var group = String(d.group || ''), items = d.items || [];
+  if (!group || !d.date || !items.length) return { ok: false, error: 'Enter date and bill amounts' };
+  var sh = receiptSheet_(), data = sh.getDataRange().getValues(), found = false;
+  for (var i = data.length - 1; i >= 1; i--) {
+    if (String(data[i][0]) === group) { sh.deleteRow(i + 1); found = true; }
+  }
+  if (!found) return { ok: false, error: 'This payment was not found (it may have been deleted)' };
+  var rows = items.map(function (x) { return [group, String(d.date), String(x.bill), Number(x.amount) || 0, String(d.method || 'Cash')]; });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setNumberFormats(rows.map(function () { return ['@', '@', '@', '#,##0.00', '@']; })).setValues(rows);
+  return { ok: true };
+}
+
 function doGet(e) {
   if (!licenseOk_()) return out_(LICENSE_BLOCKED);
   var action = (e && e.parameter && e.parameter.action) || '';
@@ -696,6 +818,8 @@ function doGet(e) {
   if (action === 'lists') return out_(getLists_());
   if (action === 'payments') return out_(getPayments_());
   if (action === 'quotes') return out_(getQuotes_());
+  if (action === 'vaccs') return out_(getVAccs_());
+  if (action === 'bankaccs') return out_(getBankAccs_());
   if (action === 'trash') return out_(getTrash_());
   if (action === 'pos') return out_(getPOs_());
   if (action === 'accounts') return out_(getAccounts_());
@@ -1154,6 +1278,7 @@ function doPost(e) {
     if (d.mode === 'saveReceipt') { return out_(saveReceipt_(d)); }
     if (d.mode === 'deleteReceipt') { return out_(deleteReceipt_(d)); }
     if (d.mode === 'saveAcc') { return out_(saveAcc_(d)); }
+    if (d.mode === 'updateAcc') { return out_(updateAcc_(d)); }
     if (d.mode === 'deleteAcc') { return out_(deleteRowById_(accSheet_(), d.id)); }
     if (d.mode === 'saveInvestor') { return out_(saveInvestor_(d)); }
     if (d.mode === 'deleteInvestor') { return out_(deleteRowById_(invSheet_(), d.id)); }
@@ -1164,6 +1289,13 @@ function doPost(e) {
     if (d.mode === 'restoreTrash') { return out_(restoreTrash_(d)); }
     if (d.mode === 'finishRestoreBill') { return out_(finishRestoreBill_(d)); }
     if (d.mode === 'purgeTrash') { return out_(purgeTrash_(d)); }
+    if (d.mode === 'saveVAcc') { return out_(saveVAcc_(d)); }
+    if (d.mode === 'updateVAcc') { return out_(updateVAcc_(d)); }
+    if (d.mode === 'updateBankAcc') { return out_(updateBankAcc_(d)); }
+    if (d.mode === 'saveBankAcc') { return out_(saveBankAcc_(d)); }
+    if (d.mode === 'deleteBankAcc') { return out_(deleteRowById_(baSheet_(), d.id)); }
+    if (d.mode === 'deleteVAcc') { return out_(deleteRowById_(vaSheet_(), d.id)); }
+    if (d.mode === 'updateReceipt') { return out_(updateReceipt_(d)); }
     var billNo = nextBill_();
     billSheet_().appendRow([
       billNo, d.date || '', d.name || '', d.address || '', d.po || '',
